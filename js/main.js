@@ -51,6 +51,16 @@
       if (hint) { hint.textContent = msg || HINT_BASE; }
     }
 
+    var plain = function (sel) {
+      return sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].textContent.replace(/\s*\(.*\)$/, '') : '';
+    };
+
+    function updateHint() {
+      if (!genSel.value) { say(''); return; }
+      say('확인하기를 누르면 ' + plain(makerSel) + ' ' + plain(modelSel) + ' ' +
+          plain(genSel) + ' 페이지로 갑니다.');
+    }
+
     DATA.forEach(function (m) {
       var o = document.createElement('option');
       o.value = m.maker;
@@ -91,11 +101,10 @@
       genSel.disabled = false;
       if (gens.length === 1) { genSel.value = gens[0].slug; }
       say('');
+      updateHint();
     });
 
-    genSel.addEventListener('change', function () {
-      if (genSel.value) { say('확인하기를 누르면 ' + genSel.options[genSel.selectedIndex].textContent + ' 페이지로 갑니다.'); }
-    });
+    genSel.addEventListener('change', updateHint);
 
     pickerForm.addEventListener('submit', function (ev) {
       ev.preventDefault();
