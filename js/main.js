@@ -1,7 +1,7 @@
 /* =========================================================
-   내차 소모품 안내소 — 공통 스크립트
-   1) 글씨 크기 조절  2) 차종 검색  3) 주행거리로 교체 시기 확인
-   4) 쿠팡 버튼(시제품 안내)
+   내차 소모품 안내소 — 공통 스크립트 (2차 개편)
+   1) 글씨 크기 조절  2) 차종+연식 선택기  3) 차종 검색
+   4) 주행거리로 교체 시기 확인  5) 쿠팡 버튼(시제품 안내)
    ========================================================= */
 (function () {
   'use strict';
@@ -28,82 +28,130 @@
     applyFontSize(saved || '18');
   }
 
-  /* ---------- 2. 차종 검색 ---------- */
+  /* ---------- 2. 차종 + 연식 선택기 ---------- */
+  var pickerForm = document.getElementById('car-picker');
+  if (pickerForm && window.CAR_PICKER_DATA) {
+    var DATA = window.CAR_PICKER_DATA;
+    var makerSel = document.getElementById('pick-maker');
+    var modelSel = document.getElementById('pick-model');
+    var genSel = document.getElementById('pick-gen');
+    var hint = document.getElementById('picker-hint');
+    var HINT_BASE = hint ? hint.textContent : '';
+
+    function resetSelect(sel, placeholder) {
+      sel.innerHTML = '';
+      var o = document.createElement('option');
+      o.value = '';
+      o.textContent = placeholder;
+      sel.appendChild(o);
+      sel.disabled = true;
+    }
+
+    function say(msg) {
+      if (hint) { hint.textContent = msg || HINT_BASE; }
+    }
+
+    DATA.forEach(function (m) {
+      var o = document.createElement('option');
+      o.value = m.maker;
+      o.textContent = m.maker + ' (' + m.models.length + '종)';
+      makerSel.appendChild(o);
+    });
+
+    makerSel.addEventListener('change', function () {
+      var found = null;
+      DATA.forEach(function (m) { if (m.maker === makerSel.value) { found = m; } });
+      resetSelect(modelSel, '차량명을 고르세요');
+      resetSelect(genSel, '연식을 고려면 차량명 먼저');
+      if (!found) { say(''); return; }
+      found.models.forEach(function (md) {
+        var o = document.createElement('option');
+        o.value = md.model;
+        o.textContent = md.model + ' (' + md.gens.length + '개 연식)';
+        modelSel.appendChild(o);
+      });
+      modelSel.disabled = false;
+      say('차량명을 고르면 연식이 나옵니다.');
+    });
+
+    modelSel.addEventListener('change', function () {
+      var makerKey = makerSel.value, modelKey = modelSel.value;
+      var gens = [];
+      DATA.forEach(function (m) {
+        if (m.maker !== makerKey) { return; }
+        m.models.forEach(function (md) { if (md.model === modelKey) { gens = md.gens; } });
+      });
+      resetSelect(genSel, '연식을 고르세요');
+      gens.forEach(function (g) {
+        var o = document.createElement('option');
+        o.value = g.slug;
+        o.textContent = g.label;
+        genSel.appendChild(o);
+      });
+      genSel.disabled = false;
+      if (gens.length === 1) { genSel.value = gens[0].slug; }
+      say('');
+    });
+
+    genSel.addEventListener('change', function () {
+      if (genSel.value) { say('확인하기를 누르면 ' + genSel.options[genSel.selectedIndex].textContent + ' 페이지로 갑니다.'); }
+    });
+
+    pickerForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (genSel.value) {
+        window.location.href = 'cars/' + genSel.value + '.html';
+        return;
+      }
+      if (!makerSel.value) { say('먼저 제조사를 골라 주세요.'); makerSel.focus(); return; }
+      if (!modelSel.value) { say('차량명을 골라 주세요.'); modelSel.focus(); return; }
+      say('연식을 골라 주세요.');
+      genSel.focus();
+    });
+  }
+
+  /* ---------- 3. 차종 검색 ---------- */
   var searchInput = document.getElementById('car-search');
-  var carGrid = document.getElementById('car-grid');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.car-card[data-search]'));
   var searchEmpty = document.getElementById('search-empty');
 
-  if (searchInput && carGrid) {
-    var cards = Array.prototype.slice.call(carGrid.querySelectorAll('[data-search]'));
+  function filterCards() {
+    var q = searchInput ? searchInput.value.trim().toLowerCase().replace(/\s+/g, '') : '';
+    var shown = 0;
+    cards.forEach(function (card) {
+      var hay = (card.dataset.search || '').toLowerCase().replace(/\s+/g, '');
+      var hit = q === '' || hay.indexOf(q) !== -1;
+      card.hidden = !hit;
+      if (hit) { shown += 1; }
+    });
+    document.querySelectorAll('.maker-head').forEach(function (h) {
+      var grid = h.nextElementSibling;
+      var any = grid && grid.querySelector('.car-card:not([hidden])');
+      h.hidden = !any;
+      if (grid) { grid.hidden = !any; }
+    });
+    if (searchEmpty) { searchEmpty.hidden = shown !== 0; }
+  }
 
-    var filter = function () {
-      var q = searchInput.value.trim().toLowerCase().replace(/\s+/g, '');
-      var shown = 0;
-      cards.forEach(function (card) {
-        var hay = (card.dataset.search || '').toLowerCase().replace(/\s+/g, '');
-        var hit = q === '' || hay.indexOf(q) !== -1;
-        card.hidden = !hit;
-        if (hit) { shown += 1; }
-      });
-      if (searchEmpty) { searchEmpty.hidden = shown !== 0; }
-    };
-
-    searchInput.addEventListener('input', filter);
+  if (searchInput && cards.length) {
+    searchInput.addEventListener('input', filterCards);
     var form = document.getElementById('car-search-form');
     if (form) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        filterCards();
         var first = cards.filter(function (c) { return !c.hidden; })[0];
-        var q = searchInput.value.trim();
-        if (q !== '' && first) {
+        if (first) {
+          first.scrollIntoView({ block: 'center' });
           var link = first.querySelector('a.btn');
-          if (link) { link.focus(); first.scrollIntoView({ block: 'center' }); }
+          if (link) { link.focus({ preventScroll: true }); }
         }
       });
     }
   }
 
-  /* ---------- 3. 주행거리로 교체 시기 확인 ---------- */
-  var CARS = {
-    'avante-cn7': {
-      name: '아반떼 CN7',
-      oilKm: 15000,
-      oilExtra: '짧은 거리만 타거나 막히는 길이 많으면 7,500km(6개월)마다 갈아 주세요.',
-      items: [
-        { name: '엔진 공기필터(에어클리너)', km: 40000, note: '40,000km마다 교체하고, 10,000km마다 눈으로 점검' },
-        { name: '브레이크액', km: 40000, note: '2년 또는 40,000km 중 먼저 오는 쪽' },
-        { name: '점화플러그', km: 160000, note: '가솔린 1.6은 160,000km마다 (LPG는 60,000km)' }
-      ]
-    },
-    'sorento-mq4': {
-      name: '쏘렌토 MQ4',
-      oilKm: 15000,
-      oilExtra: '디젤은 10,000km 안팎에서 갈아 주는 차주가 많습니다. DPF(매연 거르는 장치)에 좋습니다.',
-      items: [
-        { name: '엔진 공기필터(에어클리너)', km: 30000, note: '30,000km 안팎에서 교체하는 경우가 많습니다. 먼지 많은 길을 타면 더 일찍' },
-        { name: '브레이크액', km: 40000, note: '2년 또는 40,000km 중 먼저 오는 쪽' }
-      ]
-    },
-    'grandeur-gn7': {
-      name: '그랜저 GN7',
-      oilKm: 15000,
-      oilExtra: '2.5 가솔린은 오일이 줄어드는 사례가 있어 5,000km마다 오일 게이지를 한 번씩 확인하세요.',
-      items: [
-        { name: '엔진 공기필터(에어클리너)', km: 40000, note: '40,000km 안팎에서 교체, 그 사이에 점검' },
-        { name: '브레이크액', km: 40000, note: '2년 또는 40,000km 중 먼저 오는 쪽' }
-      ]
-    },
-    'spark-m300': {
-      name: '더 넥스트 스파크',
-      oilKm: 7500,
-      oilExtra: '이 차는 오일이 줄어드는 사례가 많아 5,000~7,500km마다 갈아 주는 차주가 많습니다. 3,000km마다 게이지를 꼭 확인하세요.',
-      items: [
-        { name: '엔진 공기필터(에어클리너)', km: 30000, note: '30,000km 안팎에서 교체, 먼지 많은 길은 더 일찍' },
-        { name: '브레이크액', km: 40000, note: '2년 또는 40,000km 중 먼저 오는 쪽' }
-      ]
-    }
-  };
-
+  /* ---------- 4. 주행거리로 교체 시기 확인 ---------- */
+  var CARS = window.CAR_CALC_DATA || {};
   var calcForm = document.getElementById('calc-form');
   var calcResult = document.getElementById('calc-result');
 
@@ -120,9 +168,7 @@
     };
 
     var badge = function (remain, period) {
-      if (remain <= 0) {
-        return { cls: 'badge-now', text: '지금 교체' };
-      }
+      if (remain <= 0) { return { cls: 'badge-now', text: '지금 교체' }; }
       if (remain <= Math.max(1500, Math.round(period * 0.15))) {
         return { cls: 'badge-soon', text: '곧 교체' };
       }
@@ -219,7 +265,7 @@
     });
   }
 
-  /* ---------- 4. 쿠팡 버튼 (시제품 안내) ---------- */
+  /* ---------- 5. 쿠팡 버튼 (시제품 안내) ---------- */
   document.querySelectorAll('[data-coupang]').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();

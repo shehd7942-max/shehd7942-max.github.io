@@ -1,24 +1,31 @@
-# 내차 소모품 안내소 — 1차 시제품 (정적 사이트)
+# 내차 소모품 안내소 — 2차 시제품 (정적 사이트, 차종 22개)
 
-중장년층 운전자가 차종만 고르면 소모품 규격과 교환 시기를 큰 글씨로 확인하는 사이트의 **1차 시제품**입니다.
+중장년층 운전자가 **차종과 연식**을 고르면 소모품 규격·교환 시기와 **차량 기본 제원**을 큰 글씨로 확인하는 사이트의 **2차 시제품**입니다.
 빌드 도구 없이 `index.html` 파일을 브라우저로 열면 그대로 동작합니다.
 
 ## 폴더 구조
 
 ```
 car_care_site/
-├── index.html                 메인 (검색 · 인기 차종 · 교환주기 표 · 주행거리 체크)
-├── cars/
+├── index.html                 메인 (차종+연식 선택기 · 이름 검색 · 22개 카드 · 교환주기 · 주행거리 체크)
+├── cars/                      차종 22개 상세 (기본 제원 · 엔진오일 · 와이퍼 · 에어컨 필터 · 공기압 · 교환주기 · 정비 팁)
+│   ├── avante-ad.html         아반떼 AD (2015~2020)
 │   ├── avante-cn7.html        아반떼 CN7 (2020~)
-│   ├── sorento-mq4.html       쏘렌토 MQ4 (2020~)
-│   ├── grandeur-gn7.html      그랜저 GN7 (2022~)
-│   └── spark-m300.html        더 넥스트 스파크 (2015~2018)
-├── css/style.css              공통 스타일 (본문 18px 기본, 글씨 크기 3단계)
-├── js/main.js                 글씨 크기 저장 · 차종 검색 · 주행거리 계산 · 쿠팡 버튼 안내
-├── sitemap.xml                검색엔진용 사이트맵 (GitHub Pages 주소 기준)
+│   ├── sonata-lf.html / sonata-dn8.html
+│   ├── grandeur-ig.html / grandeur-gn7.html
+│   ├── tucson-nx4.html / santafe-mx5.html / palisade-lx2.html / casper-ax1.html / porter2.html
+│   ├── k5-dl3.html / k8-gl3.html / sorento-mq4.html / carnival-ka4.html / sportage-nq5.html / morning-ja.html / ray-tam.html
+│   ├── spark-m300.html / trax-crossover.html
+│   └── g80-rg3.html / gv70.html
+├── css/style.css              공통 스타일 (본문 18px 기본, 글씨 크기 3단계, 320px부터 가로 넘침 0)
+├── js/main.js                 글씨 크기 저장 · 제조사→차량명→연식 선택기 · 차종 검색 · 주행거리 계산 · 쿠팡 버튼 안내
+├── sitemap.xml                검색엔진용 사이트맵 23개 URL (GitHub Pages 주소 기준)
 ├── robots.txt                 검색 로봇 허용 + 사이트맵 위치
 └── README.md                  이 문서
 ```
+
+차종 데이터는 워크스페이스의 `car_site_build/`(빌드 스크립트, 저장소 밖)에서 관리합니다.
+`python3 car_site_build/build.py`를 실행하면 index.html·차종 페이지·sitemap.xml이 다시 생성됩니다.
 
 ## 로컬에서 보는 방법
 
@@ -39,7 +46,7 @@ python3 -m http.server 8000
 | 대가성 문구 | `<footer>` + 각 쿠팡 버튼 아래에 이미 삽입 | 문구 유지 (공정위 표시광고 기준) |
 | 도메인 | `https://shehd7942-max.github.io/` (GitHub Pages) | 정식 도메인을 사면 `sitemap.xml`, `robots.txt`, 각 페이지 `canonical` 교체 |
 | 사업자 정보 | ‘정식 오픈 전 기재 예정’ | 상호·대표·사업자등록번호·주소·이메일 기재 (통신판매업 신고 대상 여부 확인) |
-| 차량 데이터 | 4개 차종 | 차종 추가 시 `cars/{slug}.html` + `index.html` 카드 + `sitemap.xml` + `js/main.js`의 `CARS`에 함께 추가 |
+| 차량 데이터 | 22개 차종 | `car_site_build/cars_*.py`에 항목을 추가하고 `python3 car_site_build/build.py` 실행 (카드·선택기·계산기·사이트맵이 한 번에 갱신) |
 
 ## 배포 (GitHub Pages)
 
@@ -72,9 +79,22 @@ git add -A && git commit -m "..." && git push origin main
 - 표는 모바일에서 자동으로 카드처럼 쌓이도록 CSS로 처리 (`data-label`)
 - 전문용어 옆에 쉬운 설명 병기: `0W-20 (겨울에도 잘 흐르는 묽은 기름)`, `ACEA C3 (매연 거르는 장치가 있는 디젤용)`
 
+## 2차 개편에서 반영한 것 (2026-11-30)
+
+- **모바일 가로 넘침 제거**: 320·360·390px, 글씨 ‘아주 크게’(22px)까지 `scrollWidth == innerWidth` 자동 검증 통과.
+  `html/body { overflow-x: clip }`, 그리드·플렉스 자식 `min-width: 0`, 표 `table-layout: fixed` + `overflow-wrap: anywhere`,
+  머리말 글씨 버튼 줄바꿈 허용, 380px 이하 전용 여백 축소.
+- **차종 + 연식 선택기**: 제조사 → 차량명 → 연식(세대) 3단 선택 후 ‘확인하기’로 바로 이동. 연식이 하나뿐이면 자동 선택.
+- **차종 22개**: 현대 11(아반떼 AD·CN7, 쏘나타 LF·DN8, 그랜저 IG·GN7, 투싼, 싼타페, 팰리세이드, 캐스퍼, 포터2),
+  기아 7(K5, K8, 쏘렌토, 카니발, 스포티지, 모닝, 레이), 쉐보레 2(스파크, 트랙스 크로스오버), 제네시스 2(G80, GV70).
+- **차량 기본 제원표**: 모든 차종 페이지 상단에 전장·전폭·전고, 축거, 엔진 형식·배기량, 최고출력, 최대토크, 복합연비,
+  공차중량, 연료탱크, 타이어를 표로 추가. 엔진이 여러 개인 차는 ‘엔진별 출력과 연비’ 표를 따로 둠.
+- **검색 강화**: 이름·세대 코드·연식·영문명(avante, k5 등)까지 검색되고, 제조사 제목도 함께 접힘.
+- **버그 수정**: `[hidden]`이 `display:flex`에 밀려 카드 필터가 화면에 반영되지 않던 문제.
+
 ## 다음 단계 제안
 
-1. 차종 20~30개로 확장 (국산 인기 차종 순)
-2. 검색엔진 등록: 네이버 서치어드바이저, 다음 검색등록, 구글 서치콘솔에 사이트맵 제출
-3. 쿠팡파트너스 승인 후 상품 링크 연결 → 실제 수익 구조 가동
-4. 애드센스 신청 (콘텐츠 15~20편 이상 쌓은 뒤가 승인에 유리)
+1. 검색엔진 등록: 네이버 서치어드바이저, 다음 검색등록, 구글 서치콘솔에 사이트맵 제출
+2. 쿠팡파트너스 승인 후 상품 링크 연결 → 실제 수익 구조 가동
+3. 애드센스 신청 (콘텐츠 15~20편 이상 쌓은 뒤가 승인에 유리)
+4. 차종별 ‘고질병’ 페이지를 별도 URL로 분리 (검색 유입 확대)

@@ -759,3 +759,142 @@ table.spec .when { font-weight: 800; white-space: nowrap; }
 html[data-fontsize="20"] .card-grid,
 html[data-fontsize="22"] .card-grid { gap: 20px; }
 html[data-fontsize="22"] .big-specs { grid-template-columns: 1fr; }
+
+/* =========================================================
+   2차 개편 (2026-11-30)
+   - 모바일 가로 넘침(320·360·390px, 아주 큰 글씨) 완전 차단
+   - 차종 + 연식 선택기 UI
+   - 차량 기본 제원 섹션
+   ========================================================= */
+
+/* 넘침 원천 차단: 어떤 요소가 넓어도 페이지가 옆으로 늘어나지 않게 */
+html, body { overflow-x: clip; }
+body { max-width: 100%; }
+
+/* 그리드·플렉스 자식은 기본적으로 줄어들 수 있어야 한다 */
+.wrap, .hero, .hero-main, .hero-side, .car-card, .big-spec, .issue, .note,
+.checker, .field, .result-card, .table-wrap, .site-foot, .foot-grid > div,
+.hero-home > *, .card-grid > *, .big-specs > *, .field-grid > *, .picker-row > * {
+  min-width: 0;
+}
+
+/* 긴 영문·숫자·품번이 칸을 밀어내지 않게 */
+.car-card h3, .big-spec .value, .big-spec .desc, .issue p, .note p,
+table.spec th, table.spec td, .brand-name, .search-hint, .lead,
+.jump a, .btn, .fs-btn, .maker-head, .picker-title {
+  overflow-wrap: anywhere;
+}
+table.spec { table-layout: fixed; }
+table.spec td, table.spec th { word-break: keep-all; }
+
+/* ---------- 머리말: 320px + 아주 큰 글씨 ---------- */
+.head-in { row-gap: 6px; }
+.fontsize { flex-wrap: wrap; justify-content: flex-end; }
+.fs-btn { flex: 0 0 auto; }
+.brand { min-width: 0; }
+
+/* ---------- 차종 + 연식 선택기 ---------- */
+.picker {
+  background: var(--paper);
+  border: 3px solid var(--brand);
+  border-radius: 16px;
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+  margin-top: 4px;
+}
+.picker-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--brand-dark);
+}
+.picker-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.picker .field select { min-height: 58px; }
+.picker-go { width: 100%; }
+
+/* ---------- 히어로 안의 세대 표시 ---------- */
+.hero .gen {
+  display: inline-block;
+  margin: 0 0 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--brand-pale);
+  color: var(--brand-dark);
+  font-weight: 800;
+  font-size: .9rem;
+  line-height: 1.4;
+  max-width: 100%;
+}
+
+/* ---------- 제조사별 묶음 제목 ---------- */
+.maker-head {
+  margin: 26px 0 12px;
+  padding: 8px 14px;
+  border-left: 8px solid var(--brand);
+  background: var(--surface);
+  border-radius: 8px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.card-grid + .maker-head { margin-top: 28px; }
+
+/* ---------- 표 안 작은 글씨·소제목 ---------- */
+.sub { font-size: .85em; font-weight: 400; }
+.src-note { margin-top: 0; }
+.sub-head {
+  margin: 28px 0 10px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.steps-list {
+  font-size: 1rem;
+  line-height: 1.9;
+  padding-left: 1.3em;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+/* 굵은 숫자가 줄을 흔들지 않게 block 흐름으로 */
+.list-plain { font-size: 1rem; }
+.list-plain li { display: block; }
+
+.crumb { margin-top: 20px; font-size: .9rem; color: var(--ink-mute); }
+.crumb span { overflow-wrap: anywhere; }
+.btn-wide { width: 100%; }
+
+/* ---------- 아주 좁은 화면(320~380px) ---------- */
+@media (max-width: 380px) {
+  .wrap { padding: 0 13px; }
+  .brand-mark { width: 32px; height: 32px; font-size: .95rem; border-radius: 8px; }
+  .brand { font-size: .9rem; gap: 8px; }
+  .brand-name { font-size: .9rem; }
+  .fs-btn { padding: 6px 8px; font-size: .76rem; min-height: 34px; }
+  .fontsize { gap: 5px; }
+  .hero { padding: 20px 14px; }
+  .picker, .checker, .search { padding: 14px; }
+  .big-spec { padding: 16px; }
+  .car-card { padding: 18px; }
+  .sec-head h2 { font-size: 1.2rem; }
+  table.spec tbody th,
+  table.spec td { padding-left: 12px; padding-right: 12px; }
+  table.spec caption { padding-left: 12px; padding-right: 12px; }
+}
+
+/* 아주 큰 글씨에서 표·카드가 넘치지 않게 */
+html[data-fontsize="20"] table.spec .when,
+html[data-fontsize="22"] table.spec .when { white-space: normal; }
+html[data-fontsize="22"] .jump { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+
+/* 데스크톱: 선택기 3단 + 버튼 한 줄 */
+@media (min-width: 720px) {
+  .picker-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .picker-go { width: auto; justify-self: start; padding-left: 34px; padding-right: 34px; }
+}
+
+/* hidden 속성이 레이아웃 규칙(display:flex 등)에 밀리지 않게 */
+[hidden] { display: none !important; }
