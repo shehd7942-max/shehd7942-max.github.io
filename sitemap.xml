@@ -11,6 +11,12 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://shehd7942-max.github.io/cars/avante-md.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://shehd7942-max.github.io/cars/avante-ad.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -18,6 +24,12 @@
   </url>
   <url>
     <loc>https://shehd7942-max.github.io/cars/avante-cn7.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shehd7942-max.github.io/cars/sonata-yf.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -35,6 +47,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://shehd7942-max.github.io/cars/grandeur-hg.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://shehd7942-max.github.io/cars/grandeur-ig.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -47,7 +65,31 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://shehd7942-max.github.io/cars/tucson-ix.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shehd7942-max.github.io/cars/tucson-tl.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://shehd7942-max.github.io/cars/tucson-nx4.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shehd7942-max.github.io/cars/santafe-dm.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shehd7942-max.github.io/cars/santafe-tm.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -72,48 +114,6 @@
   </url>
   <url>
     <loc>https://shehd7942-max.github.io/cars/porter2.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/avante-md.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/sonata-yf.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/grandeur-hg.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/tucson-ix.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/tucson-tl.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/santafe-dm.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/santafe-tm.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -173,6 +173,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://shehd7942-max.github.io/cars/k5-tf.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shehd7942-max.github.io/cars/k5-jf.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://shehd7942-max.github.io/cars/k5-dl3.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -185,7 +197,25 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://shehd7942-max.github.io/cars/sorento-r.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shehd7942-max.github.io/cars/sorento-um.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://shehd7942-max.github.io/cars/sorento-mq4.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shehd7942-max.github.io/cars/carnival-yp.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -197,7 +227,25 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://shehd7942-max.github.io/cars/sportage-sl.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shehd7942-max.github.io/cars/sportage-ql.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://shehd7942-max.github.io/cars/sportage-nq5.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shehd7942-max.github.io/cars/morning-ta.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -215,12 +263,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://shehd7942-max.github.io/cars/morning-ta.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://shehd7942-max.github.io/cars/k3-yd.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -228,18 +270,6 @@
   </url>
   <url>
     <loc>https://shehd7942-max.github.io/cars/k3-bd.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/k5-tf.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/k5-jf.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -287,43 +317,13 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://shehd7942-max.github.io/cars/sorento-r.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/sorento-um.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://shehd7942-max.github.io/cars/mohave.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://shehd7942-max.github.io/cars/carnival-yp.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
     <loc>https://shehd7942-max.github.io/cars/bongo3.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/sportage-sl.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/sportage-ql.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -347,6 +347,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://shehd7942-max.github.io/cars/g80-dh.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://shehd7942-max.github.io/cars/g80-rg3.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
@@ -360,12 +366,6 @@
   </url>
   <url>
     <loc>https://shehd7942-max.github.io/cars/g70-ik.html</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://shehd7942-max.github.io/cars/g80-dh.html</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
