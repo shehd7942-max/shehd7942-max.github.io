@@ -1,5 +1,5 @@
 /* =========================================================
-   내차 소모품 안내소 — 공통 스크립트 (2차 개편)
+   내차 소모품 안내소 — 공통 스크립트 (3차 개편)
    1) 글씨 크기 조절  2) 차종+연식 선택기  3) 차종 검색
    4) 주행거리로 교체 시기 확인  5) 쿠팡 버튼(시제품 안내)
    ========================================================= */
@@ -28,10 +28,20 @@
     applyFontSize(saved || '18');
   }
 
+  /* 페이지에 심은 JSON 데이터 읽기 (구형 window 변수도 함께 지원) */
+  function readData(id, globalName) {
+    var el = document.getElementById(id);
+    if (el) {
+      try { return JSON.parse(el.textContent); } catch (e) { /* 아래 전역 변수로 */ }
+    }
+    return window[globalName] || null;
+  }
+
   /* ---------- 2. 차종 + 연식 선택기 ---------- */
   var pickerForm = document.getElementById('car-picker');
-  if (pickerForm && window.CAR_PICKER_DATA) {
-    var DATA = window.CAR_PICKER_DATA;
+  var PICK_DATA = readData('pick-data', 'CAR_PICKER_DATA');
+  if (pickerForm && PICK_DATA) {
+    var DATA = PICK_DATA;
     var makerSel = document.getElementById('pick-maker');
     var modelSel = document.getElementById('pick-model');
     var genSel = document.getElementById('pick-gen');
@@ -71,8 +81,8 @@
     makerSel.addEventListener('change', function () {
       var found = null;
       DATA.forEach(function (m) { if (m.maker === makerSel.value) { found = m; } });
-      resetSelect(modelSel, '차량명을 고르세요');
-      resetSelect(genSel, '연식을 고려면 차량명 먼저');
+      resetSelect(modelSel, '차량명 선택');
+      resetSelect(genSel, '연식 선택');
       if (!found) { say(''); return; }
       found.models.forEach(function (md) {
         var o = document.createElement('option');
@@ -91,7 +101,7 @@
         if (m.maker !== makerKey) { return; }
         m.models.forEach(function (md) { if (md.model === modelKey) { gens = md.gens; } });
       });
-      resetSelect(genSel, '연식을 고르세요');
+      resetSelect(genSel, '연식 선택');
       gens.forEach(function (g) {
         var o = document.createElement('option');
         o.value = g.slug;
@@ -160,7 +170,7 @@
   }
 
   /* ---------- 4. 주행거리로 교체 시기 확인 ---------- */
-  var CARS = window.CAR_CALC_DATA || {};
+  var CARS = readData('calc-data', 'CAR_CALC_DATA') || {};
   var calcForm = document.getElementById('calc-form');
   var calcResult = document.getElementById('calc-result');
 
