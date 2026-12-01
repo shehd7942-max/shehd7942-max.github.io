@@ -644,6 +644,55 @@ h4 { font-size: 1.05rem; font-weight: 800; }
   border-radius: 999px;
   padding: 3px 10px;
 }
+.maker-note {
+  margin-left: auto;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+.maker-block, .car-card { scroll-margin-top: 96px; }
+
+/* 제조사·차량명 바로가기 (차종이 많아져 추가) */
+.maker-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 22px; }
+.maker-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: .92rem;
+  text-decoration: none;
+  transition: background .16s ease, border-color .16s ease;
+}
+.maker-nav a span {
+  font-size: .76rem;
+  font-weight: 800;
+  color: var(--brand-dark);
+  background: var(--brand-pale);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.maker-nav a:hover { background: var(--brand-pale); border-color: var(--brand); }
+.model-nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: -4px 0 14px; }
+.model-nav a {
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding-bottom: 1px;
+  border-bottom: 1.5px solid transparent;
+}
+.model-nav a:hover { color: var(--brand-dark); border-bottom-color: var(--brand); }
+@media (max-width: 560px) {
+  .maker-note { display: none; }
+  .model-nav { gap: 5px 11px; }
+  .maker-nav a { padding: 9px 13px; font-size: .88rem; }
+}
 
 .card-grid {
   display: grid;

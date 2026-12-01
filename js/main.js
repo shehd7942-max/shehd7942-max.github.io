@@ -144,10 +144,13 @@
       if (hit) { shown += 1; }
     });
     document.querySelectorAll('.maker-head').forEach(function (h) {
-      var grid = h.nextElementSibling;
+      var block = h.parentElement;
+      var grid = block ? block.querySelector('.card-grid') : h.nextElementSibling;
       var any = grid && grid.querySelector('.car-card:not([hidden])');
       h.hidden = !any;
       if (grid) { grid.hidden = !any; }
+      var nav = block ? block.querySelector('.model-nav') : null;
+      if (nav) { nav.hidden = q !== ''; }
     });
     if (searchEmpty) { searchEmpty.hidden = shown !== 0; }
   }
@@ -208,6 +211,7 @@
     var runCalc = function (e) {
       e.preventDefault();
       var car = CARS[carSelect.value];
+      var oilName = (car && car.oilName) || '엔진오일';
       var total = toNumber(totalInput.value);
       var oilSince = toNumber(oilInput.value);
       var html = '';
@@ -222,21 +226,22 @@
         return;
       }
 
-      /* 엔진오일 */
+      /* 엔진오일 (전기차는 감속기 오일) */
+      var oilVerb = (oilName === '엔진오일') ? '교환' : '점검';
       if (!isNaN(oilSince) && oilSince >= 0) {
         var oilRemain = car.oilKm - oilSince;
         var oilText;
         if (oilRemain > 0) {
-          oilText = '오일 교환하고 ' + comma(oilSince) + 'km 탔습니다. 약 <strong>' + comma(oilRemain) +
-            'km</strong> 뒤가 교체 시기입니다. (' + comma(car.oilKm) + 'km 기준) ' + car.oilExtra;
+          oilText = oilName + ' ' + oilVerb + '하고 ' + comma(oilSince) + 'km 탔습니다. 약 <strong>' + comma(oilRemain) +
+            'km</strong> 뒤가 ' + oilVerb + ' 시기입니다. (' + comma(car.oilKm) + 'km 기준) ' + car.oilExtra;
         } else {
-          oilText = '오일 교환하고 ' + comma(oilSince) + 'km 탔습니다. 기준(' + comma(car.oilKm) +
+          oilText = oilName + ' ' + oilVerb + '하고 ' + comma(oilSince) + 'km 탔습니다. 기준(' + comma(car.oilKm) +
             'km)을 <strong>' + comma(Math.abs(oilRemain)) + 'km</strong> 넘었습니다. ' + car.oilExtra;
         }
-        html += card('엔진오일', oilText, oilRemain, car.oilKm);
+        html += card(oilName, oilText, oilRemain, car.oilKm);
       } else {
-        html += card('엔진오일',
-          '오일을 마지막으로 갈고 나서 몇 km 탔는지 위에 넣으면 정확히 알려 드립니다. 기준은 ' +
+        html += card(oilName,
+          oilName + '을 마지막으로 ' + oilVerb + '하고 나서 몇 km 탔는지 위에 넣으면 정확히 알려 드립니다. 기준은 ' +
           comma(car.oilKm) + 'km입니다. ' + car.oilExtra,
           car.oilKm, car.oilKm);
       }
@@ -273,6 +278,19 @@
     };
 
     calcForm.addEventListener('submit', runCalc);
+
+    /* 차종을 고르면 3번 칸 이름을 그 차에 맞게 바꿉니다 (전기차=감속기 오일) */
+    var oilLabel = document.getElementById('calc-oil-label');
+    if (oilLabel) {
+      var OIL_LABEL_DEFAULT = oilLabel.textContent;
+      carSelect.addEventListener('change', function () {
+        var picked = CARS[carSelect.value];
+        if (!picked) { oilLabel.textContent = OIL_LABEL_DEFAULT; return; }
+        oilLabel.textContent = picked.oilName === '엔진오일'
+          ? OIL_LABEL_DEFAULT
+          : '3. ' + picked.oilName + ' 점검하고 몇 km 탔나요?';
+      });
+    }
 
     /* 숫자만 남기기 (쉼표·km 입력 허용) */
     [totalInput, oilInput].forEach(function (input) {
