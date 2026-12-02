@@ -40,6 +40,7 @@
   /* ---------- 2. 차종 목록 (제조사 탭 · 차급 필터) ---------- */
   var browser = document.querySelector('.car-browser');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-maker-tab]'));
+  var groupTabs = Array.prototype.slice.call(document.querySelectorAll('[data-maker-group]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('[data-maker-panel]'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('[data-grade]'));
   var emptyNote = document.getElementById('search-empty');
@@ -84,9 +85,18 @@
     applyGrade();
   }
 
+  function syncGroup(group) {
+    groupTabs.forEach(function (g) {
+      g.setAttribute('aria-pressed', String(g.getAttribute('data-maker-group') === group));
+    });
+    tabs.forEach(function (t) { t.hidden = t.getAttribute('data-group') !== group; });
+  }
+
   function showMaker(maker, opts) {
     var target = panelOf(maker);
     if (!target) { return; }
+    var tab = tabs.filter(function (t) { return t.getAttribute('data-maker-tab') === maker; })[0];
+    if (tab) { syncGroup(tab.getAttribute('data-group')); }
     tabs.forEach(function (t) {
       t.setAttribute('aria-pressed', String(t.getAttribute('data-maker-tab') === maker));
     });
@@ -94,6 +104,15 @@
     if (!(opts && opts.keepGrade)) { setGrade('all'); }
     if (emptyNote) { emptyNote.hidden = true; }
   }
+
+  groupTabs.forEach(function (g) {
+    g.addEventListener('click', function () {
+      var group = g.getAttribute('data-maker-group');
+      syncGroup(group);
+      var first = tabs.filter(function (t) { return t.getAttribute('data-group') === group; })[0];
+      if (first) { showMaker(first.getAttribute('data-maker-tab')); }
+    });
+  });
 
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {

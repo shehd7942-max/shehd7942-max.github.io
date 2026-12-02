@@ -154,28 +154,28 @@ summary:focus-visible {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
   background: rgba(255, 255, 255, .1);
   border: 1px solid rgba(255, 255, 255, .18);
   color: #dce8f7;
   flex: 0 0 auto;
 }
-.brand-ico { width: 24px; height: 24px; stroke-width: 1.8; }
+.brand-ico { width: 26px; height: 26px; stroke-width: 1.8; }
 .brand-text { display: grid; gap: 1px; min-width: 0; }
 .brand-name {
   display: block;
-  font-size: 1.02rem;
+  font-size: 1.14rem;
   font-weight: 800;
-  letter-spacing: .12em;
+  letter-spacing: .13em;
   line-height: 1.2;
   color: #fff;
   white-space: nowrap;
 }
 .brand-sub {
   display: block;
-  font-size: .7rem;
+  font-size: .76rem;
   font-weight: 700;
   letter-spacing: .04em;
   color: #93a4b8;
@@ -321,6 +321,38 @@ h4 { font-size: 1.05rem; font-weight: 800; }
 .hero-home { display: block; }
 .hero-in { position: relative; z-index: 1; display: grid; gap: 26px; }
 .hero-grid { display: grid; gap: 28px; align-items: center; }
+
+/* ---------- 카스펙북 배너 (첫 화면 상단) ---------- */
+.hero-brand {
+  display: grid;
+  gap: 2px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
+.hb-en {
+  margin: 0 0 2px;
+  font-size: clamp(.74rem, 1.7vw, .92rem);
+  font-weight: 800;
+  letter-spacing: .38em;
+  color: #7fa9e8;
+}
+.hb-ko {
+  margin: 0;
+  font-size: clamp(2.75rem, 9vw, 4.7rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+  color: #fff;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, .34);
+}
+.hb-sub {
+  margin: 10px 0 0;
+  font-size: clamp(.86rem, 2.1vw, .98rem);
+  line-height: 1.55;
+  font-weight: 600;
+  color: #a2b3c7;
+  max-width: 46ch;
+}
 
 .hero h1 {
   color: #fff;
@@ -621,6 +653,45 @@ h4 { font-size: 1.05rem; font-weight: 800; }
 /* =========================================================
    차종 목록 — 제조사 탭 · 차급 필터 · 모델 카드
    ========================================================= */
+.maker-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.group-tab {
+  flex: 1 1 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: inherit;
+  font-size: .98rem;
+  font-weight: 800;
+  min-height: 56px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+.group-tab:hover { border-color: #b3c4d8; color: var(--ink); }
+.group-tab[aria-pressed="true"] {
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #fff;
+  box-shadow: 0 10px 22px -16px rgba(14, 22, 33, .95);
+}
+.gt-sub {
+  font-size: .74rem;
+  font-weight: 700;
+  color: #8494a6;
+  white-space: nowrap;
+}
+.group-tab[aria-pressed="true"] .gt-sub { color: #b8c7d9; }
+
 .maker-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -799,6 +870,7 @@ h4 { font-size: 1.05rem; font-weight: 800; }
 .gen-row:hover .gr-arrow { color: var(--link); transform: translateX(2px); }
 
 /* 검색 중에는 모든 제조사 패널을 연다 (JS가 붙이는 표시) */
+.car-browser.is-searching .maker-groups { display: none; }
 .car-browser.is-searching .maker-tabs { display: none; }
 .car-browser.is-searching .grade-row { display: none; }
 .car-browser.is-searching .panel-note { display: none; }
@@ -1290,6 +1362,8 @@ table.spec td, table.spec th { word-break: keep-all; }
 @media (max-width: 640px) {
   .maker-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .maker-tab { justify-content: center; white-space: normal; text-align: center; }
+  .group-tab { flex: 1 1 0; padding: 9px 10px; gap: 6px; font-size: .92rem; }
+  .gt-sub { font-size: .68rem; }
 }
 
 @media (max-width: 760px) {
@@ -1307,6 +1381,8 @@ table.spec td, table.spec th { word-break: keep-all; }
   .hero-in { gap: 22px; }
   .hero-grid { gap: 22px; }
   .hero h1 { max-width: none; }
+  .hero-brand { padding-bottom: 16px; }
+  .hb-sub { margin-top: 8px; }
   .search-card { padding: 17px; border-radius: 18px; gap: 12px; }
   .hero-chips { padding-top: 18px; }
 
@@ -1384,18 +1460,21 @@ table.spec td, table.spec th { word-break: keep-all; }
 
 /* 아주 좁은 화면(320~380px) */
 @media (max-width: 430px) {
-  .brand-name { font-size: .86rem; letter-spacing: .08em; }
-  .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
-  .brand-ico { width: 20px; height: 20px; }
-  .brand-sub { font-size: .64rem; }
+  .brand-name { font-size: .98rem; letter-spacing: .09em; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 10px; }
+  .brand-ico { width: 22px; height: 22px; }
+  .brand-sub { font-size: .68rem; }
   .fs-btn { padding: 6px 8px; font-size: .74rem; min-height: 34px; }
   .fs-group { padding: 2px; gap: 2px; }
 }
 
 @media (max-width: 380px) {
   .wrap { padding: 0 13px; }
-  .hero-home { padding: 24px 0 28px; }
+  .hero-home { padding: 22px 0 28px; }
   .hero h1 { font-size: 1.52rem; }
+  .hb-ko { font-size: 2.6rem; letter-spacing: -0.06em; }
+  .hb-en { letter-spacing: .28em; font-size: .7rem; }
+  .group-tab { min-height: 50px; font-size: .86rem; }
   .search-card { padding: 14px; border-radius: 16px; }
   .card-title { font-size: 1rem; }
   .field input, .field select, .kw-input input { font-size: .94rem; min-height: 48px; }
