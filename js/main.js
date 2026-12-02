@@ -1,7 +1,7 @@
 /* =========================================================
-   내차 소모품 안내소 — 공통 스크립트 (3차 개편)
-   1) 글씨 크기 조절  2) 차종+연식 선택기  3) 차종 검색
-   4) 주행거리로 교체 시기 확인  5) 쿠팡 버튼(시제품 안내)
+   카스펙북(CAR SPEC BOOK) — 공통 스크립트
+   1) 글씨 크기 조절  2) 차량 선택기 + 이름 검색
+   3) 제조사 탭 · 차급 필터  4) 주행거리 교체 시기  5) 쿠팡 버튼(시제품 안내)
    ========================================================= */
 (function () {
   'use strict';
@@ -37,9 +37,165 @@
     return window[globalName] || null;
   }
 
-  /* ---------- 2. 차종 + 연식 선택기 ---------- */
+  /* ---------- 2. 차종 목록 (제조사 탭 · 차급 필터) ---------- */
+  var browser = document.querySelector('.car-browser');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-maker-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-maker-panel]'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-grade]'));
+  var emptyNote = document.getElementById('search-empty');
+
+  function panelOf(maker) {
+    return panels.filter(function (p) { return p.getAttribute('data-maker-panel') === maker; })[0] || null;
+  }
+
+  function modelsOf(panel) {
+    return panel ? Array.prototype.slice.call(panel.querySelectorAll('.model-card')) : [];
+  }
+
+  function activeMaker() {
+    var on = tabs.filter(function (t) { return t.getAttribute('aria-pressed') === 'true'; })[0];
+    return on ? on.getAttribute('data-maker-tab') : null;
+  }
+
+  function activeGrade() {
+    var on = chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })[0];
+    return on ? on.getAttribute('data-grade') : 'all';
+  }
+
+  function applyGrade() {
+    var grade = activeGrade();
+    var panel = panelOf(activeMaker());
+    if (!panel) { return; }
+    var shown = 0;
+    modelsOf(panel).forEach(function (m) {
+      var cats = ' ' + (m.getAttribute('data-cats') || '') + ' ';
+      var hit = grade === 'all' || cats.indexOf(' ' + grade + ' ') !== -1;
+      m.hidden = !hit;
+      if (hit) { shown += 1; }
+    });
+    var empty = panel.querySelector('.panel-empty');
+    if (empty) { empty.hidden = shown !== 0; }
+  }
+
+  function setGrade(grade) {
+    chips.forEach(function (c) {
+      c.setAttribute('aria-pressed', String(c.getAttribute('data-grade') === grade));
+    });
+    applyGrade();
+  }
+
+  function showMaker(maker, opts) {
+    var target = panelOf(maker);
+    if (!target) { return; }
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-pressed', String(t.getAttribute('data-maker-tab') === maker));
+    });
+    panels.forEach(function (p) { p.hidden = p !== target; });
+    if (!(opts && opts.keepGrade)) { setGrade('all'); }
+    if (emptyNote) { emptyNote.hidden = true; }
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      showMaker(tab.getAttribute('data-maker-tab'));
+    });
+  });
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      setGrade(chip.getAttribute('data-grade'));
+    });
+  });
+
+  /* 주소에 ?maker=기아 나 #maker-기아 가 있으면 그 탭으로 연다 (상세 페이지의 제조사 링크) */
+  (function () {
+    if (!tabs.length) { return; }
+    var fromQuery = null;
+    try {
+      fromQuery = new URLSearchParams(window.location.search).get('maker');
+    } catch (e) { fromQuery = null; }
+    var fromHash = null;
+    if (window.location.hash.indexOf('#maker-') === 0) {
+      fromHash = decodeURIComponent(window.location.hash.replace('#maker-', ''));
+    }
+    var wanted = fromQuery || fromHash;
+    if (wanted && panelOf(wanted)) { showMaker(wanted); }
+  })();
+
+  /* ---------- 3. 차량 선택기 + 이름 검색 ---------- */
   var pickerForm = document.getElementById('car-picker');
   var PICK_DATA = readData('pick-data', 'CAR_PICKER_DATA');
+
+  var searchInput = document.getElementById('car-search');
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/\s+/g, '');
+  }
+
+  /* 목록에서 이름으로 찾기 — 찾는 동안에는 모든 제조사를 연다 */
+  function filterCars(query, scrollTo) {
+    var q = norm(query);
+    var searching = q !== '';
+    var total = 0;
+
+    if (browser) { browser.classList.toggle('is-searching', searching); }
+
+    if (!searching) {
+      panels.forEach(function (p) { p.hidden = true; });
+      var current = panelOf(activeMaker());
+      if (current) { current.hidden = false; }
+      modelsOf(current).forEach(function (m) {
+        m.hidden = false;
+        Array.prototype.forEach.call(m.querySelectorAll('.gen-row'), function (row) { row.hidden = false; });
+      });
+      panels.forEach(function (p) {
+        var empty = p.querySelector('.panel-empty');
+        if (empty) { empty.hidden = true; }
+      });
+      if (emptyNote) { emptyNote.hidden = true; }
+      setGrade('all');
+      return;
+    }
+
+    panels.forEach(function (panel) { panel.hidden = false; });
+    panels.forEach(function (panel) {
+      var shownInPanel = 0;
+      modelsOf(panel).forEach(function (m) {
+        var rows = Array.prototype.slice.call(m.querySelectorAll('.gen-row'));
+        var rowHit = 0;
+        rows.forEach(function (row) {
+          var hit = norm(row.getAttribute('data-search')).indexOf(q) !== -1;
+          row.hidden = !hit;
+          if (hit) { rowHit += 1; }
+        });
+        var modelHit = norm(m.getAttribute('data-search')).indexOf(q) !== -1;
+        var show = modelHit || rowHit > 0;
+        m.hidden = !show;
+        if (show) {
+          shownInPanel += 1;
+          total += 1;
+        }
+      });
+      var empty = panel.querySelector('.panel-empty');
+      if (empty) { empty.hidden = true; }
+    });
+    if (emptyNote) { emptyNote.hidden = total !== 0; }
+
+    if (scrollTo) {
+      var target = document.getElementById('cars');
+      if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  }
+
+  if (searchInput) {
+    var searchTimer = null;
+    searchInput.addEventListener('input', function () {
+      window.clearTimeout(searchTimer);
+      var value = searchInput.value;
+      searchTimer = window.setTimeout(function () { filterCars(value, false); }, 140);
+    });
+  }
+
   if (pickerForm && PICK_DATA) {
     var DATA = PICK_DATA;
     var makerSel = document.getElementById('pick-maker');
@@ -118,8 +274,17 @@
 
     pickerForm.addEventListener('submit', function (ev) {
       ev.preventDefault();
+
+      /* 1) 연식까지 골랐으면 바로 그 차의 규격 페이지로 */
       if (genSel.value) {
         window.location.href = 'cars/' + genSel.value + '.html';
+        return;
+      }
+      /* 2) 이름을 적었으면 목록에서 찾아 준다 */
+      var q = searchInput ? searchInput.value.trim() : '';
+      if (q) {
+        filterCars(q, true);
+        if (hint) { hint.textContent = '목록에서 「' + q + '」을(를) 찾았습니다. 카드를 눌러 규격을 확인하세요.'; }
         return;
       }
       if (!makerSel.value) { say('먼저 제조사를 골라 주세요.'); makerSel.focus(); return; }
@@ -127,49 +292,6 @@
       say('연식을 골라 주세요.');
       genSel.focus();
     });
-  }
-
-  /* ---------- 3. 차종 검색 ---------- */
-  var searchInput = document.getElementById('car-search');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.car-card[data-search]'));
-  var searchEmpty = document.getElementById('search-empty');
-
-  function filterCards() {
-    var q = searchInput ? searchInput.value.trim().toLowerCase().replace(/\s+/g, '') : '';
-    var shown = 0;
-    cards.forEach(function (card) {
-      var hay = (card.dataset.search || '').toLowerCase().replace(/\s+/g, '');
-      var hit = q === '' || hay.indexOf(q) !== -1;
-      card.hidden = !hit;
-      if (hit) { shown += 1; }
-    });
-    document.querySelectorAll('.maker-head').forEach(function (h) {
-      var block = h.parentElement;
-      var grid = block ? block.querySelector('.card-grid') : h.nextElementSibling;
-      var any = grid && grid.querySelector('.car-card:not([hidden])');
-      h.hidden = !any;
-      if (grid) { grid.hidden = !any; }
-      var nav = block ? block.querySelector('.model-nav') : null;
-      if (nav) { nav.hidden = q !== ''; }
-    });
-    if (searchEmpty) { searchEmpty.hidden = shown !== 0; }
-  }
-
-  if (searchInput && cards.length) {
-    searchInput.addEventListener('input', filterCards);
-    var form = document.getElementById('car-search-form');
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        filterCards();
-        var first = cards.filter(function (c) { return !c.hidden; })[0];
-        if (first) {
-          first.scrollIntoView({ block: 'center' });
-          var link = first.querySelector('a.btn');
-          if (link) { link.focus({ preventScroll: true }); }
-        }
-      });
-    }
   }
 
   /* ---------- 4. 주행거리로 교체 시기 확인 ---------- */
@@ -259,13 +381,13 @@
       });
 
       /* 달력 기준 안내 */
-      html += '<div class="result-card" style="border-left-color:#8c5a2b">' +
+      html += '<div class="result-card" style="border-left-color:#2b5c96">' +
         '<span class="r-name">에어컨 필터</span>' +
         '<span class="badge badge-soon">달력 기준</span>' +
         '<p class="r-msg">주행거리보다 <strong>1년에 한 번</strong>이 기준입니다. 장마 전인 5~6월에 갈면 여름철 냄새와 김서림이 줄어듭니다.</p>' +
         '</div>';
 
-      html += '<div class="result-card" style="border-left-color:#8c5a2b">' +
+      html += '<div class="result-card" style="border-left-color:#2b5c96">' +
         '<span class="r-name">타이어 공기압</span>' +
         '<span class="badge badge-soon">한 달에 한 번</span>' +
         '<p class="r-msg">주행거리와 상관없이 <strong>한 달에 한 번</strong>, 주행 전(타이어가 식은 상태)에 확인하세요. 겨울에는 기온이 내려가 공기압도 같이 떨어집니다.</p>' +

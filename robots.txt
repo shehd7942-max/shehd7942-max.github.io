@@ -1,4 +1,4 @@
-# 내차 소모품 안내소 — 검색 로봇 안내
+# 카스펙북(CAR SPEC BOOK) — 검색 로봇 안내
 # 주소: GitHub Pages (https://shehd7942-max.github.io/)
 
 User-agent: *
