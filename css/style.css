@@ -948,11 +948,11 @@ table.spec .when { font-weight: 800; white-space: nowrap; }
 .tire-table td { white-space: nowrap; }
 .row-k {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   min-width: 0;
 }
-.row-k .ico { color: var(--link); opacity: .85; flex: 0 0 auto; }
+.row-k .ico { color: var(--link); opacity: .85; flex: 0 0 auto; margin-top: 1px; }
 
 /* ---------- 안내 상자 ---------- */
 .note {
