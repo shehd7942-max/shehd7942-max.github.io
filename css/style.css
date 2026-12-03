@@ -108,23 +108,7 @@ summary:focus-visible {
 }
 .skip:focus { left: 8px; top: 8px; }
 
-/* ---------- 시제품 안내 띠 ---------- */
-.proto-note {
-  background: #fdf3e3;
-  border-bottom: 1px solid #ecd9b8;
-  color: #6b3e0a;
-  font-size: .8rem;
-  line-height: 1.55;
-}
-.proto-note .wrap {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding-top: 8px;
-  padding-bottom: 8px;
-}
-.proto-note .pn-ico { flex: 0 0 auto; margin-top: 1px; opacity: .8; }
-.proto-note .pn-body { min-width: 0; }
+/* ---------- 시제품 안내 띠 (쓰지 않음) ---------- */
 
 /* ---------- 머리말 ---------- */
 .site-head {
@@ -322,37 +306,7 @@ h4 { font-size: 1.05rem; font-weight: 800; }
 .hero-in { position: relative; z-index: 1; display: grid; gap: 26px; }
 .hero-grid { display: grid; gap: 28px; align-items: center; }
 
-/* ---------- 카스펙북 배너 (첫 화면 상단) ---------- */
-.hero-brand {
-  display: grid;
-  gap: 2px;
-  padding: 0 0 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, .14);
-}
-.hb-en {
-  margin: 0 0 2px;
-  font-size: clamp(.74rem, 1.7vw, .92rem);
-  font-weight: 800;
-  letter-spacing: .38em;
-  color: #7fa9e8;
-}
-.hb-ko {
-  margin: 0;
-  font-size: clamp(2.75rem, 9vw, 4.7rem);
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  line-height: 1.04;
-  color: #fff;
-  text-shadow: 0 2px 26px rgba(0, 0, 0, .34);
-}
-.hb-sub {
-  margin: 10px 0 0;
-  font-size: clamp(.86rem, 2.1vw, .98rem);
-  line-height: 1.55;
-  font-weight: 600;
-  color: #a2b3c7;
-  max-width: 46ch;
-}
+/* ---------- 카스펙북 배너 (첫 화면) — 지금은 머리말 로고만 쓴다 ---------- */
 
 .hero h1 {
   color: #fff;
@@ -622,15 +576,27 @@ h4 { font-size: 1.05rem; font-weight: 800; }
 .btn-line { background: #fff; color: var(--link); border-color: #c9d6e6; }
 .btn-line:hover { background: #f1f6fc; border-color: var(--link); }
 .btn-buy {
-  background: #fff;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f8fe 100%);
   color: var(--link);
-  border: 2px dashed #a9bdd6;
+  border: 1px solid #b9cde3;
+  box-shadow: 0 1px 0 rgba(29, 79, 161, .06), 0 6px 18px rgba(24, 45, 72, .06);
   font-size: 1rem;
   min-height: 56px;
   padding: 12px 18px;
   width: 100%;
+  justify-content: center;
+  gap: 8px;
 }
-.btn-buy:hover { background: #f1f6fc; border-color: var(--link); }
+.btn-buy:hover {
+  background: #eef5fd;
+  border-color: var(--link);
+  color: #163f80;
+}
+.btn-buy .buy-out {
+  font-size: .92em;
+  font-weight: 700;
+  opacity: .75;
+}
 .btn-buy small { font-weight: 700; }
 .btn-wide { width: 100%; }
 
@@ -1012,20 +978,7 @@ table.spec .when { font-weight: 800; white-space: nowrap; }
 .note-ok { background: var(--ok-pale); border-color: #cde3d1; color: var(--ok); }
 .note-ok .note-ico { color: var(--ok); }
 
-/* ---------- 광고 자리 ---------- */
-.ad-slot {
-  margin: 34px 0;
-  border: 1px dashed #c9d6e6;
-  background: #f7fafd;
-  border-radius: 14px;
-  padding: 16px;
-  text-align: center;
-  color: #5f7080;
-  font-size: .8rem;
-  font-weight: 700;
-  line-height: 1.5;
-}
-.ad-slot .ad-label { display: block; font-size: .88rem; color: #2e4258; margin-bottom: 2px; }
+/* ---------- 광고 자리 (승인 전에는 화면에 그리지 않는다) ---------- */
 
 /* ---------- 주행거리 체크 ---------- */
 .checker {
@@ -1229,50 +1182,113 @@ table.spec .when { font-weight: 800; white-space: nowrap; }
 .hero-car h1 { color: #fff; margin-bottom: .34em; }
 .hero-car .lead,
 .hero-car .lead p { color: #b9c6d6; margin: 0; }
-.hero-car .lead { max-width: 48ch; }
+.hero-car .lead { max-width: 60ch; }
 .hero-car .lead strong { color: #fff; }
-.hero .gen {
-  display: inline-block;
-  margin: 0 0 10px;
-  padding: 4px 13px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .1);
-  border: 1px solid rgba(255, 255, 255, .14);
-  color: #d7e4f3;
-  font-weight: 800;
+
+/* 차급·세대 배지 */
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.hero-tags .tag-body {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 8px;
+  background: #6e9fd8;
+  color: #0d1a2a;
+  font-weight: 900;
+  font-size: .78rem;
+  letter-spacing: .01em;
+}
+.hero-tags .tag-gen {
+  color: #c6d4e4;
+  font-weight: 700;
   font-size: .84rem;
   line-height: 1.45;
-  max-width: 100%;
 }
-.car-visual {
+
+/* 핵심 요약 카드 — 엔진오일 · 와이퍼 · 공기압 */
+.summary-cards {
   display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 16px 16px 14px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, .05);
-  border: 1px solid rgba(255, 255, 255, .12);
-  --thumb-bg: #1b2634;
-  --thumb-ink: #cbd9e8;
-  --thumb-line: rgba(255, 255, 255, .14);
-  color: var(--thumb-ink);
+  gap: 12px;
+  margin-top: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
-.cv-chip {
-  font-size: .72rem;
+.sum-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 18px 18px 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 10px 26px rgba(8, 16, 28, .22);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.sum-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, #1d4fa1, #6f9bcc 70%, rgba(111, 155, 204, .15));
+}
+.sum-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(8, 16, 28, .28); }
+.sum-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.sum-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 10px;
+  background: #edf3fb;
+  color: var(--link);
+}
+.sum-label {
+  font-size: .9rem;
   font-weight: 800;
-  letter-spacing: .04em;
-  color: var(--thumb-ink);
-  opacity: .85;
+  color: #1d4a7a;
+  overflow-wrap: anywhere;
 }
-.cv-art { width: 100%; max-width: 260px; }
-.cv-body {
-  font-size: .76rem;
-  font-weight: 700;
-  color: var(--thumb-ink);
-  opacity: .85;
-  text-align: center;
-  line-height: 1.4;
+.sum-value {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: clamp(1.4rem, 3.4vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
 }
+.sum-value .unit { font-size: .74em; font-weight: 700; color: var(--ink-soft); }
+.sum-desc {
+  display: block;
+  font-size: .84rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+.sum-more {
+  margin-top: 10px;
+  font-size: .78rem;
+  font-weight: 800;
+  color: var(--link);
+}
+.sum-card:hover .sum-more { text-decoration: underline; }
 
 /* 차체 그림(stroke) 공통 */
 .body-art { display: block; width: 100%; }
@@ -1329,6 +1345,19 @@ table.spec .when { font-weight: 800; white-space: nowrap; }
 .mini-specs .ms-k { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
 .mini-specs .ms-k .ico { color: var(--link); opacity: .85; }
 
+/* 문장으로 이어지는 목록(list-plain)은 플렉스 정렬을 쓰지 않는다.
+   굵은 글씨가 문장 중간에 오므로, 오른쪽으로 밀면 사이가 벌어진다. */
+.mini-specs.list-plain li {
+  display: block;
+  padding: 8px 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.mini-specs.list-plain b {
+  margin-left: 0;
+  text-align: left;
+}
+
 /* =========================================================
    넘침 원천 차단
    ========================================================= */
@@ -1338,14 +1367,14 @@ body { max-width: 100%; }
 .wrap, .hero, .hero-in, .hero-grid, .hero-copy, .search-card, .picker-row, .field,
 .kw, .kw-input, .model-card, .model-grid, .maker-panel, .big-spec, .issue, .note,
 .checker, .result-card, .table-wrap, .site-foot, .foot-grid > div, .big-specs > *,
-.field-grid > *, .jump li, .car-visual, .maker-tabs, .gen-row, .hero-chips {
+.field-grid > *, .jump li, .maker-tabs, .gen-row, .hero-chips {
   min-width: 0;
 }
 
 .hero h1, .big-spec .value, .big-spec .desc, .issue p, .note-body p,
 table.spec th, table.spec td, .brand-name, .search-hint, .lead,
 .jump a, .btn, .fs-btn, .car-meta,
-.crumb, .eyebrow, .hero-badges li, .cv-body, .model-name, .gr-spec,
+.crumb, .eyebrow, .hero-badges li, .model-name, .gr-spec,
 .kw-label, .panel-note, .hero-chips a, .maker-tab, .grade-chip {
   overflow-wrap: anywhere;
 }
@@ -1381,8 +1410,6 @@ table.spec td, table.spec th { word-break: keep-all; }
   .hero-in { gap: 22px; }
   .hero-grid { gap: 22px; }
   .hero h1 { max-width: none; }
-  .hero-brand { padding-bottom: 16px; }
-  .hb-sub { margin-top: 8px; }
   .search-card { padding: 17px; border-radius: 18px; gap: 12px; }
   .hero-chips { padding-top: 18px; }
 
@@ -1437,10 +1464,10 @@ table.spec td, table.spec th { word-break: keep-all; }
 }
 
 @media (min-width: 760px) {
-  .hero-top { grid-template-columns: minmax(0, 1fr) 250px; align-items: center; }
   .picker-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .jump { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .model-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .summary-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (min-width: 980px) {
@@ -1455,7 +1482,6 @@ table.spec td, table.spec th { word-break: keep-all; }
 
 @media (min-width: 1100px) {
   .hero-car { padding: 38px 34px 32px; }
-  .hero-car .hero-top { grid-template-columns: minmax(0, 1fr) 300px; }
 }
 
 /* 아주 좁은 화면(320~380px) */
@@ -1472,8 +1498,6 @@ table.spec td, table.spec th { word-break: keep-all; }
   .wrap { padding: 0 13px; }
   .hero-home { padding: 22px 0 28px; }
   .hero h1 { font-size: 1.52rem; }
-  .hb-ko { font-size: 2.6rem; letter-spacing: -0.06em; }
-  .hb-en { letter-spacing: .28em; font-size: .7rem; }
   .group-tab { min-height: 50px; font-size: .86rem; }
   .search-card { padding: 14px; border-radius: 16px; }
   .card-title { font-size: 1rem; }
@@ -1490,7 +1514,6 @@ table.spec td, table.spec th { word-break: keep-all; }
   table.spec caption { padding-left: 13px; padding-right: 13px; }
   .issue { padding: 18px 16px; }
   .sources { padding: 4px 16px; }
-  .proto-note { font-size: .74rem; }
   .eyebrow { font-size: .72rem; padding: 5px 11px; }
   .hero-badges li { font-size: .76rem; padding: 5px 10px; }
 }

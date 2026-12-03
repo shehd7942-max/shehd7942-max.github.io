@@ -1,7 +1,7 @@
 /* =========================================================
    카스펙북(CAR SPEC BOOK) — 공통 스크립트
    1) 글씨 크기 조절  2) 차량 선택기 + 이름 검색
-   3) 제조사 탭 · 차급 필터  4) 주행거리 교체 시기  5) 쿠팡 버튼(시제품 안내)
+   3) 제조사 탭 · 차급 필터  4) 주행거리 교체 시기
    ========================================================= */
 (function () {
   'use strict';
@@ -443,22 +443,4 @@
     });
   }
 
-  /* ---------- 5. 쿠팡 버튼 (시제품 안내) ---------- */
-  document.querySelectorAll('[data-coupang]').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      var box = btn.closest('.buy-block');
-      var product = btn.getAttribute('data-coupang');
-      var status = box ? box.querySelector('.buy-status') : null;
-      if (!status && box) {
-        status = document.createElement('p');
-        status.className = 'buy-status buy-note';
-        status.setAttribute('aria-live', 'polite');
-        box.appendChild(status);
-      }
-      if (status) {
-        status.innerHTML = '<strong>시제품이라 아직 이동하지 않습니다.</strong> 쿠팡파트너스 승인 뒤 이 버튼에 링크가 연결됩니다. (검색어: ' + product + ')';
-      }
-    });
-  });
 })();
