@@ -1530,3 +1530,17 @@ html[data-fontsize="22"] .maker-tab { font-size: .84rem; }
 
 /* hidden 속성이 레이아웃 규칙(display:flex 등)에 밀리지 않게 */
 [hidden] { display: none !important; }
+
+/* 주요 메뉴 · 목차 · 안내 문서 */
+.site-menu { background: var(--navy-700); }
+.site-menu ul { list-style: none; margin-top: 0; margin-bottom: 0; padding-top: 8px; padding-bottom: 8px; display: flex; flex-wrap: wrap; gap: 8px; }
+.site-menu li { flex: 1 1 28%; margin: 0; }
+.site-menu a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px 8px; border: 1px solid rgba(255,255,255,.22); border-radius: 10px; color: #fff; font-weight: 700; text-decoration: none; word-break: keep-all; }
+.site-menu a[aria-current="page"] { background: #fff; color: var(--navy-800); }
+.toc { margin: 28px 0; padding: 20px; background: var(--paper); border-radius: 16px; border: 1px solid var(--brand-tint); }
+.toc h2 { margin-top: 0; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.toc li { margin: 0; }
+.toc a { display: block; height: 100%; min-height: 60px; padding: 12px 14px; border-radius: 12px; background: var(--brand-pale); color: var(--ink); text-decoration: none; }
+.toc span { display: block; color: var(--ink-soft); font-size: .9em; }
+.wrap.doc { padding-top: 32px; padding-bottom: 48px; word-break: keep-all; overflow-wrap: anywhere; }
