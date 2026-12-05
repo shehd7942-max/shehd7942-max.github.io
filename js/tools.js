@@ -76,9 +76,25 @@
     sel.innerHTML = html || '<option value="">맞는 엔진 정보가 없습니다</option>';
     sel.disabled = !html;
   }
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  };
   function preselectFromUrl(sel) {
+    if (!sel) return false;
+    sel.addEventListener('change', function () { if (sel.value) store.set('csb-car', sel.value); });
     var m = /[?&]car=([a-z0-9\-]+)/.exec(location.search);
-    if (m && sel && findCar(m[1])) { sel.value = m[1]; return true; }
+    var slug = m ? m[1] : store.get('csb-car');
+    if (slug && findCar(slug) && sel.querySelector('option[value="' + slug + '"]')) {
+      sel.value = slug;
+      if (!m) {
+        var tip = document.createElement('span');
+        tip.className = 'hint my-car-tip';
+        tip.textContent = '지난번에 고른 차를 불러왔어요. 다른 차는 목록에서 바꾸세요.';
+        sel.parentNode.appendChild(tip);
+      }
+      return true;
+    }
     return false;
   }
   function radioVal(name) {
@@ -400,8 +416,204 @@
     });
   }
 
+
+  /* =========================================================
+     6. 자동차 할부
+     ========================================================= */
+  function initLoan() {
+    var form = $('loan-form'); if (!form) return;
+    var out = $('ln-out');
+    function toggle() { $('ln-balloon-wrap').hidden = radioVal('ln-type') !== 'balloon'; }
+    form.querySelectorAll('input[name="ln-type"]').forEach(function (r) { r.addEventListener('change', toggle); });
+    toggle();
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var price = num($('ln-price')) * 10000, down = num($('ln-down')) * 10000;
+      var months = Math.round(num($('ln-months'))), rate = num($('ln-rate'));
+      var type = radioVal('ln-type');
+      var P = price - down;
+      if (!price || P <= 0) { out.innerHTML = '<p class="note note-warn" role="alert">차량 가격과 선수금을 확인해 주세요. 빌리는 돈이 0원보다 커야 합니다.</p>'; return; }
+      if (!months || months < 1 || months > 120) { out.innerHTML = '<p class="note note-warn" role="alert">할부 기간을 1~120개월 사이로 넣어 주세요.</p>'; return; }
+      var r = rate / 100 / 12, rows = [], bal = P, totalInt = 0, first = 0, last = 0;
+      var balloon = type === 'balloon' ? P * Math.min(90, num($('ln-balloon'))) / 100 : 0;
+      for (var i = 1; i <= months; i++) {
+        var interest = bal * r, principal, pay;
+        if (type === 'equal-principal') { principal = P / months; pay = principal + interest; }
+        else {
+          var amortBase = P - balloon;
+          var annuity = r ? (amortBase * r) / (1 - Math.pow(1 + r, -months)) + balloon * r : amortBase / months;
+          if (type === 'balloon') { principal = annuity - interest; if (i === months) principal += balloon; pay = annuity + (i === months ? balloon : 0); }
+          else { pay = r ? (P * r) / (1 - Math.pow(1 + r, -months)) : P / months; principal = pay - interest; }
+        }
+        bal = Math.max(0, bal - principal); totalInt += interest;
+        if (i === 1) first = pay; if (i === months) last = pay;
+        rows.push([i, pay, principal, interest, bal]);
+      }
+      var heroLabel = type === 'equal-principal' ? '첫 달 내는 돈 (점점 줄어요)' : '매달 내는 돈';
+      var heroVal = type === 'balloon' ? won(first) : won(first);
+      var sub = '빌리는 돈 ' + manwon(P) + ' · ' + months + '개월 · 연 ' + rate + '%';
+      var html = hero(heroLabel, heroVal, sub);
+      html += '<table class="out-table">' +
+        row('빌리는 돈 (할부 원금)', manwon(P), '', '차량 가격 ' + manwon(price) + ' − 선수금 ' + manwon(down)) +
+        row('총 이자', won(totalInt)) +
+        row('총 내는 돈 (원금 + 이자)', manwon(P + totalInt), 'total') +
+        (type === 'equal-principal' ? row('마지막 달 내는 돈', won(last)) : '') +
+        (type === 'balloon' ? row('마지막 달 한꺼번에 내는 돈', manwon(last), '', '유예금 ' + manwon(balloon) + ' + 그달 할부금') : '') +
+        row('차값 + 선수금 + 이자 합계', manwon(price + totalInt), '', '취등록세·보험료는 빠져 있어요') +
+        '</table>';
+      var show = rows.filter(function (x, idx) { return idx < 12 || idx === rows.length - 1; });
+      html += '<details class="checker" style="padding:14px 18px"><summary style="font-weight:800;cursor:pointer;min-height:40px;display:flex;align-items:center">월별 상환표 보기 (처음 12개월 + 마지막 달)</summary><div class="table-wrap"><table class="out-table" style="margin-top:10px"><tr><th scope="col">회차</th><td><b>내는 돈</b></td><td><b>원금</b></td><td><b>이자</b></td><td><b>남은 원금</b></td></tr>' +
+        show.map(function (x) { return '<tr><th scope="row">' + x[0] + '회</th><td>' + won(x[1]) + '</td><td>' + won(x[2]) + '</td><td>' + won(x[3]) + '</td><td>' + won(x[4]) + '</td></tr>'; }).join('') +
+        '</table></div></details>';
+      out.innerHTML = html;
+    });
+  }
+
+  /* =========================================================
+     7. 자동차 정기검사 시기 (비사업용 승용차)
+     ========================================================= */
+  function ymd(d) { return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function addYears(d, n) { var x = new Date(d.getTime()); x.setFullYear(x.getFullYear() + n); return x; }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function dayDiff(a, b) { return Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / 86400000); }
+  function parseDate(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function finePenalty(lateDays) { // 검사기간 만료 후 지연 일수
+    if (lateDays <= 0) return 0;
+    if (lateDays <= 30) return 40000;
+    if (lateDays >= 115) return 600000;
+    return Math.min(600000, 40000 + Math.floor((lateDays - 30) / 3) * 20000);
+  }
+  function initInspection() {
+    var form = $('insp-form'); if (!form) return;
+    var out = $('in-out');
+    function toggle() { var m = radioVal('in-mode'); $('in-reg-wrap').hidden = m !== 'reg'; $('in-exp-wrap').hidden = m !== 'exp'; }
+    form.querySelectorAll('input[name="in-mode"]').forEach(function (r) { r.addEventListener('change', toggle); }); toggle();
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      var exp, firstExp = null;
+      if (radioVal('in-mode') === 'reg') {
+        var reg = parseDate($('in-reg').value);
+        if (!reg) { out.innerHTML = '<p class="note note-warn" role="alert">처음 등록한 날짜를 골라 주세요.</p>'; return; }
+        exp = addDays(addYears(reg, 4), -1); firstExp = exp;
+        while (dayDiff(addDays(exp, 31), today) < 0) exp = addYears(exp, 2);
+      } else {
+        exp = parseDate($('in-exp').value);
+        if (!exp) { out.innerHTML = '<p class="note note-warn" role="alert">검사 유효기간 만료일을 골라 주세요.</p>'; return; }
+      }
+      var start = addDays(exp, -90), end = addDays(exp, 31);
+      var dStart = dayDiff(start, today), dEnd = dayDiff(end, today);
+      var status, label;
+      if (dStart > 0) { status = '아직 검사 기간이 아니에요'; label = '검사 시작까지 D-' + dStart; }
+      else if (dEnd >= 0) { status = '지금 검사받을 수 있어요'; label = '마감까지 D-' + dEnd; }
+      else { status = '검사 기간이 지났어요'; label = '마감 후 ' + (-dEnd) + '일 지남'; }
+      var html = hero(status, label, '검사 기간: ' + ymd(start) + ' ~ ' + ymd(end));
+      html += '<table class="out-table">' +
+        (firstExp && firstExp.getTime() !== exp.getTime() ? row('첫 검사 만료일', ymd(firstExp), '', '그 뒤 검사를 기간 안에 받았다고 보고 계산했어요. 못 받았다면 지금 바로 검사받으세요') : '') +
+        row('검사 유효기간 만료일', ymd(exp), '', '자동차등록증 아래쪽 검사 칸에 적힌 날짜와 같아야 해요') +
+        row('검사받을 수 있는 기간', ymd(start) + ' ~ ' + ymd(end), 'total', '만료일 90일 전부터 31일 뒤까지') +
+        row('이번에 받으면 다음 만료일', ymd(addYears(exp, 2)), '', '비영업용 승용차는 2년마다') +
+        (dEnd < 0 ? row('지금 받으면 과태료 (예상)', won(finePenalty(-dEnd)), '', '30일 이내 4만 원, 이후 3일마다 2만 원씩, 최대 60만 원') : row('늦으면 과태료', '4만 원부터', '', '마감 다음 날부터 30일 이내 4만 원, 최대 60만 원')) +
+        '</table>';
+      out.innerHTML = html;
+    });
+  }
+
+  /* =========================================================
+     8. 운전면허 갱신(적성검사) 시기
+     ========================================================= */
+  function ageOn(birth, d) { var a = d.getFullYear() - birth.getFullYear(); if (d.getMonth() < birth.getMonth() || (d.getMonth() === birth.getMonth() && d.getDate() < birth.getDate())) a--; return a; }
+  function initLicense() {
+    var form = $('lic-form'); if (!form) return;
+    var out = $('li-out');
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var birth = parseDate($('li-birth').value), base = parseDate($('li-base').value), kind = radioVal('li-kind');
+      if (!birth || !base) { out.innerHTML = '<p class="note note-warn" role="alert">생년월일과 마지막 갱신일(또는 합격일)을 골라 주세요.</p>'; return; }
+      if (dayDiff(base, birth) < 0) { out.innerHTML = '<p class="note note-warn" role="alert">갱신일이 생년월일보다 빠릅니다. 날짜를 다시 확인해 주세요.</p>'; return; }
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      var ageBase = ageOn(birth, base);
+      var cycle = ageBase >= 75 ? 3 : (ageBase >= 65 ? 5 : 10);
+      var dueYear = base.getFullYear() + cycle;
+      var bday = new Date(dueYear, birth.getMonth(), Math.min(birth.getDate(), new Date(dueYear, birth.getMonth() + 1, 0).getDate()));
+      var start = new Date(bday.getTime()); start.setMonth(start.getMonth() - 6);
+      var end = new Date(bday.getTime()); end.setMonth(end.getMonth() + 6);
+      var dS = dayDiff(start, today), dE = dayDiff(end, today);
+      var status = dS > 0 ? '아직 갱신 기간이 아니에요' : (dE >= 0 ? '지금 갱신할 수 있어요' : '갱신 기간이 지났어요');
+      var label = dS > 0 ? '시작까지 D-' + dS : (dE >= 0 ? '마감까지 D-' + dE : '마감 후 ' + (-dE) + '일 지남');
+      var ageAtDue = ageOn(birth, bday);
+      var test = (kind === '1' || ageAtDue >= 70) ? '적성검사 (신체검사 포함)' : '면허증 갱신';
+      var html = hero(status, label, '갱신 기간: ' + ymd(start) + ' ~ ' + ymd(end));
+      html += '<table class="out-table">' +
+        row('갱신 주기', cycle + '년', '', '마지막 갱신일(또는 합격일)에 만 ' + ageBase + '세 · 65세 미만 10년, 65~74세 5년, 75세 이상 3년') +
+        row('갱신 기간', ymd(start) + ' ~ ' + ymd(end), 'total', dueYear + '년 생일 앞뒤 6개월씩') +
+        row('받아야 하는 것', test, '', kind === '1' ? '1종 면허는 적성검사 대상' : '2종도 70세 이상이면 적성검사 대상') +
+        (ageAtDue >= 75 ? row('먼저 할 일', '교통안전교육 + 인지능력검사', '', '75세 이상은 갱신 전에 마쳐야 접수돼요') : '') +
+        row('기간을 넘기면', kind === '1' ? '과태료 3만 원' : '과태료 2만 원', '', '적성검사를 1년 넘게 안 받으면 면허가 취소될 수 있어요') +
+        '</table>';
+      out.innerHTML = html;
+    });
+  }
+
+  /* =========================================================
+     공통: 결과로 이동, 결과 공유 링크, 오류 제보
+     ========================================================= */
+  function formState(form) {
+    var p = new URLSearchParams();
+    form.querySelectorAll('input, select').forEach(function (el) {
+      if (el.type === 'radio') { if (el.checked) p.set(el.name, el.value); return; }
+      if (el.type === 'checkbox') { p.set(el.id, el.checked ? '1' : '0'); return; }
+      if (el.id && el.value !== '' && !el.disabled) p.set(el.id, el.value);
+    });
+    p.set('go', '1');
+    return location.origin + location.pathname + '?' + p.toString();
+  }
+  function restoreState(form) {
+    var p = new URLSearchParams(location.search);
+    if (p.get('go') !== '1') return;
+    var first = [], rest = [];
+    p.forEach(function (v, k) { if (/-(car|eng)$/.test(k)) first.push([k, v]); else rest.push([k, v]); });
+    first.sort(function (a) { return /-car$/.test(a[0]) ? -1 : 1; }).forEach(function (kv) {
+      var el = document.getElementById(kv[0]); if (!el || !form.contains(el)) return;
+      el.value = kv[1]; el.dispatchEvent(new Event('change'));
+    });
+    rest.forEach(function (kv) {
+      var k = kv[0], v = kv[1];
+      var radios = form.querySelectorAll('input[type="radio"][name="' + k + '"]');
+      if (radios.length) { radios.forEach(function (r) { r.checked = r.value === v; if (r.checked) r.dispatchEvent(new Event('change')); }); return; }
+      var el = document.getElementById(k); if (!el || !form.contains(el)) return;
+      if (el.type === 'checkbox') el.checked = v === '1'; else el.value = v;
+      el.dispatchEvent(new Event('input'));
+    });
+    setTimeout(function () { if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true })); }, 0);
+  }
+  function enhance(form) {
+    var out = form.querySelector('.calc-out'); if (!out) return;
+    form.addEventListener('submit', function () {
+      setTimeout(function () {
+        if (!out.querySelector('.out-hero')) return;
+        var bar = document.createElement('div');
+        bar.className = 'share-bar';
+        bar.innerHTML = '<button type="button" class="btn btn-line" data-share>결과 공유하기</button><button type="button" class="btn btn-line" data-copy>결과 링크 복사</button>' +
+          '<a class="share-fix" href="' + (location.pathname.indexOf('/tools/') >= 0 ? '../' : '') + 'contact.html">계산이 이상한가요? 알려 주세요</a><span class="share-msg" role="status"></span>';
+        out.appendChild(bar);
+        var url = formState(form), msg = bar.querySelector('.share-msg');
+        var shareBtn = bar.querySelector('[data-share]');
+        if (!navigator.share) shareBtn.hidden = true;
+        shareBtn.addEventListener('click', function () { navigator.share({ title: document.title, url: url }).catch(function () {}); });
+        bar.querySelector('[data-copy]').addEventListener('click', function () {
+          var done = function () { msg.textContent = '링크를 복사했어요. 카카오톡에 붙여 넣으면 같은 결과가 열려요.'; };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { window.prompt('아래 링크를 복사하세요', url); });
+          else window.prompt('아래 링크를 복사하세요', url);
+        });
+        if (window.innerWidth < 980) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 0);
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     commaInputs();
-    initCarTax(); initAcqTax(); initEvSubsidy(); initFuel(); initEvEff();
+    initCarTax(); initAcqTax(); initEvSubsidy(); initFuel(); initEvEff(); initLoan(); initInspection(); initLicense();
+    document.querySelectorAll('form.calc-form').forEach(function (f) { enhance(f); restoreState(f); });
   });
 })();

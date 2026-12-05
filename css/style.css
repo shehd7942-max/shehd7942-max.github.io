@@ -1664,3 +1664,30 @@ html[data-fontsize="22"] .maker-tab { font-size: .84rem; }
   .site-menu.v2 .mg::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 28px; background: linear-gradient(90deg, rgba(26,36,51,0), var(--navy-700)); pointer-events: none; }
 }
 @media (min-width: 980px) { .site-menu.v2 ul { flex-wrap: wrap; } }
+
+/* ===== v12: 계산기 편의 기능 ===== */
+.checked-line{font-size:.85rem;color:var(--muted,#667);margin:-4px 0 14px}
+.share-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed #d6dbe4}
+.share-bar .btn{min-height:42px;padding:8px 14px;font-size:.92rem}
+.btn-line{background:#fff;border:1px solid #c9d1de;color:inherit;border-radius:10px;cursor:pointer;font-weight:700}
+.share-fix{font-size:.88rem;color:var(--muted,#667);margin-left:auto}
+.share-msg{flex-basis:100%;font-size:.88rem;color:#1a7f4b}
+.share-msg:empty{display:none}
+.new-badge{font-style:normal;font-size:.68rem;font-weight:800;background:#ff5a36;color:#fff;border-radius:6px;padding:2px 6px;margin-left:4px;vertical-align:2px}
+.cat-chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-bottom:6px}
+.cat-chips a{flex:0 0 auto;padding:8px 14px;border:1px solid #c9d1de;border-radius:999px;text-decoration:none;font-weight:700;background:#fff}
+.tc-go{margin-top:auto;font-weight:700;color:var(--brand,#2457d6);font-size:.9rem}
+.tool-cards.compact .tool-card{padding:12px 14px}
+.tool-cards.compact .tool-card span:not(.tc-ico){font-size:.85rem}
+.sec-more{margin-left:auto;font-weight:700;text-decoration:none;font-size:.95rem}
+.season{background:#fff8ec;border:1px solid #f3dfb8;border-radius:16px;padding:16px 18px}
+.season-title{font-size:1.1rem;margin:0 0 10px}
+.season-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.season-list a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;background:#fff;border-radius:10px;text-decoration:none;color:inherit;border:1px solid #f0e3c8;min-height:44px}
+.season-list strong{font-size:.98rem}
+.season-list span{font-size:.86rem;color:var(--muted,#667)}
+@media (max-width:600px){.tool-cards.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tool-cards.home-grid .tool-card{padding:12px}.tool-cards.home-grid .tool-card span:not(.tc-ico){font-size:.8rem}}
+.quick-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.quick-chips span{width:100%;font-size:.85rem;opacity:.8;font-weight:700}
+.quick-chips a{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
+.quick-chips a:hover{background:rgba(255,255,255,.22)}

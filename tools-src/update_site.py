@@ -1,5 +1,5 @@
 import re,glob,sys
-sys.path.insert(0,__import__('os').path.dirname(__file__))
+sys.path.insert(0,'/home/claude/build')
 from make_tools import nav
 R='/home/claude/shehd7942-max.github.io/'
 NAVRE=re.compile(r'<nav class="site-menu[^"]*" aria-label="주요 메뉴">.*?</nav>',re.S)

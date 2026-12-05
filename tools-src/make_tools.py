@@ -4,11 +4,11 @@ about=open(R+'about.html',encoding='utf-8').read()
 HEADER=about[about.index('<a class="skip"'):about.index('</header>')+len('</header>')]
 FOOTER=about[about.index('<footer class="site-foot">'):about.index('</footer>')+len('</footer>')]
 SITE='https://carspecbook.com/'
-CSSV='11'
-JSV='12'
+CSSV='12'
+JSV='13'
 
 MENU=[('차량 정보','',[('차 찾기','index.html#car-picker','pick'),('차종 목록','index.html#cars','cars'),('교환주기','index.html#cycle','cycle'),('교체 시기','index.html#check','check')]),
-      ('계산기','mg-calc',[('계산기 전체','tools/index.html','tools'),('전기차 보조금','tools/ev-subsidy.html','ev-subsidy'),('취등록세','tools/acquisition-tax.html','acquisition-tax'),('자동차세','tools/car-tax.html','car-tax'),('유류비','tools/fuel-cost.html','fuel-cost'),('전비·연료비 비교','tools/ev-efficiency.html','ev-efficiency')]),
+      ('계산기','mg-calc',[('계산기 전체','tools/index.html','tools'),('전기차 보조금','tools/ev-subsidy.html','ev-subsidy'),('취등록세','tools/acquisition-tax.html','acquisition-tax'),('자동차세','tools/car-tax.html','car-tax'),('유류비','tools/fuel-cost.html','fuel-cost'),('할부','tools/loan.html','loan'),('검사 시기','tools/inspection.html','inspection'),('면허 갱신','tools/license.html','license')]),
       ('안내','',[('사이트 소개','about.html','about'),('문의하기','contact.html','contact'),('이용약관','terms.html','terms')])]
 
 def nav(prefix='', current=''):
@@ -21,9 +21,10 @@ def nav(prefix='', current=''):
         h+='</ul></div>'
     return h+'</div></nav>'
 
-SIDE=[('세금',[('🧾','취등록세 계산기','acquisition-tax'),('📅','자동차세 계산기','car-tax')]),
-      ('전기차',[('⚡','전기차 보조금 계산기','ev-subsidy'),('🔋','전비·연료비 비교','ev-efficiency')]),
-      ('운행비',[('⛽','유류비 계산기','fuel-cost')])]
+SIDE=[('차 살 때',[('💳','자동차 할부 계산기','loan'),('⚡','전기차 보조금 계산기','ev-subsidy')]),
+      ('세금',[('📅','자동차세 계산기','car-tax'),('🧾','취등록세 계산기','acquisition-tax')]),
+      ('타고 다닐 때',[('⛽','유류비 계산기','fuel-cost'),('🔋','전비·연료비 비교','ev-efficiency')]),
+      ('일정 챙기기',[('🔧','검사 시기 계산기','inspection'),('🪪','면허 갱신 시기 계산기','license')])]
 def side(current):
     h='<aside class="tool-side" aria-label="계산기 목차"><div class="ts-box"><h2><a href="index.html" style="all:unset;cursor:pointer">자동차 계산기 목차</a></h2><div class="ts-groups">'
     for g,items in SIDE:

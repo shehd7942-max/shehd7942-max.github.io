@@ -30,21 +30,32 @@ def sources(items):
     return '<h2>계산 기준과 출처</h2><ul class="src-list">' + ''.join('<li><a href="%s" target="_blank" rel="noopener">%s</a>%s</li>' % (u, t, (' — ' + d) if d else '') for t, u, d in items) + '</ul><p class="sub" style="color:var(--ink-mute);font-size:.86rem">계산 결과는 참고용 예상치입니다. 실제 금액은 고지서·관할 지자체·판매처에서 꼭 확인하세요. 입력한 값은 서버로 보내지 않습니다.</p>'
 
 PAGES = []
+CHECKED = '2026-12-05'
+TOOLS = [  # (slug, 아이콘, 이름, 설명, 분류, 새것)
+  ('car-tax','📅','자동차세 계산기','차종·연식으로 6월·12월 세금과 연납 할인','세금',False),
+  ('acquisition-tax','🧾','취등록세 계산기','신차·중고차, 전기차·경차·다자녀 감면','세금',False),
+  ('loan','💳','자동차 할부 계산기','선수금·기간·금리로 매달 내는 돈과 총 이자','차 살 때',True),
+  ('ev-subsidy','⚡','전기차 보조금 계산기','국고·전환지원금·지자체 합산과 실제 차값','차 살 때',False),
+  ('fuel-cost','⛽','유류비 계산기','고속도로 비율·시간까지 따진 출퇴근 기름값','타고 다닐 때',False),
+  ('ev-efficiency','🔋','전비·연료비 비교','전기차를 휘발유 연비로 치면 얼마일까','타고 다닐 때',False),
+  ('inspection','🔧','자동차 검사 시기 계산기','등록일로 정기검사 기간·D-day·과태료','일정 챙기기',True),
+  ('license','🪪','운전면허 갱신 시기 계산기','생년월일로 갱신 기간, 65·75세 주기','일정 챙기기',True),
+]
+def checked(src):
+    return '<p class="checked-line">최종 확인 %s · 기준: %s</p>' % (CHECKED, src)
+def related(slug):
+    cards=''.join('<a class="tool-card" href="%s.html"><span class="tc-ico" aria-hidden="true">%s</span><strong>%s</strong><span>%s</span></a>'%(t[0],t[1],t[2],t[3]) for t in TOOLS if t[0]!=slug)
+    return '<h2>다른 계산기도 써 보세요</h2><div class="tool-cards compact">'+cards+'</div>'
+
 
 # ---------------------------------------------------------------- 계산기 모음
 PAGES.append(dict(
   slug='index', extra_scripts=False,
-  title='자동차 계산기 모음 | 전기차 보조금·취등록세·자동차세·유류비 | 카스펙북',
+  title='자동차 계산기 모음 %d종 - 자동차세·취등록세·할부·유류비·검사 시기 (2026) | 카스펙북' % len(TOOLS),
   desc='전기차 보조금, 취등록세, 자동차세, 출퇴근 유류비, 전기차 전비와 내연기관 비교를 한곳에서 계산하세요. 차종을 고르면 배기량과 연비가 자동으로 들어갑니다.',
-  h1='자동차 계산기',
+  h1='자동차 계산기 모음 %d종' % len(TOOLS),
   lead='차 살 때, 탈 때 드는 돈을 한곳에서 계산하세요. 카스펙북에 있는 141개 차종은 고르기만 하면 배기량과 연비가 자동으로 들어갑니다.',
-  body='''<div class="tool-cards">
-<a class="tool-card" href="ev-subsidy.html"><span class="tc-ico" aria-hidden="true">⚡</span><strong>전기차 보조금 계산기</strong><span>차값과 사는 지역 보조금을 넣으면 국고·전환지원금·지자체 보조금과 실제 차값을 보여 줍니다.</span><span class="tc-go">계산하러 가기 →</span></a>
-<a class="tool-card" href="acquisition-tax.html"><span class="tc-ico" aria-hidden="true">🧾</span><strong>취등록세 계산기</strong><span>신차·중고차, 경차·전기차 감면, 다자녀 감면까지 넣어 등록할 때 낼 취득세를 계산합니다.</span><span class="tc-go">계산하러 가기 →</span></a>
-<a class="tool-card" href="car-tax.html"><span class="tc-ico" aria-hidden="true">📅</span><strong>자동차세 계산기</strong><span>차종과 첫 등록 연도를 고르면 올해 6월·12월에 낼 자동차세와 연납 할인액이 나옵니다.</span><span class="tc-go">계산하러 가기 →</span></a>
-<a class="tool-card" href="fuel-cost.html"><span class="tc-ico" aria-hidden="true">⛽</span><strong>유류비 계산기</strong><span>출퇴근 거리와 고속도로 비율을 넣으면 기름값, 걸리는 시간, 한 달·1년 비용을 계산합니다.</span><span class="tc-go">계산하러 가기 →</span></a>
-<a class="tool-card" href="ev-efficiency.html"><span class="tc-ico" aria-hidden="true">🔋</span><strong>전비·연료비 비교</strong><span>내 전기차 전비를 구하고, 같은 거리를 휘발유·경유차로 달리면 얼마인지 비교합니다.</span><span class="tc-go">계산하러 가기 →</span></a>
-</div>''' + note('info', '<strong>차량 번호로 조회는 왜 없나요?</strong> 차량 번호로 실제 고지된 세금을 보려면 본인 인증이 필요해 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>에서만 볼 수 있습니다. 카스펙북은 대신 차종과 연식을 고르면 같은 기준으로 계산해 드립니다.'),
+  body=(lambda: (lambda groups: '<nav class="cat-chips" aria-label="계산기 분류">'+''.join('<a href="#g%d">%s</a>'%(i,g) for i,g in enumerate(groups))+'</nav>'+''.join('<h2 id="g%d">%s</h2><div class="tool-cards">'%(i,g)+''.join('<a class="tool-card" href="%s.html"><span class="tc-ico" aria-hidden="true">%s</span><strong>%s%s</strong><span>%s</span><span class="tc-go">계산하러 가기 →</span></a>'%(t[0],t[1],t[2],' <em class="new-badge">NEW</em>' if t[5] else '',t[3]) for t in TOOLS if t[4]==g)+'</div>' for i,g in enumerate(groups)))(['차 살 때','세금','타고 다닐 때','일정 챙기기']))() + note('info', '<strong>차량 번호로 조회는 왜 없나요?</strong> 차량 번호로 실제 고지된 세금을 보려면 본인 인증이 필요해 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>에서만 볼 수 있습니다. 카스펙북은 대신 차종과 연식을 고르면 같은 기준으로 계산해 드립니다.'),
 ))
 
 # ---------------------------------------------------------------- 자동차세
@@ -54,7 +65,7 @@ PAGES.append(dict(
   desc='차종과 첫 등록 연도만 고르면 2026·2027년 자동차세를 계산합니다. 배기량별 세율, 차령 경감(최대 50%), 지방교육세, 6월·12월 납부액, 1월 연납 할인까지 한 번에 보여 줍니다.',
   h1='자동차세 계산기',
   lead='차종을 고르면 배기량이 자동으로 들어갑니다. 첫 등록 연도만 맞추면 올해 6월과 12월에 낼 돈이 나옵니다. (비영업용 승용차 기준)',
-  body='<form class="checker calc-form" id="tax-form" novalidate><div class="field-grid">' +
+  body=checked('지방세법·지방세법 시행령') + '<form class="checker calc-form" id="tax-form" novalidate><div class="field-grid">' +
     field('tx-car', '1. 차종 (선택)', '<select id="tx-car"></select>', '목록에 없으면 비워 두고 배기량만 넣으세요.') +
     field('tx-eng', '2. 엔진', '<select id="tx-eng" disabled></select>') +
     '</div><div class="field-grid" style="margin-top:18px">' +
@@ -74,7 +85,7 @@ PAGES.append(dict(
       ('수원시 자동차세 안내', 'https://www.suwon.go.kr/sw-www/deptHome/dep_tax/tax01/eco04_03_03/eco04_03_03_09.jsp', 'cc당 세액, 차령 경감식, 10만 원 이하 6월 전액 고지'),
       ('서울시 자동차세 자주 묻는 질문', 'https://news.seoul.go.kr/gov/archives/200212', '1월 연납 시 연간 약 4.57% 할인'),
       ('현대자동차 자동차 세금 안내', 'https://www.hyundai.com/kr/ko/e/customer/guide/system/tax-car', '전기·수소차 자동차세'),
-    ]),
+    ]) + related('car-tax'),
   faq=[('중고차를 샀는데 자동차세가 줄어드나요?', '네. 차령 경감은 차를 산 날이 아니라 처음 등록한 날을 기준으로 하므로, 오래된 중고차는 처음부터 줄어든 세금을 냅니다.'),
        ('1월에 연납하면 얼마나 아끼나요?', '1월에 1년치를 미리 내면 2월~12월분의 5%가 빠져 1년 세금이 약 4.57% 줄어듭니다. 3월·6월·9월에도 남은 기간만큼 할인받을 수 있습니다.'),
        ('하이브리드차도 배기량으로 내나요?', '네. 하이브리드차는 엔진 배기량을 기준으로 일반 승용차와 같은 세율이 적용됩니다.')],
@@ -87,7 +98,7 @@ PAGES.append(dict(
   desc='신차와 중고차 취득세(취등록세)를 계산합니다. 승용차 7%, 경차 4% 세율과 전기차 140만 원·경차 75만 원·다자녀 감면, 2027년 전기차 감면 축소안까지 반영했습니다.',
   h1='취등록세 계산기',
   lead='차를 등록할 때 한 번 내는 취득세를 계산합니다. 신차는 부가세를 뺀 금액, 중고차는 실제 산 값과 시가표준액 중 큰 금액이 기준입니다.',
-  body='<form class="checker calc-form" id="acq-form" novalidate><div class="field-grid">' +
+  body=checked('지방세법·지방세특례제한법, 행정안전부 개편안') + '<form class="checker calc-form" id="acq-form" novalidate><div class="field-grid">' +
     seg('aq-new', '1. 새 차인가요?', [('new', '신차'), ('used', '중고차')]) +
     field('aq-kind', '2. 차 종류', select('aq-kind', [('car', '승용차 (일반)'), ('light', '경차 (1,000cc 미만)'), ('van', '승합차'), ('truck', '화물차')])) +
     '</div><div class="field-grid" style="margin-top:18px">' +
@@ -109,7 +120,7 @@ PAGES.append(dict(
       ('수원시 하이브리드·전기자동차 감면', 'https://www.suwon.go.kr/sw-www/deptHome/dep_traffic/traffic05/traffic05-04/traffic05-04-04/traffic05-04-04-03.jsp', '전기차 140만 원(2026년 말), 수소차(2027년 말)'),
       ('경북매일 — 2026년 지방세제 개편안', 'https://kbmaeil.com/article/20260826500358', '2027년부터 전기차 감면 70만 원 축소안'),
       ('현대자동차 세금 안내', 'https://www.hyundai.com/kr/ko/e/customer/guide/system/tax-car', '다자녀 가구 취득세 감면'),
-    ]),
+    ]) + related('acquisition-tax'),
   faq=[('신차 가격 그대로 7%를 곱하면 되나요?', '아니요. 신차는 부가세(10%)를 뺀 공급가액이 기준이라 견적서 금액에 그대로 7%를 곱하면 실제보다 많이 나옵니다.'),
        ('전기차 보조금을 받아도 취득세 감면을 받나요?', '네. 보조금과 취득세 감면은 따로 적용됩니다.'),
        ('공채는 꼭 사야 하나요?', '등록할 때 지역별로 정해진 공채를 사야 하지만, 보통 바로 할인해 팔고 그 차액만 부담합니다. 금액은 지역마다 다릅니다.')],
@@ -122,7 +133,7 @@ PAGES.append(dict(
   desc='2026년 전기차 보조금을 계산합니다. 차량 기본가격 5,300만·8,500만 원 구간, 국고 최대 580만 원, 내연차 전환지원금 최대 100만 원, 지자체 보조금을 합쳐 실제 차값을 보여 줍니다.',
   h1='전기차 보조금 계산기',
   lead='차량 기본가격과 사는 지역의 보조금을 넣으면 받을 수 있는 보조금과 실제 차값을 계산합니다.',
-  body='<form class="checker calc-form" id="ev-form" novalidate><div class="field-grid">' +
+  body=checked('기후에너지환경부 2026년 보조금 지침') + '<form class="checker calc-form" id="ev-form" novalidate><div class="field-grid">' +
     field('ev-rule', '1. 적용 기준', select('ev-rule', [('2026', '2026년 기준 (확정)'), ('2027', '2027년 예정안')])) +
     field('ev-size', '2. 차 크기', select('ev-size', [('mid', '중형·대형 승용 (최대 580만 원)'), ('small', '소형·경형 승용 (최대 530만 원)')])) +
     '</div><div class="field-grid" style="margin-top:18px">' +
@@ -139,7 +150,7 @@ PAGES.append(dict(
       ('시사프리즘 — 5,300만 원의 선', 'https://www.giprism.com/news/articleView.html?idxno=12616', '2027년 경계 5,000만·8,000만 원 계획, 전환지원금'),
       ('닷키프레스 — 2026 보조금 개편', 'https://dotkeypress.kr/drivertip/article/53712/', '소형 최대 530만 원, 전환지원금 조건'),
       ('무공해차 통합누리집', 'https://ev.or.kr', '차종별 국고 보조금, 지자체 보조금과 남은 대수'),
-    ]),
+    ]) + related('ev-subsidy'),
   faq=[('전환지원금은 누구나 받나요?', '처음 출고 후 3년이 넘은 휘발유·경유차를 폐차하거나 팔고 전기차를 사는 경우에 받습니다. 하이브리드차나 가족 사이 거래는 빠집니다.'),
        ('옵션을 넣어 5,300만 원을 넘으면 보조금이 줄어드나요?', '구간은 옵션을 뺀 기본가격으로 정해집니다. 다만 판매 조건은 차종마다 다를 수 있어 계약 전에 판매처에 확인하세요.'),
        ('보조금은 언제 정해지나요?', '정부가 해마다 1월쯤 차종별 금액을 공고하고, 지자체는 그 뒤 예산에 맞춰 공고합니다.')],
@@ -152,7 +163,7 @@ PAGES.append(dict(
   desc='차종을 고르고 출퇴근 거리와 고속도로 비율만 넣으면 기름값, 걸리는 시간, 통행료, 한 달·1년 유류비를 계산합니다. 2026년 11월 넷째 주 전국 평균 유가 기준.',
   h1='유류비 계산기',
   lead='내 차 연비와 길 구성(고속도로·일반도로)을 함께 따져 출퇴근 기름값과 걸리는 시간을 계산합니다.',
-  body='<form class="checker calc-form" id="fuel-form" novalidate><div class="field-grid">' +
+  body=checked('오피넷 2026년 11월 넷째 주 전국 평균') + '<form class="checker calc-form" id="fuel-form" novalidate><div class="field-grid">' +
     field('fu-car', '1. 차종 (선택)', '<select id="fu-car"></select>') +
     field('fu-eng', '2. 엔진', '<select id="fu-eng" disabled></select>') +
     '</div><div class="field-grid" style="margin-top:18px">' +
@@ -175,7 +186,7 @@ PAGES.append(dict(
     sources([
       ('연합뉴스(한민족센터 게재) — 11월 넷째 주 유가', 'https://www.koreancenter.or.kr/news/articleView.html?idxno=1446210', '휘발유 1,854.1원, 경유 1,841.1원'),
       ('오피넷 (한국석유공사)', 'https://www.opinet.co.kr', '오늘의 지역별 유가'),
-    ]),
+    ]) + related('fuel-cost'),
   faq=[('도로별 연비는 어떻게 정했나요?', '차종 제원표의 공인 복합연비를 바탕으로 고속도로는 15% 좋게, 일반도로는 12% 나쁘게 잡은 대략값입니다. 계기판 연비를 알면 직접 넣는 것이 가장 정확합니다.'),
        ('한 달 비용에 통행료도 들어가나요?', '네. 편도 통행료를 넣으면 왕복 여부에 맞춰 한 번 비용과 한 달 비용에 함께 더합니다.')],
 ))
@@ -187,7 +198,7 @@ PAGES.append(dict(
   desc='달린 거리와 충전량으로 전기차 전비(km/kWh)를 구하고, 같은 거리를 휘발유·경유차로 달릴 때 기름값과 비교합니다. 전기차를 내연기관 연비로 환산한 값도 보여 줍니다.',
   h1='전비 계산과 연료비 비교',
   lead='내 전기차 전비를 구하고, 같은 돈으로 휘발유차라면 리터당 몇 km를 달리는 셈인지 바꿔 보여 줍니다.',
-  body='<form class="checker calc-form" id="eff-form" novalidate>' +
+  body=checked('오피넷 유가') + '<form class="checker calc-form" id="eff-form" novalidate>' +
     seg('ef-mode', '1. 전비를 어떻게 넣을까요?', [('direct', '전비를 알고 있어요'), ('measure', '달린 거리와 충전량으로 계산')]) +
     '<div id="ef-direct"><div class="field-grid" style="margin-top:18px">' +
     field('ef-car', '차종 (선택)', '<select id="ef-car"></select>') +
@@ -209,7 +220,84 @@ PAGES.append(dict(
     sources([
       ('오피넷 (한국석유공사)', 'https://www.opinet.co.kr', '휘발유·경유 가격'),
       ('연합뉴스(한민족센터 게재) — 11월 넷째 주 유가', 'https://www.koreancenter.or.kr/news/articleView.html?idxno=1446210', '기본값 1,854원(휘발유)'),
-    ]),
+    ]) + related('ev-efficiency'),
   faq=[('전비 5km/kWh면 좋은 편인가요?', '중형 전기 SUV 기준으로 보통 수준입니다. 소형 전기차는 6km/kWh 이상, 대형 SUV는 4km/kWh 안팎이 많습니다.'),
        ('충전 단가는 얼마로 넣어야 하나요?', '집 완속 충전, 아파트 공용 충전, 고속도로 급속 충전의 단가가 모두 다릅니다. 주로 쓰는 충전기의 단가를 넣으세요.')],
+))
+
+# ---------------------------------------------------------------- 할부
+PAGES.append(dict(
+  slug='loan',
+  title='자동차 할부 계산기 2026 | 선수금·기간·금리로 월 납입금과 총 이자 | 카스펙북',
+  desc='차량 가격, 선수금, 할부 기간, 금리만 넣으면 매달 내는 돈과 총 이자를 계산합니다. 원리금균등·원금균등·유예(잔존가) 할부를 비교하고 월별 상환표도 볼 수 있습니다.',
+  h1='자동차 할부 계산기',
+  lead='차값에서 선수금을 빼고 남은 돈을 몇 개월, 몇 %로 나눠 내면 매달 얼마인지 계산합니다.',
+  body=checked('원리금균등·원금균등 상환 공식') + '<form class="checker calc-form" id="loan-form" novalidate><div class="field-grid">' +
+    field('ln-price', '1. 차량 가격', num_input('ln-price', '만원', placeholder='예: 3,500'), '옵션·할인을 반영한 최종 차값') +
+    field('ln-down', '2. 선수금 (먼저 내는 돈)', num_input('ln-down', '만원', value='0'), '없으면 0') +
+    field('ln-months', '3. 할부 기간', num_input('ln-months', '개월', value='36', comma=False), '보통 36·48·60개월') +
+    field('ln-rate', '4. 연 금리', num_input('ln-rate', '%', value='5.5', comma=False), '견적서·캐피탈 안내의 연 이율 (무이자면 0)') +
+    '</div><div style="margin-top:18px">' +
+    seg('ln-type', '5. 갚는 방식', [('equal', '매달 같은 금액 (원리금균등)'), ('equal-principal', '원금을 똑같이 (원금균등)'), ('balloon', '마지막에 몰아서 (유예 할부)')]) +
+    '</div><div id="ln-balloon-wrap" class="field-grid" style="margin-top:14px">' +
+    field('ln-balloon', '마지막에 낼 비율 (유예금)', num_input('ln-balloon', '%', value='30', comma=False), '빌린 돈의 몇 %를 마지막 달에 낼지') +
+    '</div>' + BTN + '<div class="calc-out" id="ln-out" aria-live="polite"></div></form>' +
+    '<h2>갚는 방식 쉽게 비교</h2><table class="out-table"><tr><th scope="row">원리금균등<small>대부분의 자동차 할부</small></th><td>매달 같은 금액</td></tr><tr><th scope="row">원금균등<small>처음에 많이, 갈수록 적게</small></th><td>총 이자가 가장 적음</td></tr><tr><th scope="row">유예(잔존가) 할부<small>마지막 달에 큰 금액</small></th><td>월 부담은 작고 총 이자는 큼</td></tr></table>' +
+    note('info', '금리는 신용점수, 선수금 비율, 할부 기간, 판매사 프로모션에 따라 달라집니다. 실제 금리는 판매처나 캐피탈 견적서로 확인하세요. 등록할 때 내는 <a href="acquisition-tax.html">취등록세</a>는 따로 계산해 보세요.') +
+    sources([
+      ('금융감독원 금융상품통합비교공시', 'https://finlife.fss.or.kr', '금융회사별 대출 금리 비교'),
+    ]) + related('loan'),
+  faq=[('선수금을 많이 내면 얼마나 아끼나요?', '빌리는 돈이 줄어드는 만큼 이자도 줄어듭니다. 계산기에서 선수금만 바꿔 총 이자를 비교해 보세요.'),
+       ('유예 할부는 어떤 경우에 쓰나요?', '매달 부담을 줄이고 마지막에 차를 팔거나 다시 할부로 갈아탈 계획일 때 씁니다. 마지막 달에 큰돈이 필요하고 총 이자가 늘어난다는 점을 꼭 생각하세요.'),
+       ('무이자 할부도 계산되나요?', '금리에 0을 넣으면 됩니다. 이 경우 빌린 돈을 개월 수로 나눈 금액이 매달 내는 돈입니다.')],
+))
+
+# ---------------------------------------------------------------- 검사 시기
+PAGES.append(dict(
+  slug='inspection',
+  title='자동차 검사 시기 계산기 2026 | 정기검사 기간·D-day·과태료 계산 | 카스펙북',
+  desc='처음 등록한 날짜나 검사 유효기간 만료일로 자동차 정기검사 받을 기간과 남은 날짜, 늦었을 때 과태료를 계산합니다. 만료일 90일 전부터 31일 후까지 검사할 수 있습니다.',
+  h1='자동차 검사 시기 계산기',
+  lead='새 차는 처음 등록하고 4년 뒤 첫 검사, 그다음부터는 2년마다 검사받습니다. 날짜만 넣으면 검사 기간과 남은 날을 알려 드립니다. (비영업용 승용차 기준)',
+  body=checked('자동차관리법 시행규칙, 찾기쉬운 생활법령정보') + '<form class="checker calc-form" id="insp-form" novalidate>' +
+    seg('in-mode', '1. 무엇을 알고 있나요?', [('reg', '처음 등록한 날짜'), ('exp', '검사 유효기간 만료일')]) +
+    '<div class="field-grid" style="margin-top:18px"><div id="in-reg-wrap">' + field('in-reg', '처음 등록한 날짜 (최초 등록일)', '<input id="in-reg" type="date" min="1990-01-01" max="2030-12-31">', '자동차등록증 ⑥ 최초등록일') + '</div>' +
+    '<div id="in-exp-wrap">' + field('in-exp', '검사 유효기간 만료일', '<input id="in-exp" type="date" min="2000-01-01" max="2035-12-31">', '자동차등록증 뒷면 검사 기록 맨 아래 날짜') + '</div></div>' +
+    BTN + '<div class="calc-out" id="in-out" aria-live="polite"></div></form>' +
+    '<h2>검사 주기와 과태료</h2><table class="out-table"><tr><th scope="row">새 차 첫 검사<small>비영업용 승용</small></th><td>등록 후 4년</td></tr><tr><th scope="row">그다음부터</th><td>2년마다</td></tr><tr><th scope="row">검사받을 수 있는 기간</th><td>만료일 90일 전 ~ 31일 후</td></tr><tr><th scope="row">늦은 지 30일 이내</th><td>과태료 4만 원</td></tr><tr><th scope="row">31일째부터</th><td>3일마다 2만 원 더</td></tr><tr><th scope="row">115일 이상</th><td>60만 원</td></tr></table>' +
+    note('warn', '사는 지역과 연료에 따라 배출가스 검사가 더해진 <strong>종합검사</strong> 대상일 수 있습니다. 정확한 만료일과 검사 종류는 자동차등록증이나 TS 사이버검사소에서 확인하세요. 영업용·승합·화물차는 주기가 다릅니다.') +
+    sources([
+      ('찾기쉬운 생활법령정보 — 정기검사 대상과 주기', 'https://www.easylaw.go.kr/CSA/template/hwp/csm/675/2-2-1-30/parsed/content.view.html', '만료일 전 90일 ~ 후 31일'),
+      ('찾기쉬운 생활법령정보 — 정기검사 과태료', 'https://www.easylaw.go.kr/CSA/template/hwp/csm/1454/2-2-1-12/parsed/content.view.html', '4만 원부터 최대 60만 원'),
+      ('경주시 — 검사 유효기간표', 'https://gyeongju.go.kr/open_content/ko/page.do?mnu_uid=231', '비영업용 승용 2년, 신차 4년'),
+      ('TS 사이버검사소', 'https://www.cyberts.kr', '검사 예약과 내 차 검사일 조회'),
+    ]) + related('inspection'),
+  faq=[('만료일이 지났는데 바로 과태료가 나오나요?', '아니요. 만료일 뒤 31일까지는 검사 기간이라 과태료가 없습니다. 그 뒤부터 과태료가 붙습니다.'),
+       ('일찍 받으면 다음 검사도 당겨지나요?', '검사 기간 안에 받으면 원래 만료일에 받은 것으로 봐서 다음 만료일은 그대로 2년 뒤입니다.'),
+       ('전기차도 검사를 받나요?', '네. 전기차도 같은 주기로 정기검사를 받습니다. 배출가스 검사는 없습니다.')],
+))
+
+# ---------------------------------------------------------------- 면허 갱신
+PAGES.append(dict(
+  slug='license',
+  title='운전면허 갱신 시기 계산기 2026 | 적성검사 기간, 65세·75세 주기 | 카스펙북',
+  desc='생년월일과 마지막 갱신일만 넣으면 운전면허 갱신(적성검사) 기간을 계산합니다. 2026년부터 바뀐 생일 앞뒤 6개월 기준, 65세 이상 5년·75세 이상 3년 주기를 반영했습니다.',
+  h1='운전면허 갱신 시기 계산기',
+  lead='2026년부터 운전면허 갱신 기간은 "갱신하는 해 생일 앞뒤 6개월"로 바뀌었습니다. 생년월일과 마지막 갱신일만 넣으세요.',
+  body=checked('도로교통법 제87조, 경찰청 2026년 달라지는 도로교통법령') + '<form class="checker calc-form" id="lic-form" novalidate><div class="field-grid">' +
+    field('li-birth', '1. 생년월일', '<input id="li-birth" type="date" min="1920-01-01" max="2010-12-31" value="1965-01-01">') +
+    field('li-base', '2. 마지막 갱신일 (처음이면 면허 합격일)', '<input id="li-base" type="date" min="1990-01-01" max="2030-12-31">', '면허증 앞면 발급일') +
+    '</div><div style="margin-top:18px">' + seg('li-kind', '3. 면허 종류', [('1', '1종 (보통·대형)'), ('2', '2종 (보통·소형)')]) + '</div>' +
+    BTN + '<div class="calc-out" id="li-out" aria-live="polite"></div></form>' +
+    '<h2>나이별 갱신 주기</h2><table class="out-table"><tr><th scope="row">65세 미만</th><td>10년마다</td></tr><tr><th scope="row">65세 ~ 74세</th><td>5년마다</td></tr><tr><th scope="row">75세 이상</th><td>3년마다 + 교통안전교육</td></tr><tr><th scope="row">갱신 기간</th><td>그해 생일 앞뒤 6개월</td></tr></table>' +
+    '<p>나이는 마지막 갱신일(처음이면 합격일) 기준입니다. 2종 면허도 70세 이상이면 신체검사가 들어간 적성검사를 받아야 합니다.</p>' +
+    note('info', '정확한 갱신 기간은 면허증 뒷면이나 <a href="https://www.safedriving.or.kr" target="_blank" rel="noopener">도로교통공단 안전운전 통합민원</a>에서 본인 인증 후 확인할 수 있습니다. 2025년 이전에 갱신 대상이었던 분은 종전 기간이 적용될 수 있어요.') +
+    sources([
+      ('찾기쉬운 생활법령정보 — 정기적성검사 대상', 'https://www.easylaw.go.kr/CSA/template/hwp/csm/668/3-2-1-22/parsed/content.view.html', '10년·5년·3년 주기, 생일 앞뒤 6개월'),
+      ('경찰청 — 2026년 달라지는 도로교통법령', 'https://jincci.korcham.net/file/dext5uploaddata/2026/[경찰청] 2026년 달라지는 도로교통법령.pdf', '갱신 기간을 생일 기준으로 변경'),
+      ('쿠키뉴스 — 고령 운전자 적성검사 안내', 'https://www.kukinews.com/article/view/kuk202602010037', '70세 이상 2종 적성검사'),
+    ]) + related('license'),
+  faq=[('기간을 넘기면 어떻게 되나요?', '1종 적성검사는 과태료 3만 원, 2종 갱신은 2만 원입니다. 적성검사 기간을 1년 넘게 넘기면 면허가 취소될 수 있습니다.'),
+       ('온라인으로도 갱신할 수 있나요?', '도로교통공단 안전운전 통합민원에서 온라인 신청이 됩니다. 75세 이상처럼 교육이 필요한 경우는 제한될 수 있습니다.'),
+       ('부모님 면허 갱신 시기도 확인할 수 있나요?', '부모님 생년월일과 면허증 발급일을 넣으면 됩니다. 65세가 넘었다면 주기가 5년으로 짧아졌을 수 있어요.')],
 ))
