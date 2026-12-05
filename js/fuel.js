@@ -6,7 +6,7 @@
   var selProd = $('fu-prod'), selSido = $('fu-sido'), selSgg = $('fu-sgg');
   var avgBox = $('fu-avg'), info = $('fu-info'), list = $('fu-list');
   var PROD = { B027: '휘발유', D047: '경유', B034: '고급휘발유', K015: 'LPG(자동차용 부탄)' };
-  var BRAND = { SKE: 'SK에너지', GSC: 'GS칼텍스', HDO: '현대오일뱅크', SOL: 'S-OIL', RTE: '자영 알뜰', RTX: '고속도로 알뜰', NHO: '농협 알뜰', ETC: '자가상표', E1G: 'E1', SKG: 'SK가스' };
+  var BRAND = { SKE: 'SK에너지', GSC: 'GS칼텍스', HDO: '현대오일뱅크', SOL: 'S-OIL', RTE: '자영 알뜰', RTO: '자영 알뜰', RTX: '고속도로 알뜰', NHO: '농협 알뜰', ETC: '자가상표', E1G: 'E1', SKG: 'SK가스' };
   var sidoAvg = {};
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
