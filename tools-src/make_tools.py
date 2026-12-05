@@ -3,7 +3,7 @@ R='/home/claude/shehd7942-max.github.io/'
 about=open(R+'about.html',encoding='utf-8').read()
 HEADER=about[about.index('<a class="skip"'):about.index('</header>')+len('</header>')]
 FOOTER=about[about.index('<footer class="site-foot">'):about.index('</footer>')+len('</footer>')]
-SITE='https://shehd7942-max.github.io/'
+SITE='https://carspecbook.com/'
 CSSV='11'
 JSV='12'
 

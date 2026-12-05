@@ -1,5 +1,5 @@
 # 카스펙북(CAR SPEC BOOK) — 검색 로봇 안내
-# 주소: GitHub Pages (https://shehd7942-max.github.io/)
+# 주소: https://carspecbook.com/ (GitHub Pages)
 
 User-agent: *
 Allow: /
@@ -12,4 +12,4 @@ Allow: /
 User-agent: Daumoa
 Allow: /
 
-Sitemap: https://shehd7942-max.github.io/sitemap.xml
+Sitemap: https://carspecbook.com/sitemap.xml
