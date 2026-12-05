@@ -53,12 +53,11 @@ def page(slug, title, desc, h1, lead, body, faq=None, extra_scripts=True, crumb=
 <meta property="og:type" content="website">
 <meta property="og:url" content="%s">
 <meta property="og:site_name" content="카스펙북">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9G27EJJ8D8"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-W6CJD4ZS"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-gtag('config', 'G-9G27EJJ8D8');
 </script>
 <link rel="stylesheet" href="../css/style.css?v=%s">
 '''%(title,desc,url,title,desc,url,CSSV)
