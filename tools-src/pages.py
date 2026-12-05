@@ -144,11 +144,12 @@ PAGES.append(dict(
     BTN + '<div class="calc-out" id="ev-out" aria-live="polite"></div></form>' +
     note('info', '<strong>남은 보조금 대수는 실시간으로 바뀝니다.</strong> 우리 지역 지자체 보조금과 남은 대수는 <a href="https://ev.or.kr" target="_blank" rel="noopener">무공해차 통합누리집</a>에서 매일 확인하세요. 카스펙북은 그 금액으로 계산만 도와드립니다.') +
     '<h2>2026년 보조금 구간</h2><table class="out-table"><tr><th scope="row">기본가격 5,300만 원 미만</th><td>보조금 100%</td></tr><tr><th scope="row">5,300만 원 이상 ~ 8,500만 원 미만</th><td>보조금 50%</td></tr><tr><th scope="row">8,500만 원 이상</th><td>보조금 없음</td></tr><tr><th scope="row">중형·대형 / 소형·경형 최대</th><td>580만 / 530만 원</td></tr><tr><th scope="row">내연차 전환지원금</th><td>최대 100만 원</td></tr></table>' +
-    '<p>2027년에는 경계선을 5,000만 원과 8,000만 원으로 낮출 계획이 발표되어 있습니다. 차종별 금액은 해마다 1월 공고 뒤 바뀝니다.</p>' +
+    '<div class="note note-info"><div class="note-body"><p><strong>2027년 바뀔 예정인 것 (아직 확정 전)</strong></p><ul style="margin:0 0 .6em;padding-left:1.2em"><li>보조금 100% 기준 5,300만 → 5,000만 원 미만</li><li>50% 구간 5,000만~8,000만 원</li><li>전기차 취득세 감면 한도 140만 → 70만 원</li><li>개소세 감면 한도 300만 → 200만 원</li></ul><p>세금 감면은 12월 국회 통과 뒤 확정, 차종별 보조금은 1월 공고 뒤 결정</p></div></div>' +
     sources([
       ('뉴스트리 — 2026 보조금 기준', 'https://www.newstree.kr/newsView/ntr202601020024', '가격 구간 100%·50%·0%, 최대 580만 원, 전환 시 680만 원'),
       ('시사프리즘 — 5,300만 원의 선', 'https://www.giprism.com/news/articleView.html?idxno=12616', '2027년 경계 5,000만·8,000만 원 계획, 전환지원금'),
       ('닷키프레스 — 2026 보조금 개편', 'https://dotkeypress.kr/drivertip/article/53712/', '소형 최대 530만 원, 전환지원금 조건'),
+      ('토스뱅크 — 전기차 보조금 2027 달라지는 점', 'https://www.tossbank.com/articles/electric-car-2027', '2027년 보조금 구간, 취득세·개소세 감면 한도 축소 예정'),
       ('무공해차 통합누리집', 'https://ev.or.kr', '차종별 국고 보조금, 지자체 보조금과 남은 대수'),
     ]) + related('ev-subsidy'),
   faq=[('전환지원금은 누구나 받나요?', '처음 출고 후 3년이 넘은 휘발유·경유차를 폐차하거나 팔고 전기차를 사는 경우에 받습니다. 하이브리드차나 가족 사이 거래는 빠집니다.'),
