@@ -1765,3 +1765,10 @@ body, button, input, select, textarea {
 .faq-item summary::after { content: "+"; font-weight: 800; color: var(--ink-mute); }
 .faq-item[open] summary::after { content: "−"; }
 .faq-item p { margin: 0 0 14px; color: var(--ink-soft); }
+.wc-out { margin-top: 14px; }
+.wc-ok { color: #1a7f4b; }
+.wc-end { color: #c0392b; }
+.doc .table-wrap small { font-weight: 600; color: var(--ink-mute); }
+#wc-form label { display: block; margin: 12px 0 6px; font-weight: 800; font-size: .95rem; }
+#wc-form input, #wc-form select { width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; border: 1px solid #c9d1de; border-radius: 10px; background: #fff; }
+#wc-form button { margin-top: 14px; width: 100%; justify-content: center; }
