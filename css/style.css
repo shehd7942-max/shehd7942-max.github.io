@@ -1772,3 +1772,31 @@ body, button, input, select, textarea {
 #wc-form label { display: block; margin: 12px 0 6px; font-weight: 800; font-size: .95rem; }
 #wc-form input, #wc-form select { width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; border: 1px solid #c9d1de; border-radius: 10px; background: #fff; }
 #wc-form button { margin-top: 14px; width: 100%; justify-content: center; }
+
+/* ===== 정비소·검사소 찾기 ===== */
+.pl-near { width: 100%; justify-content: center; min-height: 54px; font-size: 1.05rem; }
+.pl-or { text-align: center; margin: 12px 0 4px; color: var(--ink-mute); font-size: .9rem; }
+.pl-grid { display: grid; gap: 4px 12px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .pl-grid { grid-template-columns: 1fr 1fr; } }
+.pl-box label { display: block; margin: 10px 0 6px; font-weight: 800; font-size: .95rem; }
+.pl-box select, .pl-box input { width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; border: 1px solid #c9d1de; border-radius: 10px; background: #fff; }
+.pl-info { font-weight: 800; margin: 18px 0 10px; }
+.pl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pl-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.pl-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.pl-name { font-size: 1.08rem; }
+.pl-dist { flex: 0 0 auto; font-weight: 800; color: #1a7f4b; font-size: .9rem; }
+.pl-tags { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pl-tags span { font-size: .78rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--brand-pale); color: var(--ink-soft); }
+.pl-addr, .pl-hours, .pl-tel { margin: 2px 0; font-size: .95rem; color: var(--ink-soft); }
+.pl-actions { display: flex; gap: 8px; margin: 10px 0 0; }
+.pl-btn { flex: 1 1 0; justify-content: center; min-height: 46px; }
+.pl-more { width: 100%; justify-content: center; margin: 14px 0; min-height: 50px; }
+.note-plain { margin: 24px 0; padding: 14px 16px; border-radius: 12px; background: #fff8ec; border: 1px solid #f3dfb8; }
+.note-plain p { margin: 0; }
+.pl-link { margin: 16px 0 0; } .pl-link .btn { width: 100%; justify-content: center; min-height: 48px; }
+@media (min-width: 980px) {
+  .site-menu.v2 .menu-in { display: flex; flex-wrap: wrap; align-items: center; row-gap: 2px; column-gap: 14px; }
+  .site-menu.v2 .mg { display: flex; min-width: 0; }
+  .site-menu.v2 ul { flex-wrap: wrap; }
+}
