@@ -68,7 +68,7 @@
     car.e.forEach(function (e, i) {
       if (filter && !filter(e)) return;
       var bits = [];
-      if (e.cc) bits.push(e.cc.toLocaleString('ko-KR') + 'cc');
+      if (e.cc) bits.push((e.ax ? '약 ' : '') + e.cc.toLocaleString('ko-KR') + 'cc');
       if (e.eff) bits.push(e.eff + (e.f === 'ev' ? 'km/kWh' : 'km/L'));
       bits.push(FUEL_NAME[e.f] || '');
       html += '<option value="' + i + '">' + esc(e.n) + ' · ' + bits.filter(Boolean).join(' · ') + '</option>';
@@ -112,6 +112,8 @@
       var e = car.e[+engSel.value] || car.e[0];
       if (e.f === 'ev' || e.f === 'h2') { form.querySelector('input[name="tx-kind"][value="ev"]').checked = true; cc.value = ''; }
       else { form.querySelector('input[name="tx-kind"][value="ice"]').checked = true; cc.value = e.cc ? e.cc.toLocaleString('ko-KR') : ''; }
+      var hint = $('tx-cc-wrap').querySelector('.hint');
+      if (hint) hint.textContent = e.ax ? '대표 배기량을 넣었어요. 정확한 값은 자동차등록증 ⑫번 칸을 확인하세요.' : '자동차등록증 ⑫번 칸에 적혀 있습니다.';
       toggleKind();
     }
     function toggleKind() { $('tx-cc-wrap').hidden = radioVal('tx-kind') === 'ev'; }
@@ -265,7 +267,7 @@
   /* =========================================================
      4. 유류비 (고속도로·일반도로 비율 반영)
      ========================================================= */
-  var PRICE_DEFAULT = { gas: 1854, diesel: 1841, lpg: 1100 };
+  var PRICE_DEFAULT = { gas: 1854, diesel: 1841, lpg: 1150 };
   function initFuel() {
     var form = $('fuel-form'); if (!form) return;
     var carSel = $('fu-car'), engSel = $('fu-eng'), out = $('fu-out');
@@ -289,7 +291,7 @@
     engSel.addEventListener('change', function () {
       var car = findCar(carSel.value); if (!car) return;
       var e = car.e[+engSel.value]; if (!e) return;
-      if (e.eff) { eff.value = e.eff; splitEff(); } else { eff.value = ''; effHw.value = ''; effCity.value = ''; }
+      if (e.eff) { eff.value = e.eff; splitEff(); eff.placeholder = ''; } else { eff.value = ''; effHw.value = ''; effCity.value = ''; eff.placeholder = '이 엔진은 직접 넣어 주세요'; }
       setType(e.f === 'diesel' ? 'diesel' : (e.f === 'lpg' ? 'lpg' : 'gas'));
     });
     eff.addEventListener('change', splitEff);

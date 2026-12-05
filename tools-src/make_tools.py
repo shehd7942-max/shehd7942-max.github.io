@@ -5,6 +5,7 @@ HEADER=about[about.index('<a class="skip"'):about.index('</header>')+len('</head
 FOOTER=about[about.index('<footer class="site-foot">'):about.index('</footer>')+len('</footer>')]
 SITE='https://shehd7942-max.github.io/'
 CSSV='11'
+JSV='12'
 
 MENU=[('차량 정보','',[('차 찾기','index.html#car-picker','pick'),('차종 목록','index.html#cars','cars'),('교환주기','index.html#cycle','cycle'),('교체 시기','index.html#check','check')]),
       ('계산기','mg-calc',[('계산기 전체','tools/index.html','tools'),('전기차 보조금','tools/ev-subsidy.html','ev-subsidy'),('취등록세','tools/acquisition-tax.html','acquisition-tax'),('자동차세','tools/car-tax.html','car-tax'),('유류비','tools/fuel-cost.html','fuel-cost'),('전비·연료비 비교','tools/ev-efficiency.html','ev-efficiency')]),
@@ -70,7 +71,7 @@ gtag('config', 'G-9G27EJJ8D8');
     cur = slug if slug!='index' else 'tools'
     main='<main id="main"><div class="wrap tool-layout">'+side(slug)+'<div class="tool-main"><p class="crumb"><a href="../index.html">홈</a> <span class="crumb-sep" aria-hidden="true">›</span> <a href="index.html">자동차 계산기</a>'+('' if slug=='index' else ' <span class="crumb-sep" aria-hidden="true">›</span> <span class="crumb-now">'+h1+'</span>')+'</p><h1>'+h1+'</h1><p class="tool-lead">'+lead+'</p>'+body+faq_html+'</div></div></main>\n'
     scripts='<script src="../js/main.js?v=%s"></script>\n'%CSSV
-    if extra_scripts: scripts+='<script src="../js/car-db.js?v=%s"></script>\n<script src="../js/tools.js?v=%s"></script>\n'%(CSSV,CSSV)
+    if extra_scripts: scripts+='<script src="../js/car-db.js?v=%s"></script>\n<script src="../js/tools.js?v=%s"></script>\n'%(JSV,JSV)
     html=head+fix_paths(HEADER,'../')+'\n\n'+nav('../',cur)+'\n'+main+fix_paths(FOOTER,'../')+'\n'+scripts+'</body>\n</html>\n'
     os.makedirs(R+'tools',exist_ok=True)
     open(R+'tools/'+slug+'.html','w',encoding='utf-8').write(html)

@@ -163,7 +163,7 @@ PAGES.append(dict(
     '<div class="field" style="margin-top:18px"><label for="fu-hw">4. 고속도로·자동차전용도로 비율</label><div class="range-row"><input type="range" id="fu-hw" min="0" max="100" step="5" value="40"><output id="fu-hw-out" for="fu-hw"></output></div><span class="hint">고속도로에서는 연비가 좋아지고, 막히는 시내에서는 나빠집니다.</span></div>' +
     '<div class="field-grid" style="margin-top:18px">' +
     field('fu-type', '5. 연료', select('fu-type', [('gas', '휘발유'), ('diesel', '경유'), ('lpg', 'LPG')])) +
-    field('fu-price', '연료 가격', num_input('fu-price', '원/L', value='1,854'), '휘발유 1,854원·경유 1,841원 (2026년 11월 넷째 주 전국 평균). LPG는 예시값이니 실제 값으로 바꿔 주세요.') +
+    field('fu-price', '연료 가격', num_input('fu-price', '원/L', value='1,854'), '휘발유 1,854원·경유 1,841원 (2026년 11월 넷째 주 전국 평균). LPG는 약 1,150원(최근 전국 평균 수준)이에요. 사는 곳 가격으로 바꾸면 더 정확해요.') +
     field('fu-eff', '복합 연비', num_input('fu-eff', 'km/L', placeholder='예: 12.6', comma=False), '차종을 고르면 공인 복합연비가 들어갑니다.') +
     '</div><details style="margin-top:14px"><summary style="font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center">더 정확하게: 도로별 연비와 평균 속도 직접 넣기</summary><div class="field-grid" style="margin-top:12px">' +
     field('fu-eff-hw', '고속도로 연비', num_input('fu-eff-hw', 'km/L', comma=False), '비워 두면 복합연비 × 1.15로 계산') +
