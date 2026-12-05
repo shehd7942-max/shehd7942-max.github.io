@@ -141,3 +141,18 @@ git add -A && git commit -m "..." && git push origin main
 3. 차종·상품별 쿠팡 링크를 쓰려면 `shop_url()`을 상품별 매핑으로 확장 (파트너스 승인 시)
 4. 애드센스 신청 (콘텐츠 15~20편 이상 쌓은 뒤가 승인에 유리)
 5. 수입차 타이어 공기압(문틀 라벨 값) 보강
+
+## 자동차 계산기 (2026-12-05 추가)
+
+| 페이지 | 내용 |
+| --- | --- |
+| `tools/index.html` | 계산기 모음 |
+| `tools/ev-subsidy.html` | 전기차 보조금 (2026 가격 구간·전환지원금·지자체) |
+| `tools/acquisition-tax.html` | 취등록세 (신차·중고차, 전기차·경차·다자녀 감면) |
+| `tools/car-tax.html` | 자동차세 (차종 선택 → 배기량 자동, 차령 경감, 연납) |
+| `tools/fuel-cost.html` | 유류비 (고속도로·일반도로 비율, 시간, 통행료) |
+| `tools/ev-efficiency.html` | 전비 계산 + 내연기관 환산 비교 |
+
+- 계산 로직: `js/tools.js` / 차종 데이터: `js/car-db.js` (차종 페이지 제원표에서 자동 추출)
+- 다시 만들기: `tools-src/make_db.py` → `tools-src/make_tools.py` (본문은 `tools-src/pages.py`)
+- 모든 페이지 상단 메뉴는 카테고리형(차량 정보 · 계산기 · 안내)으로 바뀌었습니다.

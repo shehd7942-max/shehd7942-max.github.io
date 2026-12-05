@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>카스펙북 | 국산·수입차 141종 차종·연식별 엔진오일·와이퍼 규격과 제원</title>
+<title>카스펙북 | 141종 차종별 소모품 규격·제원과 자동차세·취등록세·유류비 계산기</title>
 <meta name="description" content="현대·기아·제네시스·KG모빌리티·르노코리아·쉐보레와 벤츠·BMW·테슬라 141종의 엔진오일 점도와 용량, 와이퍼 사이즈, 에어컨 필터, 타이어 공기압, 소모품 교환주기와 기본 제원(전장·전폭·전고·축거·공차중량·연료탱크)을 큰 글씨와 쉬운 말로 정리했습니다.">
 <link rel="canonical" href="https://shehd7942-max.github.io/">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9G27EJJ8D8"></script>
@@ -20,7 +20,7 @@ gtag('config', 'G-9G27EJJ8D8');
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shehd7942-max.github.io/">
 <meta property="og:site_name" content="카스펙북">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head><body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
 
@@ -44,7 +44,7 @@ gtag('config', 'G-9G27EJJ8D8');
   </div>
 </header>
 
-<nav class="site-menu" aria-label="주요 메뉴"><ul class="wrap"><li><a href="index.html#car-picker">차 찾기</a></li><li><a href="index.html#cars">차종 목록</a></li><li><a href="index.html#cycle">교환주기</a></li><li><a href="index.html#check">교체 시기</a></li><li><a href="about.html">소개</a></li></ul></nav>
+<nav class="site-menu v2" aria-label="주요 메뉴"><div class="wrap menu-in"><div class="mg "><span class="mg-label">차량 정보</span><ul><li><a href="index.html#car-picker">차 찾기</a></li><li><a href="index.html#cars">차종 목록</a></li><li><a href="index.html#cycle">교환주기</a></li><li><a href="index.html#check">교체 시기</a></li></ul></div><div class="mg mg-calc"><span class="mg-label">계산기</span><ul><li><a href="tools/index.html">계산기 전체</a></li><li><a href="tools/ev-subsidy.html">전기차 보조금</a></li><li><a href="tools/acquisition-tax.html">취등록세</a></li><li><a href="tools/car-tax.html">자동차세</a></li><li><a href="tools/fuel-cost.html">유류비</a></li><li><a href="tools/ev-efficiency.html">전비·연료비 비교</a></li></ul></div><div class="mg "><span class="mg-label">안내</span><ul><li><a href="about.html">사이트 소개</a></li></ul></div></div></nav>
 
 <main id="main">
 
@@ -123,16 +123,17 @@ gtag('config', 'G-9G27EJJ8D8');
     <!-- 광고 자리(첫 화면 아래 가로 배너): 애드센스 승인 후 이 위치에 광고 코드를 넣습니다. -->
 
     <!-- ============ 차종 목록 ============ -->
-    <nav class="toc" aria-labelledby="toc-title">
-      <h2 id="toc-title">목차</h2>
-      <ol>
-        <li><a href="#car-picker"><strong>내 차량 검색</strong><span>제조사·차종·연식으로 찾기</span></a></li>
-        <li><a href="#cars"><strong>차종 한눈에 보기</strong><span>브랜드와 차급별 목록</span></a></li>
-        <li><a href="#cycle"><strong>소모품 교환주기</strong><span>무엇을 언제 가는지</span></a></li>
-        <li><a href="#check"><strong>내 차 교체 시기 확인</strong><span>주행거리를 넣어 보기</span></a></li>
-        <li><a href="about.html"><strong>사이트 소개</strong><span>카스펙북이 하는 일과 문의</span></a></li>
-      </ol>
-    </nav>
+    <section id="tools" class="home-tools" aria-labelledby="tools-title" style="margin:28px 0 8px">
+      <div class="sec-head"><h2 id="tools-title">자동차 계산기</h2></div>
+      <p class="sec-sub">차 살 때, 탈 때 드는 돈을 계산해 보세요. 차종을 고르면 배기량과 연비가 자동으로 들어갑니다.</p>
+      <div class="tool-cards">
+        <a class="tool-card" href="tools/ev-subsidy.html"><span class="tc-ico" aria-hidden="true">⚡</span><strong>전기차 보조금</strong><span>국고·전환지원금·지자체 합산과 실제 차값</span></a>
+        <a class="tool-card" href="tools/acquisition-tax.html"><span class="tc-ico" aria-hidden="true">🧾</span><strong>취등록세</strong><span>신차·중고차, 전기차·경차·다자녀 감면</span></a>
+        <a class="tool-card" href="tools/car-tax.html"><span class="tc-ico" aria-hidden="true">📅</span><strong>자동차세</strong><span>차종·연식으로 6월·12월 세금과 연납 할인</span></a>
+        <a class="tool-card" href="tools/fuel-cost.html"><span class="tc-ico" aria-hidden="true">⛽</span><strong>유류비</strong><span>고속도로 비율·시간까지 따진 출퇴근 기름값</span></a>
+        <a class="tool-card" href="tools/ev-efficiency.html"><span class="tc-ico" aria-hidden="true">🔋</span><strong>전비·연료비 비교</strong><span>전기차를 휘발유 연비로 치면 얼마일까</span></a>
+      </div>
+    </section>
 
     <section id="cars" aria-labelledby="cars-title">
       <div class="sec-head">

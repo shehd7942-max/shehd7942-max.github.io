@@ -1,0 +1,405 @@
+/* =========================================================
+   카스펙북 자동차 계산기 (2026-12-05)
+   - 전기차 보조금 / 취등록세 / 자동차세 / 유류비 / 전비·연료비 비교
+   - 입력값은 서버로 보내지 않고 이 화면 안에서만 계산합니다.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var DB = window.CAR_DB || [];
+  var $ = function (id) { return document.getElementById(id); };
+  var num = function (el) {
+    if (!el) return 0;
+    var v = String(el.value || '').replace(/[^\d.\-]/g, '');
+    var n = parseFloat(v);
+    return isFinite(n) ? n : 0;
+  };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var manwon = function (n) { // 원 → "1,234만 5,000원" 식
+    n = Math.round(n);
+    if (Math.abs(n) < 10000) return won(n);
+    var man = Math.floor(n / 10000), rest = n - man * 10000;
+    return man.toLocaleString('ko-KR') + '만' + (rest ? ' ' + rest.toLocaleString('ko-KR') : '') + '원';
+  };
+  var floor10 = function (n) { return Math.floor(n / 10) * 10; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var FUEL_NAME = { gas: '휘발유', hev: '하이브리드(휘발유)', phev: '플러그인 하이브리드', diesel: '경유', lpg: 'LPG', ev: '전기', h2: '수소' };
+
+  function row(label, value, cls, small) {
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><th scope="row">' + label + (small ? '<small>' + small + '</small>' : '') + '</th><td>' + value + '</td></tr>';
+  }
+  function hero(label, value, sub) {
+    return '<div class="out-hero" role="status"><p class="oh-label">' + label + '</p><p class="oh-value">' + value + '</p>' + (sub ? '<p class="oh-sub">' + sub + '</p>' : '') + '</div>';
+  }
+
+  /* ---------- 숫자 입력칸: 쉼표 자동 ---------- */
+  function commaInputs(root) {
+    (root || document).querySelectorAll('input[data-comma]').forEach(function (el) {
+      el.addEventListener('input', function () {
+        var raw = el.value.replace(/[^\d]/g, '');
+        el.value = raw ? Number(raw).toLocaleString('ko-KR') : '';
+      });
+    });
+  }
+
+  /* ---------- 차종 선택기 (차종 DB 공용) ---------- */
+  function fillCarSelect(sel, filter) {
+    if (!sel) return;
+    var groups = {};
+    DB.forEach(function (c) {
+      if (filter && !filter(c)) return;
+      (groups[c.mk] = groups[c.mk] || []).push(c);
+    });
+    var html = '<option value="">차종을 고르세요 (모르면 비워 두세요)</option>';
+    Object.keys(groups).forEach(function (mk) {
+      html += '<optgroup label="' + esc(mk) + '">';
+      groups[mk].forEach(function (c) {
+        html += '<option value="' + c.s + '">' + esc(c.name) + ' (' + c.y0 + ' ~ ' + (c.y1 >= 2026 ? '지금' : c.y1) + ')</option>';
+      });
+      html += '</optgroup>';
+    });
+    sel.innerHTML = html;
+  }
+  function findCar(slug) { for (var i = 0; i < DB.length; i++) if (DB[i].s === slug) return DB[i]; return null; }
+  function fillEngineSelect(sel, car, filter) {
+    if (!sel) return;
+    if (!car) { sel.innerHTML = '<option value="">먼저 차종을 고르세요</option>'; sel.disabled = true; return; }
+    var html = '';
+    car.e.forEach(function (e, i) {
+      if (filter && !filter(e)) return;
+      var bits = [];
+      if (e.cc) bits.push(e.cc.toLocaleString('ko-KR') + 'cc');
+      if (e.eff) bits.push(e.eff + (e.f === 'ev' ? 'km/kWh' : 'km/L'));
+      bits.push(FUEL_NAME[e.f] || '');
+      html += '<option value="' + i + '">' + esc(e.n) + ' · ' + bits.filter(Boolean).join(' · ') + '</option>';
+    });
+    sel.innerHTML = html || '<option value="">맞는 엔진 정보가 없습니다</option>';
+    sel.disabled = !html;
+  }
+  function preselectFromUrl(sel) {
+    var m = /[?&]car=([a-z0-9\-]+)/.exec(location.search);
+    if (m && sel && findCar(m[1])) { sel.value = m[1]; return true; }
+    return false;
+  }
+  function radioVal(name) {
+    var el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+
+  /* =========================================================
+     1. 자동차세 (비영업용 승용차)
+     ========================================================= */
+  function initCarTax() {
+    var form = $('tax-form'); if (!form) return;
+    var carSel = $('tx-car'), engSel = $('tx-eng'), cc = $('tx-cc'), yr = $('tx-year'), half = $('tx-half'), ty = $('tx-taxyear'), out = $('tx-out');
+    var now = new Date().getFullYear();
+    var yhtml = '';
+    for (var y = now + 1; y >= 1995; y--) yhtml += '<option value="' + y + '">' + y + '년</option>';
+    yr.innerHTML = yhtml; yr.value = String(now - 3);
+    ty.innerHTML = '<option value="' + now + '">' + now + '년</option><option value="' + (now + 1) + '">' + (now + 1) + '년</option>';
+    fillCarSelect(carSel);
+    function onCar() {
+      var car = findCar(carSel.value);
+      fillEngineSelect(engSel, car);
+      if (car) {
+        var mid = Math.min(car.y1, Math.max(car.y0, now - 3));
+        yr.value = String(mid);
+        onEng();
+      }
+    }
+    function onEng() {
+      var car = findCar(carSel.value); if (!car) return;
+      var e = car.e[+engSel.value] || car.e[0];
+      if (e.f === 'ev' || e.f === 'h2') { form.querySelector('input[name="tx-kind"][value="ev"]').checked = true; cc.value = ''; }
+      else { form.querySelector('input[name="tx-kind"][value="ice"]').checked = true; cc.value = e.cc ? e.cc.toLocaleString('ko-KR') : ''; }
+      toggleKind();
+    }
+    function toggleKind() { $('tx-cc-wrap').hidden = radioVal('tx-kind') === 'ev'; }
+    carSel.addEventListener('change', onCar);
+    engSel.addEventListener('change', onEng);
+    form.querySelectorAll('input[name="tx-kind"]').forEach(function (r) { r.addEventListener('change', toggleKind); });
+    if (preselectFromUrl(carSel)) onCar(); else fillEngineSelect(engSel, null);
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var kind = radioVal('tx-kind');
+      var taxYear = +ty.value, regYear = +yr.value, regHalf = half.value; // 'h1' | 'h2'
+      var html = '';
+      if (kind === 'ev') {
+        var annualEv = 100000 + 30000;
+        html += hero(taxYear + '년 자동차세 (1년)', won(annualEv), '전기차·수소차는 배기량과 연식에 상관없이 같습니다.');
+        html += '<table class="out-table">' + row('자동차세', won(100000)) + row('지방교육세 (30%)', won(30000)) +
+          row('6월에 내는 돈', won(65000), '', '1기분 (1~6월)') + row('12월에 내는 돈', won(65000), '', '2기분 (7~12월)') +
+          row('1월에 1년치를 미리 내면', '약 ' + won(annualEv * (1 - 0.0457)), 'minus', '연납 할인 약 4.57%') + '</table>';
+        out.innerHTML = html; return;
+      }
+      var c = num(cc);
+      if (!c) { out.innerHTML = '<p class="note note-warn" role="alert">배기량(cc)을 넣어 주세요. 차종을 고르면 자동으로 채워집니다.</p>'; return; }
+      if (regYear > taxYear) { out.innerHTML = '<p class="note note-warn" role="alert">최초 등록 연도가 세금을 내는 해보다 늦습니다. 연도를 다시 골라 주세요.</p>'; return; }
+      var rate = c <= 1000 ? 80 : (c <= 1600 ? 140 : 200);
+      var full = c * rate; // 1년 본세(경감 전)
+      function ageOf(period) { // 지방세법 시행령 제123조
+        if (regHalf === 'h2' && period === 1) return taxYear - regYear;
+        return taxYear - regYear + 1;
+      }
+      function redOf(age) { return age >= 3 ? Math.min(50, (age - 2) * 5) : 0; }
+      var a1 = ageOf(1), a2 = ageOf(2), r1 = redOf(a1), r2 = redOf(a2);
+      var base1 = floor10(full / 2 * (1 - r1 / 100)), base2 = floor10(full / 2 * (1 - r2 / 100));
+      var edu1 = floor10(base1 * 0.3), edu2 = floor10(base2 * 0.3);
+      var p1 = base1 + edu1, p2 = base2 + edu2, annual = p1 + p2;
+      var sub = c.toLocaleString('ko-KR') + 'cc × ' + rate + '원' + (r1 === r2 ? (r1 ? ' · 차령 ' + a1 + '년차라 ' + r1 + '% 줄어듦' : ' · 아직 차령 경감 전') : ' · 상반기 ' + r1 + '%, 하반기 ' + r2 + '% 경감');
+      html += hero(taxYear + '년 자동차세 (1년, 교육세 포함)', won(annual), sub);
+      html += '<table class="out-table">' +
+        row('기본 세액 (경감 전)', won(full), '', 'cc당 ' + rate + '원 · 1,000cc 이하 80원 · 1,600cc 이하 140원 · 그 위 200원') +
+        row('차령 경감', '-' + won(full - base1 - base2), 'minus', '최초 등록 3년차부터 해마다 5%, 최대 50%') +
+        row('지방교육세 (30%)', won(edu1 + edu2));
+      if (annual <= 100000) {
+        html += row('6월에 한 번에 내는 돈', won(annual), 'total', '1년 세액이 10만 원 이하면 6월에 한 번에 나옵니다');
+      } else {
+        html += row('6월에 내는 돈', won(p1), '', '1기분 (1~6월) · 차령 ' + a1 + '년차') + row('12월에 내는 돈', won(p2), '', '2기분 (7~12월) · 차령 ' + a2 + '년차');
+      }
+      html += row('1월에 1년치를 미리 내면', '약 ' + won(annual * (1 - 0.0457)), 'total minus', '연납 할인 약 4.57% (1월 16일~31일 신청)') + '</table>';
+      out.innerHTML = html;
+    });
+  }
+
+  /* =========================================================
+     2. 취등록세 (취득세)
+     ========================================================= */
+  function initAcqTax() {
+    var form = $('acq-form'); if (!form) return;
+    var out = $('acq-out');
+    function toggle() {
+      var used = radioVal('aq-new') === 'used';
+      $('aq-price-label').textContent = used ? '실제 산 값 (매매 금액)' : '차량 가격 (부가세 포함 최종 가격)';
+      $('aq-std-wrap').hidden = !used;
+    }
+    form.querySelectorAll('input[name="aq-new"]').forEach(function (r) { r.addEventListener('change', toggle); });
+    toggle();
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var used = radioVal('aq-new') === 'used';
+      var kind = $('aq-kind').value; // car | light | van | truck
+      var fuel = radioVal('aq-fuel'); // ice | ev | h2
+      var when = $('aq-when').value; // 2026 | 2027
+      var kids = $('aq-kids').value; // 0 | 2 | 3
+      var price = num($('aq-price')) * 10000, std = num($('aq-std')) * 10000;
+      var bond = num($('aq-bond')) * 10000;
+      if (!price) { out.innerHTML = '<p class="note note-warn" role="alert">차량 가격을 만원 단위로 넣어 주세요.</p>'; return; }
+      var taxBase = used ? Math.max(price, std) : price / 1.1;
+      var rate = kind === 'light' ? 0.04 : (kind === 'car' ? 0.07 : 0.05);
+      var tax = floor10(taxBase * rate);
+      var red = 0, redName = '';
+      // 친환경차 감면
+      if (fuel === 'ev' || fuel === 'h2') {
+        var cap = 1400000;
+        if (fuel === 'ev' && when === '2027') cap = 700000;
+        var r = Math.min(tax, cap);
+        if (r > red) { red = r; redName = (fuel === 'ev' ? '전기차' : '수소차') + ' 감면 (최대 ' + manwon(cap) + ')'; }
+      }
+      // 경차 감면
+      if (kind === 'light') {
+        var rl = Math.min(tax, 750000);
+        if (rl > red) { red = rl; redName = '경차 감면 (최대 75만원)'; }
+      }
+      // 다자녀
+      if (kids === '3') {
+        var rk = Math.min(tax, 1400000);
+        if (rk > red) { red = rk; redName = '3자녀 이상 감면 (6인승 이하, 최대 140만원)'; }
+      } else if (kids === '2') {
+        var rk2 = Math.min(tax * 0.5, 700000);
+        if (rk2 > red) { red = rk2; redName = '2자녀 감면 (50%, 최대 70만원)'; }
+      }
+      red = floor10(red);
+      var pay = tax - red;
+      var total = pay + bond;
+      var html = hero('내야 할 취득세', won(pay), (used ? '중고차' : '신차') + ' · 과세표준 ' + manwon(taxBase) + ' × ' + Math.round(rate * 100) + '%');
+      html += '<table class="out-table">' +
+        row('과세표준', manwon(taxBase), '', used ? '실제 산 값과 시가표준액 중 더 큰 금액' : '부가세(10%)를 뺀 공급가액으로 계산') +
+        row('취득세 (' + Math.round(rate * 100) + '%)', won(tax)) +
+        (red ? row(redName, '-' + won(red), 'minus', '감면은 여러 개 중 가장 큰 것 하나만 넣었습니다') : '') +
+        row('납부할 취득세', won(pay), 'total') +
+        (bond ? row('공채 할인 비용 (직접 입력)', won(bond)) + row('등록 때 드는 돈 합계', won(total), 'total') : '') +
+        '</table>';
+      if ((fuel === 'ev') && when === '2027') html += '<p class="note note-warn">2027년부터 전기차 감면 한도를 70만 원으로 줄이는 개편안이 나와 있습니다. 국회 처리 결과에 따라 달라질 수 있습니다.</p>';
+      out.innerHTML = html;
+    });
+  }
+
+  /* =========================================================
+     3. 전기차 보조금 (2026년 기준)
+     ========================================================= */
+  function initEvSubsidy() {
+    var form = $('ev-form'); if (!form) return;
+    var out = $('ev-out');
+    var size = $('ev-size'), nat = $('ev-nat');
+    size.addEventListener('change', function () { nat.value = size.value === 'small' ? '530' : '580'; });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var rule = $('ev-rule').value; // 2026 | 2027
+      var price = num($('ev-price')) * 10000;
+      var base = num(nat) * 10000;
+      var local = num($('ev-local')) * 10000;
+      var conv = $('ev-conv').checked;
+      if (!price) { out.innerHTML = '<p class="note note-warn" role="alert">차량 기본가격을 만원 단위로 넣어 주세요.</p>'; return; }
+      var lo = rule === '2027' ? 50000000 : 53000000, hi = rule === '2027' ? 80000000 : 85000000;
+      var ratio = price < lo ? 1 : (price < hi ? 0.5 : 0);
+      var national = base * ratio;
+      var convAmt = conv && national > 0 ? Math.min(1000000, 1000000 * national / 5000000) : 0;
+      var localAmt = ratio > 0 ? local * ratio : 0; // 지자체도 같은 비율로 줄어드는 경우가 많음
+      var total = national + convAmt + localAmt;
+      var real = price - total;
+      var ratioTxt = ratio === 1 ? '100% (기본가격 ' + manwon(lo) + ' 미만)' : (ratio === 0.5 ? '50% (' + manwon(lo) + ' 이상 ' + manwon(hi) + ' 미만)' : '0% (' + manwon(hi) + ' 이상은 대상 아님)');
+      var html = hero('받을 수 있는 보조금 (예상)', manwon(total), '보조금을 뺀 차값 약 ' + manwon(real));
+      html += '<table class="out-table">' +
+        row('국고 보조금', manwon(national), '', '차종별 산정액 ' + manwon(base) + ' × ' + ratioTxt) +
+        row('내연차 전환지원금', manwon(convAmt), '', conv ? '최대 100만원 × (국고 보조금 ÷ 500만원)' : '해당 없음으로 골랐습니다') +
+        row('지자체 보조금', manwon(localAmt), '', ratio === 0.5 ? '입력값의 50%로 계산 (지역마다 다를 수 있음)' : '직접 넣은 금액') +
+        row('보조금 합계', manwon(total), 'total') +
+        row('보조금을 뺀 차값', manwon(real), 'minus') + '</table>';
+      if (rule === '2027') html += '<p class="note note-warn">2027년 기준은 정부가 밝힌 예정안(5,000만·8,000만 원 경계)으로만 계산했습니다. 차종별 금액은 1월 공고 뒤 바뀔 수 있습니다.</p>';
+      out.innerHTML = html;
+    });
+  }
+
+  /* =========================================================
+     4. 유류비 (고속도로·일반도로 비율 반영)
+     ========================================================= */
+  var PRICE_DEFAULT = { gas: 1854, diesel: 1841, lpg: 1100 };
+  function initFuel() {
+    var form = $('fuel-form'); if (!form) return;
+    var carSel = $('fu-car'), engSel = $('fu-eng'), out = $('fu-out');
+    var eff = $('fu-eff'), effHw = $('fu-eff-hw'), effCity = $('fu-eff-city'), ftype = $('fu-type'), price = $('fu-price');
+    var hw = $('fu-hw'), hwOut = $('fu-hw-out');
+    fillCarSelect(carSel, function (c) { return c.e.some(function (e) { return e.f !== 'ev' && e.f !== 'h2'; }); });
+    function setType(t) {
+      ftype.value = t;
+      price.value = PRICE_DEFAULT[t].toLocaleString('ko-KR');
+    }
+    function splitEff() { // 복합 연비 → 도심·고속 대략값
+      var c = num(eff); if (!c) return;
+      effHw.value = (c * 1.15).toFixed(1);
+      effCity.value = (c * 0.88).toFixed(1);
+    }
+    carSel.addEventListener('change', function () {
+      var car = findCar(carSel.value);
+      fillEngineSelect(engSel, car, function (e) { return e.f !== 'ev' && e.f !== 'h2'; });
+      engSel.dispatchEvent(new Event('change'));
+    });
+    engSel.addEventListener('change', function () {
+      var car = findCar(carSel.value); if (!car) return;
+      var e = car.e[+engSel.value]; if (!e) return;
+      if (e.eff) { eff.value = e.eff; splitEff(); } else { eff.value = ''; effHw.value = ''; effCity.value = ''; }
+      setType(e.f === 'diesel' ? 'diesel' : (e.f === 'lpg' ? 'lpg' : 'gas'));
+    });
+    eff.addEventListener('change', splitEff);
+    ftype.addEventListener('change', function () { setType(ftype.value); });
+    function showHw() { hwOut.value = '고속도로 ' + hw.value + '% · 일반도로 ' + (100 - hw.value) + '%'; }
+    hw.addEventListener('input', showHw); showHw();
+    if (preselectFromUrl(carSel)) carSel.dispatchEvent(new Event('change')); else fillEngineSelect(engSel, null);
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var dist = num($('fu-dist')), round = $('fu-round').checked, days = num($('fu-days'));
+      var p = num(price), eh = num(effHw), ec = num(effCity), toll = num($('fu-toll'));
+      var vHw = num($('fu-v-hw')) || 80, vCity = num($('fu-v-city')) || 30;
+      if (!dist) { out.innerHTML = '<p class="note note-warn" role="alert">편도 거리를 넣어 주세요.</p>'; return; }
+      if (!eh || !ec) {
+        var c = num(eff);
+        if (!c) { out.innerHTML = '<p class="note note-warn" role="alert">연비를 넣어 주세요. 차종을 고르면 공인 복합연비가 자동으로 들어갑니다.</p>'; return; }
+        eh = c * 1.15; ec = c * 0.88;
+      }
+      var r = +hw.value / 100;
+      var oneWay = dist, trip = round ? dist * 2 : dist;
+      var kmHw = trip * r, kmCity = trip * (1 - r);
+      var liters = kmHw / eh + kmCity / ec;
+      var fuel = liters * p;
+      var tollTrip = round ? toll * 2 : toll;
+      var minutes = (kmHw / vHw + kmCity / vCity) * 60;
+      var perTrip = fuel + tollTrip;
+      var month = perTrip * (days || 0), year = month * 12;
+      var avgEff = trip / liters;
+      var tm = Math.round(minutes), hh = Math.floor(tm / 60), mm = tm % 60;
+      var html = hero((round ? '왕복' : '편도') + ' 한 번 기름값', won(fuel) + (tollTrip ? ' <small style="font-size:.5em;font-weight:700">+ 통행료 ' + won(tollTrip) + '</small>' : ''),
+        '예상 시간 약 ' + (hh ? hh + '시간 ' : '') + mm + '분 · 평균 연비 약 ' + avgEff.toFixed(1) + 'km/L');
+      html += '<div class="checker" style="padding:16px 18px"><strong>길 구성</strong><div class="bar-split" aria-hidden="true"><i class="b-hw" style="width:' + (r * 100) + '%"></i><i class="b-city" style="width:' + ((1 - r) * 100) + '%"></i></div>' +
+        '<div class="legend"><span><i style="background:#2f6bd8"></i>고속도로 ' + kmHw.toFixed(1) + 'km (연비 ' + eh.toFixed(1) + ')</span><span><i style="background:#e39b2d"></i>일반도로 ' + kmCity.toFixed(1) + 'km (연비 ' + ec.toFixed(1) + ')</span></div></div>';
+      html += '<table class="out-table">' +
+        row('주행 거리', trip.toFixed(1) + 'km', '', round ? '편도 ' + oneWay + 'km × 2' : '편도') +
+        row('필요한 연료', liters.toFixed(2) + 'L', '', ftype.options[ftype.selectedIndex].text + ' ' + p.toLocaleString('ko-KR') + '원/L 기준') +
+        row('기름값', won(fuel)) +
+        (tollTrip ? row('통행료', won(tollTrip)) : '') +
+        row('한 번 합계', won(perTrip), 'total') +
+        (days ? row('한 달 (' + days + '일)', won(month), 'total') + row('1년 (12개월)', manwon(year)) : '') +
+        '</table>';
+      out.innerHTML = html;
+    });
+  }
+
+  /* =========================================================
+     5. 전비 계산 + 내연기관 환산
+     ========================================================= */
+  function initEvEff() {
+    var form = $('eff-form'); if (!form) return;
+    var out = $('ef-out'), carSel = $('ef-car'), engSel = $('ef-eng');
+    fillCarSelect(carSel, function (c) { return c.e.some(function (e) { return e.f === 'ev'; }); });
+    carSel.addEventListener('change', function () {
+      var car = findCar(carSel.value);
+      fillEngineSelect(engSel, car, function (e) { return e.f === 'ev'; });
+      engSel.dispatchEvent(new Event('change'));
+    });
+    engSel.addEventListener('change', function () {
+      var car = findCar(carSel.value); if (!car) return;
+      var e = car.e[+engSel.value];
+      if (e && e.eff) $('ef-eff').value = e.eff;
+    });
+    if (preselectFromUrl(carSel)) carSel.dispatchEvent(new Event('change')); else fillEngineSelect(engSel, null);
+    form.querySelectorAll('input[name="ef-mode"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var m = radioVal('ef-mode');
+        $('ef-measure').hidden = m !== 'measure';
+        $('ef-direct').hidden = m !== 'direct';
+      });
+    });
+    $('ef-ice-type').addEventListener('change', function () {
+      var t = $('ef-ice-type').value;
+      $('ef-ice-price').value = PRICE_DEFAULT[t].toLocaleString('ko-KR');
+    });
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var effv;
+      if (radioVal('ef-mode') === 'measure') {
+        var km = num($('ef-km')), kwh = num($('ef-kwh'));
+        if (!km || !kwh) { out.innerHTML = '<p class="note note-warn" role="alert">달린 거리와 쓴 전기량을 넣어 주세요.</p>'; return; }
+        effv = km / kwh;
+      } else {
+        effv = num($('ef-eff'));
+        if (!effv) { out.innerHTML = '<p class="note note-warn" role="alert">전비(km/kWh)를 넣어 주세요.</p>'; return; }
+      }
+      var unit = num($('ef-unit')), month = num($('ef-month')) || 1000;
+      var iceEff = num($('ef-ice-eff')), icePrice = num($('ef-ice-price'));
+      var perKmEv = unit / effv;
+      var evMonth = perKmEv * month;
+      var html = '';
+      var equiv = icePrice && unit ? (icePrice / unit) * effv : 0; // 같은 돈으로 달리는 거리 기준 '환산 연비'
+      html += hero('내 전기차 전비', effv.toFixed(2) + ' km/kWh', '1km 달리는 데 약 ' + perKmEv.toFixed(1) + '원 (충전 단가 ' + unit.toLocaleString('ko-KR') + '원/kWh)');
+      if (iceEff && icePrice) {
+        var perKmIce = icePrice / iceEff, iceMonth = perKmIce * month, save = iceMonth - evMonth;
+        html += '<div class="vs">' +
+          '<div class="vs-card' + (evMonth <= iceMonth ? ' win' : '') + '"><h3>전기차 한 달 충전비</h3><p class="v">' + won(evMonth) + '</p><p>' + month.toLocaleString('ko-KR') + 'km · km당 ' + perKmEv.toFixed(1) + '원</p></div>' +
+          '<div class="vs-card' + (iceMonth < evMonth ? ' win' : '') + '"><h3>내연기관차 한 달 기름값</h3><p class="v">' + won(iceMonth) + '</p><p>연비 ' + iceEff + 'km/L · km당 ' + perKmIce.toFixed(1) + '원</p></div>' +
+          '</div>';
+        html += '<table class="out-table">' +
+          row('내연기관으로 치면 연비', '약 ' + equiv.toFixed(1) + ' km/L', '', '같은 돈으로 달리는 거리로 환산 (' + $('ef-ice-type').options[$('ef-ice-type').selectedIndex].text + ' ' + icePrice.toLocaleString('ko-KR') + '원/L)') +
+          row(save >= 0 ? '한 달에 아끼는 돈' : '한 달에 더 드는 돈', won(Math.abs(save)), save >= 0 ? 'total minus' : 'total') +
+          row('1년이면', manwon(Math.abs(save) * 12), save >= 0 ? 'minus' : '') + '</table>';
+      }
+      out.innerHTML = html;
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    commaInputs();
+    initCarTax(); initAcqTax(); initEvSubsidy(); initFuel(); initEvEff();
+  });
+})();
