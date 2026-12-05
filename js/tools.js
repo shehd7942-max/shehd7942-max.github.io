@@ -587,6 +587,21 @@
     });
     setTimeout(function () { if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true })); }, 0);
   }
+  var KAKAO_KEY = '190605e95b8cffea70f954151f808dd4';
+  var kakaoReady = null;
+  function loadKakao() {
+    if (kakaoReady) return kakaoReady;
+    kakaoReady = new Promise(function (ok, fail) {
+      if (window.Kakao) return ok(window.Kakao);
+      var sc = document.createElement('script');
+      sc.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+      sc.crossOrigin = 'anonymous';
+      sc.onload = function () { ok(window.Kakao); };
+      sc.onerror = function () { kakaoReady = null; fail(); };
+      document.head.appendChild(sc);
+    }).then(function (K) { if (!K.isInitialized()) K.init(KAKAO_KEY); return K; });
+    return kakaoReady;
+  }
   function enhance(form) {
     var out = form.querySelector('.calc-out'); if (!out) return;
     form.addEventListener('submit', function () {
@@ -594,12 +609,29 @@
         if (!out.querySelector('.out-hero')) return;
         var bar = document.createElement('div');
         bar.className = 'share-bar';
-        bar.innerHTML = '<button type="button" class="btn btn-line" data-share>결과 공유하기</button><button type="button" class="btn btn-line" data-copy>결과 링크 복사</button>' +
+        bar.innerHTML = '<button type="button" class="btn btn-kakao" data-kakao>카카오톡 공유</button><button type="button" class="btn btn-line" data-share>결과 공유하기</button><button type="button" class="btn btn-line" data-copy>결과 링크 복사</button>' +
           '<a class="share-fix" href="' + (location.pathname.indexOf('/tools/') >= 0 ? '../' : '') + 'contact.html">계산이 이상한가요? 알려 주세요</a><span class="share-msg" role="status"></span>';
         out.appendChild(bar);
         var url = formState(form), msg = bar.querySelector('.share-msg');
         var shareBtn = bar.querySelector('[data-share]');
         if (!navigator.share) shareBtn.hidden = true;
+        loadKakao().catch(function () {});
+        bar.querySelector('[data-kakao]').addEventListener('click', function () {
+          loadKakao().then(function (K) {
+            var heroEl = out.querySelector('.out-hero');
+            var summary = heroEl ? heroEl.innerText.replace(/\s+/g, ' ').trim() : '';
+            K.Share.sendDefault({
+              objectType: 'feed',
+              content: {
+                title: (document.querySelector('h1') || {}).textContent || '카스펙북 계산기',
+                description: summary.slice(0, 100),
+                imageUrl: 'https://carspecbook.com/icon-512.png',
+                link: { mobileWebUrl: url, webUrl: url }
+              },
+              buttons: [{ title: '결과 보기', link: { mobileWebUrl: url, webUrl: url } }]
+            });
+          }).catch(function () { msg.textContent = '카카오톡 공유를 불러오지 못했어요. "결과 링크 복사"를 눌러 붙여 넣어 주세요.'; });
+        });
         shareBtn.addEventListener('click', function () { navigator.share({ title: document.title, url: url }).catch(function () {}); });
         bar.querySelector('[data-copy]').addEventListener('click', function () {
           var done = function () { msg.textContent = '링크를 복사했어요. 카카오톡에 붙여 넣으면 같은 결과가 열려요.'; };

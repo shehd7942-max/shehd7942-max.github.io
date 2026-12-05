@@ -1691,3 +1691,5 @@ html[data-fontsize="22"] .maker-tab { font-size: .84rem; }
 .quick-chips span{width:100%;font-size:.85rem;opacity:.8;font-weight:700}
 .quick-chips a{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:700;font-size:.92rem;min-height:40px;display:inline-flex;align-items:center}
 .quick-chips a:hover{background:rgba(255,255,255,.22)}
+.btn-kakao{background:#FEE500;color:#191919;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.btn-kakao:hover{background:#f5dc00}
