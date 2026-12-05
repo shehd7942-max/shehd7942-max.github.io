@@ -1693,3 +1693,45 @@ html[data-fontsize="22"] .maker-tab { font-size: .84rem; }
 .quick-chips a:hover{background:rgba(255,255,255,.22)}
 .btn-kakao{background:#FEE500;color:#191919;border:0;border-radius:10px;font-weight:800;cursor:pointer}
 .btn-kakao:hover{background:#f5dc00}
+
+/* ===== v15: 깔끔한 글꼴(프리텐다드) + 휴대폰 한 줄 머리말 ===== */
+body, button, input, select, textarea {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+               "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+}
+.menu-toggle, .menu-fs { display: none; }
+.ad-note { margin: 14px 0 0; font-size: .78rem; line-height: 1.5; color: #8fa0b5; }
+.hero-car .ad-note { color: #8fa0b5; }
+@media (max-width: 979px) {
+  html.js-menu .head-in { flex-wrap: nowrap; padding-top: 10px; padding-bottom: 10px; }
+  html.js-menu .site-head .fontsize { display: none; }
+  html.js-menu .menu-toggle {
+    display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto;
+    min-height: 44px; padding: 6px 14px; border-radius: 11px;
+    border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07);
+    color: #fff; font-weight: 800; font-size: .92rem; cursor: pointer; line-height: 1;
+  }
+  html.js-menu .menu-toggle[aria-expanded="true"] { background: #fff; color: var(--navy-900); }
+  html.js-menu .menu-toggle svg { width: 20px; height: 20px; }
+  html.js-menu .site-menu.v2 { display: none; }
+  html.js-menu .site-menu.v2.open { display: block; }
+  html.js-menu .site-menu.v2 .menu-in { gap: 12px; padding-top: 14px; padding-bottom: 16px; }
+  html.js-menu .site-menu.v2 .mg { grid-template-columns: 1fr; gap: 6px; }
+  html.js-menu .site-menu.v2 .mg::after { display: none; }
+  html.js-menu .site-menu.v2 ul { flex-wrap: wrap; overflow: visible; }
+  html.js-menu .site-menu .menu-fs {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+  html.js-menu .site-menu .menu-fs .fontsize-label { display: inline; color: #b9c7d8; font-size: .78rem; font-weight: 800; }
+}
+@media (min-width: 980px) {
+  .site-menu.v2 .menu-in { grid-auto-flow: column; justify-content: start; align-items: center; gap: 14px; padding-top: 8px; padding-bottom: 8px; }
+  .site-menu.v2 .mg { grid-template-columns: auto; }
+  .site-menu.v2 .mg-label { display: none; }
+  .site-menu.v2 .mg + .mg { padding-left: 14px; }
+  .site-menu.v2 ul { flex-wrap: nowrap; gap: 4px; }
+  .site-menu.v2 a { min-height: 36px; padding: 2px 11px; font-size: .86rem; border-color: transparent; }
+  .site-menu.v2 .mg-calc a { border-color: transparent; }
+  .site-menu.v2 a:hover { background: rgba(255,255,255,.1); }
+}

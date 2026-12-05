@@ -6,6 +6,36 @@
 (function () {
   'use strict';
 
+  /* ---------- 0. 휴대폰 메뉴 버튼 (메뉴를 접어 머리말을 한 줄로) ---------- */
+  (function () {
+    var headIn = document.querySelector('.site-head .head-in');
+    var nav = document.querySelector('.site-menu.v2');
+    if (!headIn || !nav) return;
+    document.documentElement.classList.add('js-menu');
+    if (!nav.id) nav.id = 'site-menu';
+    var fs = headIn.querySelector('.fontsize');
+    var menuIn = nav.querySelector('.menu-in');
+    if (fs && menuIn) {
+      var copy = fs.cloneNode(true);
+      copy.className = 'menu-fs';
+      copy.removeAttribute('role');
+      copy.setAttribute('role', 'group');
+      menuIn.insertBefore(copy, menuIn.firstChild);
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'menu-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', nav.id);
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>메뉴</span>';
+    headIn.appendChild(btn);
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('span').textContent = open ? '닫기' : '메뉴';
+    });
+  })();
+
   /* ---------- 1. 글씨 크기 ---------- */
   var FS_KEY = 'carCareFontSize';
   var fsButtons = document.querySelectorAll('.fs-btn');
