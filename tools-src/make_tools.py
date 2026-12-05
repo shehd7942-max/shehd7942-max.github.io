@@ -8,7 +8,7 @@ CSSV='12'
 JSV='13'
 
 MENU=[('차량 정보','',[('차 찾기','index.html#car-picker','pick'),('차종 목록','index.html#cars','cars'),('교환주기','index.html#cycle','cycle'),('교체 시기','index.html#check','check')]),
-      ('계산기','mg-calc',[('계산기 전체','tools/index.html','tools'),('전기차 보조금','tools/ev-subsidy.html','ev-subsidy'),('취등록세','tools/acquisition-tax.html','acquisition-tax'),('자동차세','tools/car-tax.html','car-tax'),('유류비','tools/fuel-cost.html','fuel-cost'),('할부','tools/loan.html','loan'),('검사 시기','tools/inspection.html','inspection'),('면허 갱신','tools/license.html','license')]),
+      ('계산기','mg-calc',[('계산기 전체','tools/index.html','tools'),('자동차세','tools/car-tax.html','car-tax'),('취등록세','tools/acquisition-tax.html','acquisition-tax'),('할부','tools/loan.html','loan'),('전기차 보조금','tools/ev-subsidy.html','ev-subsidy')]),
       ('안내','',[('사이트 소개','about.html','about'),('문의하기','contact.html','contact'),('이용약관','terms.html','terms')])]
 
 def nav(prefix='', current=''):
