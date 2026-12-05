@@ -4,7 +4,7 @@ about=open(R+'about.html',encoding='utf-8').read()
 HEADER=about[about.index('<a class="skip"'):about.index('</header>')+len('</header>')]
 FOOTER=about[about.index('<footer class="site-foot">'):about.index('</footer>')+len('</footer>')]
 SITE='https://carspecbook.com/'
-CSSV='13'
+CSSV='14'
 JSV='14'
 
 MENU=[('차량 정보','',[('차 찾기','index.html#car-picker','pick'),('차종 목록','index.html#cars','cars'),('교환주기','index.html#cycle','cycle'),('교체 시기','index.html#check','check')]),

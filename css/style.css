@@ -1621,9 +1621,9 @@ html[data-fontsize="22"] .maker-tab { font-size: .84rem; }
 .out-hero .oh-label { margin: 0; color: #c4d1e0; font-weight: 700; font-size: .92rem; }
 .out-hero .oh-value { margin: 4px 0 0; font-size: clamp(1.9rem, 6vw, 2.6rem); font-weight: 900; letter-spacing: -.03em; line-height: 1.15; }
 .out-hero .oh-sub { margin: 6px 0 0; color: #dbe4ee; font-size: .92rem; }
-.out-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-.out-table th, .out-table td { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
-.out-table td { text-align: right; font-weight: 800; white-space: nowrap; }
+.out-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; table-layout: fixed; }
+.out-table th, .out-table td { padding: 12px 14px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; width: 50%; overflow-wrap: break-word; word-break: keep-all; }
+.out-table td { text-align: right; font-weight: 800; white-space: normal; }
 .out-table tr:last-child th, .out-table tr:last-child td { border-bottom: 0; }
 .out-table tr.minus td { color: #1f6a3a; }
 .out-table tr.total th, .out-table tr.total td { background: var(--brand-pale); font-size: 1.05rem; }
