@@ -1800,3 +1800,18 @@ body, button, input, select, textarea {
   .site-menu.v2 .mg { display: flex; min-width: 0; }
   .site-menu.v2 ul { flex-wrap: wrap; }
 }
+
+/* ===== 주유소 최저가 ===== */
+.fu-avg { margin: 18px 0; padding: 16px; border-radius: 16px; background: var(--navy-900, #0f1722); color: #fff; }
+.fu-avg-title { margin: 0 0 10px; font-weight: 800; }
+.fu-avg-title small { color: #93a4b8; font-weight: 700; margin-left: 6px; }
+.fu-avg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 700px) { .fu-avg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fu-avg-item { background: rgba(255,255,255,.08); border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px; }
+.fu-avg-name { font-size: .85rem; color: #c3d0df; font-weight: 700; }
+.fu-avg-item strong { font-size: 1.25rem; }
+.fu-avg-item small { font-size: .78rem; color: #93a4b8; }
+.fu-up { color: #ff8a7a; } .fu-down { color: #7fd6a4; }
+.fu-price { flex: 0 0 auto; font-size: 1.2rem; color: #c0392b; }
+.fu-rank { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 6px; border-radius: 50%; background: var(--brand-pale); font-size: .8rem; vertical-align: 2px; }
+.fu-save { background: #e8f6ee !important; color: #1a7f4b !important; }
