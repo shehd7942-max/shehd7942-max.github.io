@@ -1748,3 +1748,20 @@ body, button, input, select, textarea {
 .ask-agree { margin: 12px 0 0; font-size: .82rem; color: var(--ink-mute); }
 .ask-msg { margin: 10px 0 0; font-weight: 700; }
 .ask-msg:empty { display: none; }
+
+/* ===== v17: 정비소 가기 전 · 자주 묻는 질문 ===== */
+.say-box { margin: 18px 0; padding: 18px; border-radius: 16px; background: var(--brand-pale); border: 1px solid var(--brand-tint); }
+.say-title { margin: 0 0 8px; font-weight: 800; }
+.say-text { margin: 0 0 12px; padding: 14px; background: #fff; border-radius: 12px; border: 1px solid var(--brand-tint); font: inherit; font-size: 1rem; line-height: 1.7; white-space: pre-wrap; word-break: keep-all; }
+.say-note { margin: 10px 0 0; font-size: .85rem; color: var(--ink-mute); }
+.copy-btn { min-height: 44px; padding: 8px 16px; font-weight: 800; }
+.check-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.check-list li { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.check-list li .ico { flex: 0 0 auto; margin-top: 4px; color: #1a7f4b; }
+.faq-list { display: grid; gap: 10px; margin-top: 14px; }
+.faq-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.faq-item summary { cursor: pointer; padding: 14px 0; font-weight: 800; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-weight: 800; color: var(--ink-mute); }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { margin: 0 0 14px; color: var(--ink-soft); }

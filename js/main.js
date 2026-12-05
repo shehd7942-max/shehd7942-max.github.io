@@ -36,6 +36,19 @@
     });
   })();
 
+  /* ---------- 0-2. 문장 복사 버튼 ---------- */
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = el.innerText.trim();
+      var done = function () { var t = btn.textContent; btn.textContent = '복사했어요 ✓'; setTimeout(function () { btn.textContent = t; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { window.prompt('아래 문장을 길게 눌러 복사하세요', text); });
+      } else { window.prompt('아래 문장을 길게 눌러 복사하세요', text); }
+    });
+  });
+
   /* ---------- 1. 글씨 크기 ---------- */
   var FS_KEY = 'carCareFontSize';
   var fsButtons = document.querySelectorAll('.fs-btn');
