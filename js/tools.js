@@ -645,9 +645,70 @@
     });
   }
 
+  /* =========================================================
+     9. 중고차 예상 시세 (평균 감가율 기준)
+     ========================================================= */
+  function initUsedCar() {
+    var form = $('uc-form'); if (!form) return;
+    var out = $('uc-out'), carSel = $('uc-car'), yearSel = $('uc-year');
+    var IMPORT = { '벤츠': 1, 'BMW': 1, '테슬라': 1, '아우디': 1 };
+    // 중형차 기준 연차별 잔존가치 (공개 평균: 1년 82%, 3년 65%, 5년 56%, 10년 뒤 해마다 약 3%)
+    var BASE = [1, 0.82, 0.72, 0.65, 0.60, 0.56, 0.53, 0.50, 0.47, 0.445, 0.42];
+    var FIVE = { mini: 0.55, small: 0.52, mid: 0.48, large: 0.39 }; // 5년 잔존가치 목표
+    function setRadio(name, v) { var r = form.querySelector('input[name="' + name + '"][value="' + v + '"]'); if (r) r.checked = true; }
+    function baseAt(age) {
+      if (age <= 0) return 1;
+      if (age >= 10) return BASE[10] * Math.pow(0.97, age - 10);
+      var i = Math.floor(age), f = age - i;
+      return BASE[i] + (BASE[i + 1] - BASE[i]) * f;
+    }
+    fillCarSelect(carSel);
+    function onCar() {
+      var c = findCar(carSel.value); if (!c) return;
+      if (+yearSel.value < c.y0 || +yearSel.value > c.y1) yearSel.value = String(Math.max(2005, Math.min(2026, Math.round((c.y0 + Math.min(c.y1, 2026)) / 2))));
+      var f = (c.e && c.e[0] && c.e[0].f) || 'gas';
+      setRadio('uc-fuel', f === 'ev' || f === 'h2' ? 'ev' : (f === 'hev' || f === 'phev' ? 'hev' : 'ice'));
+      if (IMPORT[c.mk]) setRadio('uc-size', 'large');
+      var cc = (c.e && c.e[0] && c.e[0].cc) || 0;
+      if (!IMPORT[c.mk] && cc) setRadio('uc-size', cc < 1000 ? 'mini' : (cc < 1700 ? 'small' : (cc >= 3000 ? 'large' : 'mid')));
+    }
+    carSel.addEventListener('change', onCar);
+    if (preselectFromUrl(carSel)) onCar();
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var price = num($('uc-price')) * 10000, km = num($('uc-km'));
+      var year = +yearSel.value, now = new Date();
+      if (!price || price < 3000000) { out.innerHTML = '<p class="note note-warn" role="alert">신차 가격을 만 원 단위로 넣어 주세요. (예: 3,000 → 3천만 원)</p>'; return; }
+      // 등록 연도 7월을 기준으로 지금까지 탄 기간
+      var age = Math.max(0, (now.getFullYear() + now.getMonth() / 12) - (year + 0.5));
+      var size = radioVal('uc-size') || 'mid', fuel = radioVal('uc-fuel') || 'ice', acc = radioVal('uc-acc') || 'none';
+      var k = (1 - FIVE[size]) / (1 - BASE[5]);
+      if (fuel === 'ev') k *= 1.15; else if (fuel === 'hev') k *= 0.92;
+      var keep = Math.max(0.05, 1 - (1 - baseAt(age)) * k);
+      var expectKm = Math.max(1, age) * 15000, diff = km - expectKm;
+      var kmAdj = diff > 0 ? -Math.min(0.30, diff / 10000 * 0.05) : Math.min(0.08, -diff / 10000 * 0.03);
+      if (age < 0.5) kmAdj = Math.min(kmAdj, 0);
+      var accAdj = acc === 'major' ? -0.25 : (acc === 'minor' ? -0.10 : 0);
+      var base = price * keep, val = base * (1 + kmAdj) * (1 + accAdj);
+      var lo = Math.floor(val * 0.92 / 100000) * 10, hi = Math.ceil(val * 1.08 / 100000) * 10; // 만 원, 10만 단위
+      var yrs = age < 1 ? Math.round(age * 12) + '개월' : (Math.round(age * 10) / 10) + '년';
+      var html = hero('예상 중고차 시세', '약 ' + lo.toLocaleString('ko-KR') + '만 ~ ' + hi.toLocaleString('ko-KR') + '만 원',
+        year + '년 등록 · ' + yrs + ' 탄 차 · ' + Math.round(km).toLocaleString('ko-KR') + 'km');
+      html += '<table class="out-table">' +
+        row('신차 가격', manwon(price)) +
+        row('연식으로 남은 가치', Math.round(keep * 100) + '%', '', '차 크기·연료 반영, 감가 약 ' + manwon(Math.round((price - base) / 10000) * 10000)) +
+        row('주행거리 보정', (kmAdj >= 0 ? '+' : '') + Math.round(kmAdj * 100) + '%', '', '같은 연식 평균 ' + Math.round(expectKm).toLocaleString('ko-KR') + 'km 기준 (1년 1만 5천 km)') +
+        row('사고 이력 보정', (accAdj ? Math.round(accAdj * 100) + '%' : '없음')) +
+        row('예상 시세 (가운데 값)', manwon(Math.round(val / 10000) * 10000), 'total') +
+        '</table>' +
+        '<p class="note note-info">딜러가 사 주는 값(매입가)은 이보다 낮을 수 있어요. 실제 거래 평균가는 <a href="https://www.car365.go.kr" target="_blank" rel="noopener">자동차365</a>에서 차량번호로 무료 확인하세요.</p>';
+      out.innerHTML = html;
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     commaInputs();
-    initCarTax(); initAcqTax(); initEvSubsidy(); initFuel(); initEvEff(); initLoan(); initInspection(); initLicense();
+    initCarTax(); initAcqTax(); initEvSubsidy(); initFuel(); initEvEff(); initLoan(); initInspection(); initLicense(); initUsedCar();
     document.querySelectorAll('form.calc-form').forEach(function (f) { enhance(f); restoreState(f); });
   });
 })();

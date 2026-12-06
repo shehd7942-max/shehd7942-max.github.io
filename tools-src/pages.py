@@ -40,6 +40,7 @@ TOOLS = [  # (slug, 아이콘, 이름, 설명, 분류, 새것)
   ('ev-efficiency','🔋','전비·연료비 비교','전기차를 휘발유 연비로 치면 얼마일까','타고 다닐 때',False),
   ('inspection','🔧','자동차 검사 시기 계산기','등록일로 정기검사 기간·D-day·과태료','일정 챙기기',True),
   ('license','🪪','운전면허 갱신 시기 계산기','생년월일로 갱신 기간, 65·75세 주기','일정 챙기기',True),
+  ('used-car','💰','내 차 팔면 얼마? 중고차 시세 계산기','신차 가격·연식·주행거리로 예상 시세','차 팔 때',True),
 ]
 def checked(src):
     return '<p class="checked-line">최종 확인 %s · 기준: %s</p>' % (CHECKED, src)
@@ -55,7 +56,7 @@ PAGES.append(dict(
   desc='전기차 보조금, 취등록세, 자동차세, 출퇴근 유류비, 전기차 전비와 내연기관 비교를 한곳에서 계산하세요. 차종을 고르면 배기량과 연비가 자동으로 들어갑니다.',
   h1='자동차 계산기 모음 %d종' % len(TOOLS),
   lead='차 살 때, 탈 때 드는 돈을 한곳에서 계산하세요. 카스펙북에 있는 141개 차종은 고르기만 하면 배기량과 연비가 자동으로 들어갑니다.',
-  body=(lambda: (lambda groups: '<nav class="cat-chips" aria-label="계산기 분류">'+''.join('<a href="#g%d">%s</a>'%(i,g) for i,g in enumerate(groups))+'</nav>'+''.join('<h2 id="g%d">%s</h2><div class="tool-cards">'%(i,g)+''.join('<a class="tool-card" href="%s.html"><span class="tc-ico" aria-hidden="true">%s</span><strong>%s%s</strong><span>%s</span><span class="tc-go">계산하러 가기 →</span></a>'%(t[0],t[1],t[2],' <em class="new-badge">NEW</em>' if t[5] else '',t[3]) for t in TOOLS if t[4]==g)+'</div>' for i,g in enumerate(groups)))(['차 살 때','세금','타고 다닐 때','일정 챙기기']))() + note('info', '<strong>차량 번호로 조회는 왜 없나요?</strong> 차량 번호로 실제 고지된 세금을 보려면 본인 인증이 필요해 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>에서만 볼 수 있습니다. 카스펙북은 대신 차종과 연식을 고르면 같은 기준으로 계산해 드립니다.'),
+  body=(lambda: (lambda groups: '<nav class="cat-chips" aria-label="계산기 분류">'+''.join('<a href="#g%d">%s</a>'%(i,g) for i,g in enumerate(groups))+'</nav>'+''.join('<h2 id="g%d">%s</h2><div class="tool-cards">'%(i,g)+''.join('<a class="tool-card" href="%s.html"><span class="tc-ico" aria-hidden="true">%s</span><strong>%s%s</strong><span>%s</span><span class="tc-go">계산하러 가기 →</span></a>'%(t[0],t[1],t[2],' <em class="new-badge">NEW</em>' if t[5] else '',t[3]) for t in TOOLS if t[4]==g)+'</div>' for i,g in enumerate(groups)))(['차 살 때','차 팔 때','세금','타고 다닐 때','일정 챙기기']))() + note('info', '<strong>차량 번호로 조회는 왜 없나요?</strong> 차량 번호로 실제 고지된 세금을 보려면 본인 인증이 필요해 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>에서만 볼 수 있습니다. 카스펙북은 대신 차종과 연식을 고르면 같은 기준으로 계산해 드립니다.'),
 ))
 
 # ---------------------------------------------------------------- 자동차세
@@ -301,4 +302,45 @@ PAGES.append(dict(
   faq=[('기간을 넘기면 어떻게 되나요?', '1종 적성검사는 과태료 3만 원, 2종 갱신은 2만 원입니다. 적성검사 기간을 1년 넘게 넘기면 면허가 취소될 수 있습니다.'),
        ('온라인으로도 갱신할 수 있나요?', '도로교통공단 안전운전 통합민원에서 온라인 신청이 됩니다. 75세 이상처럼 교육이 필요한 경우는 제한될 수 있습니다.'),
        ('부모님 면허 갱신 시기도 확인할 수 있나요?', '부모님 생년월일과 면허증 발급일을 넣으면 됩니다. 65세가 넘었다면 주기가 5년으로 짧아졌을 수 있어요.')],
+))
+
+# ---------------------------------------------------------------- 중고차 예상 시세
+PAGES.append(dict(
+  slug='used-car',
+  title='내 차 팔면 얼마? 중고차 시세 계산기 2026 | 연식·주행거리 감가 계산 | 카스펙북',
+  desc='신차 가격, 처음 등록한 연도, 주행거리, 사고 여부만 넣으면 내 차의 중고차 예상 시세와 감가율을 계산합니다. 차량번호로 실제 거래 평균가를 보는 자동차365 연결도 안내합니다.',
+  h1='내 차 팔면 얼마? 중고차 시세 계산기',
+  lead='차를 팔기 전에 대략 얼마쯤인지 먼저 알아 두면 헐값에 넘기지 않을 수 있어요. 신차 가격과 연식, 주행거리만 넣으면 평균 감가율로 예상 시세를 계산합니다.',
+  body=checked('중고차 연식별 평균 잔존가치율(공개 자료), 국토교통부 자동차365') + '<form class="checker calc-form" id="uc-form" novalidate>' +
+    '<div class="field-grid">' +
+    field('uc-car', '1. 차종 (선택하면 연식·수입차 여부가 자동으로 들어가요)', '<select id="uc-car"><option value="">차종 고르기 (안 골라도 돼요)</option></select>') +
+    field('uc-price', '2. 신차 가격 (살 때 차값)', num_input('uc-price', '만 원', '3,000'), '옵션 포함 출고가. 모르면 비슷한 트림 가격을 넣으세요') +
+    field('uc-year', '3. 처음 등록한 연도', select('uc-year', [(str(y), '%d년' % y) for y in range(2026, 2004, -1)], '2021'), '자동차등록증 ⑥ 최초등록일') +
+    field('uc-km', '4. 지금 주행거리', num_input('uc-km', 'km', '60,000'), '계기판 총 주행거리(ODO)') +
+    '</div><div style="margin-top:18px">' +
+    seg('uc-size', '5. 차 크기', [('mid', '중형·SUV'), ('small', '소형·준중형'), ('mini', '경차'), ('large', '대형·수입차')]) +
+    '</div><div style="margin-top:18px">' +
+    seg('uc-fuel', '6. 연료', [('ice', '휘발유·경유·LPG'), ('hev', '하이브리드'), ('ev', '전기차')]) +
+    '</div><div style="margin-top:18px">' +
+    seg('uc-acc', '7. 사고 이력', [('none', '없음'), ('minor', '단순 교환·판금'), ('major', '뼈대(골격)까지 수리')]) +
+    '</div>' + BTN + '<div class="calc-out" id="uc-out" aria-live="polite"></div></form>' +
+    '<h2>연식별 평균 잔존가치 (중형차 기준)</h2><table class="out-table"><tr><th scope="row">1년 탄 차</th><td>신차값의 약 82%</td></tr><tr><th scope="row">3년 탄 차</th><td>약 65%</td></tr><tr><th scope="row">5년 탄 차</th><td>약 56%</td></tr><tr><th scope="row">10년 넘은 차</th><td>해마다 약 3%씩 더 내려가요</td></tr></table>' +
+    '<p>차 크기에 따라 다릅니다. 5년 뒤 잔존가치는 경차가 약 55%로 가장 높고, 대형·수입차는 38~40% 정도로 낮은 편이에요. 1년에 1만 5천 km보다 많이 탔다면 1만 km마다 5~10%쯤 더 내려가고, 사고 수리 이력은 범위에 따라 10~30% 내려갑니다.</p>' +
+    '<h2>차량번호로 실제 시세 확인하기</h2>' +
+    '<p>카스펙북 계산은 평균 감가율로 계산한 <strong>예상값</strong>이에요. 내 차의 실제 거래 가격은 아래에서 차량번호로 확인할 수 있습니다.</p>' +
+    '<ul class="src-list"><li><a href="https://www.car365.go.kr" target="_blank" rel="noopener">국토교통부 자동차365</a> — 차량번호를 넣으면 같은 차종의 지난 1년 실제 거래 평균가를 볼 수 있어요 (무료, 정부 운영)</li>' +
+    '<li><a href="https://www.carhistory.or.kr" target="_blank" rel="noopener">보험개발원 카히스토리</a> — 차량번호로 사고·수리 이력 조회 (일부 유료)</li>' +
+    '<li><a href="https://www.kbchachacha.com" target="_blank" rel="noopener">KB차차차</a>, <a href="https://www.encar.com" target="_blank" rel="noopener">엔카</a>, <a href="https://www.heydealer.com" target="_blank" rel="noopener">헤이딜러</a> — 차량번호로 시세 조회·여러 딜러 견적 비교</li></ul>' +
+    note('info', '<strong>차량번호만 넣으면 바로 시세가 나오게 할 수는 없나요?</strong> 차량번호로 보는 차량 정보와 실제 거래가는 정부·업체가 본인 인증을 거쳐서만 보여 주는 정보라, 카스펙북이 직접 가져올 수 없어요. 대신 위 사이트에서 무료로 확인할 수 있습니다.') +
+    note('warn', '옵션, 색상, 지역, 계절, 인기 차종 여부에 따라 실제 시세는 계산값과 꽤 다를 수 있어요. 딜러가 사 주는 값(매입가)은 시세보다 낮은 경우가 많으니, 팔 때는 여러 곳에서 견적을 받아 비교하세요.') +
+    sources([
+      ('글래스월렛 — 자동차 연식별 감가율', 'https://glasswallet.com/calculate/car-depreciation/depreciation-by-year', '1년 82%, 3년 65%, 5년 56%, 10년 뒤 해마다 3%'),
+      ('글래스월렛 — 차종별 감가율 비교', 'https://glasswallet.com/calculate/car-depreciation/by-vehicle-type/', '5년 잔존가치 경차 55%, 대형·수입 38~40%'),
+      ('글래스월렛 — 중고차 적정가격 판단법', 'https://glasswallet.com/calculate/car-depreciation/used-car-pricing', '주행거리·사고 이력 보정'),
+      ('이어카 — 감가에 영향을 주는 요소', 'https://www.eacar.co.kr/article/223820849107', '연 1만 5천 km 기준'),
+      ('뉴시스 — 차량번호로 중고차 평균가격 조회 서비스', 'https://mobile.newsis.com/view/NISX20210721_0001521492', '국토부·교통안전공단'),
+    ]) + related('used-car'),
+  faq=[('계산 결과가 실제 시세와 같나요?', '아니요. 평균 감가율로 계산한 예상값이에요. 실제 시세는 옵션·색상·상태에 따라 달라지니 자동차365나 시세 사이트에서 차량번호로 꼭 확인하세요.'),
+       ('언제 파는 게 가장 유리한가요?', '감가는 처음 1~3년에 가장 크고, 그 뒤로는 줄어듭니다. 5년이 넘으면 오래된 차로 보는 경우가 많아 3~5년 사이에 파는 분이 많아요.'),
+       ('차량번호로 시세를 볼 수 있나요?', '국토교통부 자동차365에서 차량번호를 넣으면 같은 차종의 지난 1년 실제 거래 평균가를 무료로 볼 수 있어요.')],
 ))

@@ -22,7 +22,7 @@ for f in [R+'index.html',R+'about.html',R+'privacy.html']+sorted(glob.glob(R+'ca
              '<a href="../tools/fuel-cost.html?car=%s">⛽ 출퇴근 유류비</a>'
              '<a href="../tools/acquisition-tax.html">🧾 취등록세</a>'
              '<a href="../tools/ev-subsidy.html">⚡ 전기차 보조금</a>'
-             '<a href="../tools/ev-efficiency.html?car=%s">🔋 전비·연료비 비교</a></div></section></div>\n')%(name,slug,slug,slug)
+             '<a href="../tools/ev-efficiency.html?car=%s">🔋 전비·연료비 비교</a><a href="../tools/used-car.html?car=%s">💰 지금 팔면 얼마?</a></div></section></div>\n')%(name,slug,slug,slug,slug)
         s=s.replace('</main>',box+'</main>',1)
     if s!=o:
         open(f,'w',encoding='utf-8').write(s); cnt+=1

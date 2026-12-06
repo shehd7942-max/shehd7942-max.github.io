@@ -5,7 +5,7 @@ HEADER=about[about.index('<a class="skip"'):about.index('</header>')+len('</head
 FOOTER=about[about.index('<footer class="site-foot">'):about.index('</footer>')+len('</footer>')]
 SITE='https://carspecbook.com/'
 CSSV='14'
-JSV='15'
+JSV='16'
 
 MENU=[('차량 정보','',[('차 찾기','index.html#car-picker','pick'),('차종 목록','index.html#cars','cars'),('교환주기','index.html#cycle','cycle'),('교체 시기','index.html#check','check')]),
       ('계산기','mg-calc',[('계산기 전체','tools/index.html','tools'),('자동차세','tools/car-tax.html','car-tax'),('취등록세','tools/acquisition-tax.html','acquisition-tax'),('할부','tools/loan.html','loan'),('전기차 보조금','tools/ev-subsidy.html','ev-subsidy')]),
@@ -22,6 +22,7 @@ def nav(prefix='', current=''):
     return h+'</div></nav>'
 
 SIDE=[('차 살 때',[('💳','자동차 할부 계산기','loan'),('⚡','전기차 보조금 계산기','ev-subsidy')]),
+      ('차 팔 때',[('💰','중고차 시세 계산기','used-car')]),
       ('세금',[('📅','자동차세 계산기','car-tax'),('🧾','취등록세 계산기','acquisition-tax')]),
       ('타고 다닐 때',[('⛽','유류비 계산기','fuel-cost'),('🔋','전비·연료비 비교','ev-efficiency')]),
       ('일정 챙기기',[('🔧','검사 시기 계산기','inspection'),('🪪','면허 갱신 시기 계산기','license')])]
