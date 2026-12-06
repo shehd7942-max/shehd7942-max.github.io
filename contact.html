@@ -72,7 +72,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var d={kind:f.kind.va
 if(!d.contact){m.textContent='답장 받을 이메일이나 연락처를 적어 주세요.';f.contact.focus();return;}
 if(d.message.length<5){m.textContent='내용을 조금 더 자세히 적어 주세요.';f.message.focus();return;}
 b.disabled=true;m.textContent='보내는 중입니다…';
-fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{ok:false,error:'보내지 못했어요(서버 응답 '+r.status+').'};}).then(function(j){if(!j.ok&&!j.error)j.error='보내지 못했어요(서버 응답 '+r.status+').';return j;});}).then(function(j){if(j.ok){f.reset();m.textContent='잘 받았습니다. 확인하는 대로 답장드릴게요.';}else{m.textContent=(j.error||'보내지 못했어요.')+' 아래 이메일로 보내 주셔도 됩니다.';}}).catch(function(){m.textContent='보내지 못했어요. 아래 이메일로 보내 주세요.';}).then(function(){b.disabled=false;});});})();
+fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.text().then(function(t){var j;try{j=JSON.parse(t);}catch(e){j={ok:false};}if(!j.ok&&!j.error)j.error='보내지 못했어요(서버 응답 '+r.status+(t?': '+t.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,80):'')+').';return j;});}).then(function(j){if(j.ok){f.reset();m.textContent='잘 받았습니다. 확인하는 대로 답장드릴게요.';}else{m.textContent=(j.error||'보내지 못했어요.')+' 아래 이메일로 보내 주셔도 됩니다.';}}).catch(function(){m.textContent='보내지 못했어요. 아래 이메일로 보내 주세요.';}).then(function(){b.disabled=false;});});})();
 </script>
 <p><a class="btn btn-primary" href="mailto:shehd7942@gmail.com?subject=%5B%EC%B9%B4%EC%8A%A4%ED%8E%99%EB%B6%81%20%EB%AC%B8%EC%9D%98%5D" style="display:inline-flex;margin:8px 0 4px">이메일로 문의하기</a></p>
 <p>이메일 주소: <a href="mailto:shehd7942@gmail.com">shehd7942@gmail.com</a></p>
