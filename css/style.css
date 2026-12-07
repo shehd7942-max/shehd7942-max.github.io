@@ -1819,3 +1819,25 @@ body, button, input, select, textarea {
 .hero-calc { margin: 12px 0 0; }
 .hero-calc a { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 8px 18px; border-radius: 999px; background: var(--accent, #2563eb); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 2px 8px rgba(37,99,235,.25); }
 .hero-calc a:hover { filter: brightness(1.08); }
+
+/* ===== v23: 터치감 · 첫 화면 정돈 ===== */
+a, button, select, summary, label { touch-action: manipulation; -webkit-tap-highlight-color: rgba(47,107,216,.15); }
+.btn, .fs-btn, .menu-toggle, .grade-chip, .hero-chips a, .quick-chips a, .tool-card, .season-list a, .car-calc-links a, .site-menu.v2 a { transition: transform .12s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease; }
+.btn:active, .fs-btn:active, .menu-toggle:active, .grade-chip:active, .hero-chips a:active, .quick-chips a:active, .tool-card:active, .season-list a:active, .car-calc-links a:active, .site-menu.v2 a:active { transform: scale(.97); }
+.hero-chips a, .grade-chip, .sec-more { display: inline-flex; align-items: center; min-height: 44px; }
+.quick-chips a { min-height: 44px; }
+.search-card .btn.cta { background: var(--accent); border-color: var(--accent); color: #fff; }
+.search-card .btn.cta:hover { background: var(--link); border-color: var(--link); }
+@media (min-width: 980px) {
+  .hero-grid { row-gap: 0; }
+  .hero-copy { grid-area: 1 / 1; align-self: end; }
+  .hero-grid .search-card { grid-area: 1 / 2 / span 2 / auto; }
+  .hero-grid .quick-chips { grid-area: 2 / 1; align-self: start; }
+}
+@media (max-width: 979px) {
+  .hero-copy .lead { margin-bottom: 0; }
+  .hero-grid .quick-chips { margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
