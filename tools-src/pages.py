@@ -165,7 +165,7 @@ PAGES.append(dict(
   desc='차종을 고르고 출퇴근 거리와 고속도로 비율만 넣으면 기름값, 걸리는 시간, 통행료, 한 달·1년 유류비를 계산합니다. 2026년 11월 넷째 주 전국 평균 유가 기준.',
   h1='유류비 계산기',
   lead='내 차 연비와 길 구성(고속도로·일반도로)을 함께 따져 출퇴근 기름값과 걸리는 시간을 계산합니다.',
-  body=checked('오피넷 2026년 11월 넷째 주 전국 평균') + '<form class="checker calc-form" id="fuel-form" novalidate><div class="field-grid">' +
+  body=checked('오피넷 2026년 11월 넷째 주 전국 평균') + note('info', '<strong>유류세 인하 2027년 1월 31일까지:</strong> 휘발유 15%, 경유·LPG(부탄) 25% 인하가 이어져요(리터당 휘발유 약 122원, 경유 약 145원 싸짐). 2월부터 기름값이 오를 수 있으니 그때 계산기를 다시 돌려 보세요.') + '<form class="checker calc-form" id="fuel-form" novalidate><div class="field-grid">' +
     field('fu-car', '1. 차종 (선택)', '<select id="fu-car"></select>') +
     field('fu-eng', '2. 엔진', '<select id="fu-eng" disabled></select>') +
     '</div><div class="field-grid" style="margin-top:18px">' +
@@ -186,6 +186,7 @@ PAGES.append(dict(
     '</div></details>' + BTN + '<div class="calc-out" id="fu-out" aria-live="polite"></div></form>' +
     note('info', '<strong>출발지·도착지만 넣으면 자동으로 계산되나요?</strong> 지금은 지도 앱에서 확인한 거리를 넣는 방식입니다. 지도 회사의 길찾기 서비스는 광고가 붙는 사이트에서 쓰려면 별도 계약이 필요해, 준비가 되면 이 화면에 바로 붙이겠습니다.') +
     sources([
+      ('대한민국 정책브리핑 — 유류세 인하 2개월 연장', 'https://www.korea.kr/news/policyNewsView.do?newsId=148975482', '2027년 1월 31일까지, 휘발유 15%·경유 25%'),
       ('연합뉴스(한민족센터 게재) — 11월 넷째 주 유가', 'https://www.koreancenter.or.kr/news/articleView.html?idxno=1446210', '휘발유 1,854.1원, 경유 1,841.1원'),
       ('오피넷 (한국석유공사)', 'https://www.opinet.co.kr', '오늘의 지역별 유가'),
     ]) + related('fuel-cost'),

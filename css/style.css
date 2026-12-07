@@ -1815,3 +1815,7 @@ body, button, input, select, textarea {
 .fu-price { flex: 0 0 auto; font-size: 1.2rem; color: #c0392b; }
 .fu-rank { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 6px; border-radius: 50%; background: var(--brand-pale); font-size: .8rem; vertical-align: 2px; }
 .fu-save { background: #e8f6ee !important; color: #1a7f4b !important; }
+/* 차종 페이지 상단 계산기 바로가기 */
+.hero-calc { margin: 12px 0 0; }
+.hero-calc a { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 8px 18px; border-radius: 999px; background: var(--accent, #2563eb); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 2px 8px rgba(37,99,235,.25); }
+.hero-calc a:hover { filter: brightness(1.08); }
