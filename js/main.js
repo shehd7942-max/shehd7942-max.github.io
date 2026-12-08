@@ -119,7 +119,36 @@
     });
     var empty = panel.querySelector('.panel-empty');
     if (empty) { empty.hidden = shown !== 0; }
+    foldPanel(panel);
   }
+
+  /* 모델이 많으면 처음 6개만 보여 주고 '더 보기'로 펼친다 (검색 중에는 전부 보임) */
+  var FOLD_AT = 6;
+  function foldPanel(panel) {
+    if (!panel) { return; }
+    var grid = panel.querySelector('.model-grid');
+    if (!grid) { return; }
+    var visible = modelsOf(panel).filter(function (m) { return !m.hidden; });
+    var open = panel.getAttribute('data-open') === '1';
+    visible.forEach(function (m, i) { m.classList.toggle('is-folded', !open && i >= FOLD_AT); });
+    modelsOf(panel).forEach(function (m) { if (m.hidden) { m.classList.remove('is-folded'); } });
+    var btn = panel.querySelector('.fold-more');
+    var rest = visible.length - FOLD_AT;
+    if (rest <= 0 || open) { if (btn) { btn.hidden = true; } return; }
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fold-more';
+      btn.addEventListener('click', function () {
+        panel.setAttribute('data-open', '1');
+        foldPanel(panel);
+      });
+      grid.parentNode.insertBefore(btn, grid.nextSibling);
+    }
+    btn.hidden = false;
+    btn.textContent = '모델 ' + rest + '개 더 보기';
+  }
+  panels.forEach(foldPanel);
 
   function setGrade(grade) {
     chips.forEach(function (c) {

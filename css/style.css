@@ -1841,3 +1841,8 @@ a, button, select, summary, label { touch-action: manipulation; -webkit-tap-high
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+/* 홈 차종 목록: 6개 넘으면 접기 (검색 중에는 모두 표시) */
+.car-browser:not(.is-searching) .model-card.is-folded { display: none; }
+.fold-more { display: block; width: 100%; min-height: 52px; margin: 14px 0 4px; border: 1px solid #c9d6e6; border-radius: 14px; background: #fff; color: var(--link, #1d4ed8); font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+.fold-more:hover { background: #f1f6fc; border-color: var(--accent, #2f6bd8); }
+.car-browser.is-searching .fold-more { display: none; }
