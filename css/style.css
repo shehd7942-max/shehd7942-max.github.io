@@ -1846,3 +1846,22 @@ a, button, select, summary, label { touch-action: manipulation; -webkit-tap-high
 .fold-more { display: block; width: 100%; min-height: 52px; margin: 14px 0 4px; border: 1px solid #c9d6e6; border-radius: 14px; background: #fff; color: var(--link, #1d4ed8); font-size: 1.05rem; font-weight: 800; cursor: pointer; }
 .fold-more:hover { background: #f1f6fc; border-color: var(--accent, #2f6bd8); }
 .car-browser.is-searching .fold-more { display: none; }
+/* 자동차 상식(안내 글) */
+.guide { max-width: 760px; }
+.guide .crumb { font-size: .95rem; color: #5b6b80; margin: 0 0 6px; }
+.guide .crumb a { color: inherit; }
+.guide .checked-line { font-size: .92rem; color: #5b6b80; margin: 4px 0 18px; }
+.guide .guide-lead { font-size: 1.12rem; line-height: 1.75; background: #f3f7fc; border-left: 4px solid var(--accent, #2f6bd8); padding: 14px 16px; border-radius: 10px; }
+.guide h2 { margin-top: 34px; }
+.guide ol, .guide ul { padding-left: 1.3em; line-height: 1.8; }
+.guide li { margin: 4px 0; }
+.guide .out-table { margin: 12px 0; }
+.guide-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 8px; }
+.guide-links .btn-link { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 16px; border-radius: 999px; background: var(--accent, #2f6bd8); color: #fff; font-weight: 800; text-decoration: none; }
+.guide-links .btn-link:hover { filter: brightness(1.08); }
+.guide .guide-foot { font-size: .92rem; color: #5b6b80; margin-top: 22px; }
+.guide-list { list-style: none; padding: 0 !important; display: grid; gap: 12px; }
+.guide-item a { display: block; padding: 16px 18px; border: 1px solid #d6e0ec; border-radius: 14px; background: #fff; text-decoration: none; color: inherit; }
+.guide-item a:hover { border-color: var(--accent, #2f6bd8); box-shadow: 0 2px 10px rgba(47,107,216,.12); }
+.guide-item strong { display: block; font-size: 1.15rem; color: #12203a; margin-bottom: 4px; }
+.guide-item span { font-size: .97rem; color: #4a5a70; line-height: 1.6; }
