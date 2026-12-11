@@ -54,7 +54,7 @@
     Object.keys(groups).forEach(function (mk) {
       html += '<optgroup label="' + esc(mk) + '">';
       groups[mk].forEach(function (c) {
-        // 이름에 이미 연도 괄호가 있으면 (예: "스파크 (2011~2015)") 연식을 또 붙이지 않음
+        // 이름에 이미 연도 괄호가 있으면 (예: "스파크 M300") 연식을 또 붙이지 않음
         var hasYear = /\(\s*(19|20)\d{2}/.test(c.name);
         html += '<option value="' + c.s + '">' + esc(c.name) + (hasYear ? '' : ' (' + c.y0 + ' ~ ' + (c.y1 >= 2026 ? '지금' : c.y1) + ')') + '</option>';
       });

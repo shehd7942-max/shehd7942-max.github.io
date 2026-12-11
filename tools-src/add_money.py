@@ -57,7 +57,7 @@ def section(c):
             continue
         if e.get('eff'):
             m = 1000 / e['eff'] * PRICE[e['f']]
-            rows.append(f'<tr><th scope="row">{e["n"]}</th><td data-label="공인 복합연비">{e["eff"]}km/L</td><td data-label="한 달 유류비">{manwon(m)}</td></tr>')
+            rows.append(f'<tr><th scope="row">{e["n"]}</th><td data-label="공인 복합연비">{e["eff"]:.1f}km/L</td><td data-label="한 달 유류비">{manwon(m)}</td></tr>')
     if rows:
         out.append(tbl.format(f'{n} 연비와 한 달 기름값 (한 달 1,000km 기준)',
                               '<th>엔진</th><th>공인 복합연비</th><th>한 달 유류비</th>', ''.join(rows)))
