@@ -321,7 +321,8 @@
     DATA.forEach(function (m) {
       var o = document.createElement('option');
       o.value = m.maker;
-      o.textContent = m.maker + ' (' + m.models.length + '종)';
+      var n = 0; m.models.forEach(function (x) { n += x.gens.length; });
+      o.textContent = m.maker + ' (' + n + '종)';
       makerSel.appendChild(o);
     });
 
