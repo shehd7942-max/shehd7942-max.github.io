@@ -130,44 +130,31 @@ gtag('js', new Date());
         <span class="sec-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.6" y="2.8" width="12.8" height="18.4" rx="2.2"/><path d="M8.8 7.6h6.4M8.8 12h6.4M8.8 16.4h3.8"/></svg></span>
         <h2 id="spec-title">0. 차량 기본 제원</h2>
       </div>
-      <p class="sec-sub">차를 사거나 중고로 알아볼 때, 정비소에서 “내 차가 몇 cc인지” 물을 때 쓰는 숫자입니다. <strong>대표 사양</strong> 기준입니다.</p>
+      <p class="sec-sub">차를 사거나 중고로 알아볼 때, 정비소에서 “내 차가 몇 cc인지” 물을 때 쓰는 숫자입니다. 아래 버튼으로 <strong>엔진을 고르면</strong> 그 엔진의 숫자로 바뀝니다.</p>
+
+      <div class="grade-row eng-pick" role="group" aria-label="엔진 선택"><span class="grade-label">엔진</span><button type="button" class="grade-chip" aria-pressed="true">2.0 터보</button><button type="button" class="grade-chip" aria-pressed="false">3.3 터보</button></div>
 
       <div class="table-wrap">
         <table class="spec">
-          <caption><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.6" y="2.8" width="12.8" height="18.4" rx="2.2"/><path d="M8.8 7.6h6.4M8.8 12h6.4M8.8 16.4h3.8"/></svg></span>G70 기본 제원 (대표 사양 · 제조사 공개 제원)</caption>
+          <caption><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.6" y="2.8" width="12.8" height="18.4" rx="2.2"/><path d="M8.8 7.6h6.4M8.8 12h6.4M8.8 16.4h3.8"/></svg></span>G70 기본 제원 (엔진 버튼으로 바뀌는 표 · 제조사 공개 제원)</caption>
           <tbody>
             <tr><th scope="row">전장 · 전폭 · 전고</th><td>4,685 × 1,850 × 1,400</td></tr>
             <tr><th scope="row">축거(휠베이스)</th><td>2,835</td></tr>
-            <tr><th scope="row">엔진 형식</th><td>가솔린 2.0 터보 (직렬 4기통)</td></tr>
-            <tr><th scope="row">배기량</th><td>1,998</td></tr>
-            <tr><th scope="row">최고출력</th><td>252ps / 6,200rpm</td></tr>
-            <tr><th scope="row">최대토크</th><td>36.0kg·m / 1,400~4,000rpm</td></tr>
-            <tr><th scope="row">복합연비</th><td>10.7km/L (2.0 터보 · 18인치)</td></tr>
-            <tr><th scope="row">공차중량</th><td>1,630kg</td></tr>
+            <tr><th scope="row">엔진 형식</th><td data-k="eng">가솔린 2.0 터보 (직렬 4기통)</td></tr>
+            <tr><th scope="row">배기량</th><td data-k="cc">1,998cc</td></tr>
+            <tr><th scope="row">최고출력</th><td data-k="ps">252ps / 6,200rpm</td></tr>
+            <tr><th scope="row">최대토크</th><td data-k="tq">36.0kg·m / 1,400~4,000rpm</td></tr>
+            <tr><th scope="row">복합연비</th><td data-k="eff">10.7km/L (2.0 터보 · 18인치)</td></tr>
+            <tr><th scope="row">공차중량</th><td data-k="wt">1,630kg</td></tr>
             <tr><th scope="row">연료탱크</th><td>60L</td></tr>
             <tr><th scope="row">타이어</th><td>225/45R18 · 245/40R19 · 앞 225/40R19/뒤 255/35R19</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="note note-info">
-        <span class="note-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6"/><circle cx="12" cy="7.9" r=".9" fill="currentColor" stroke="none"/></svg></span>
-        <div class="note-body"><p>위 숫자는 <strong>2.0 터보 · 18인치</strong> 기준입니다. 3.3 터보는 370ps, 디젤 2.2는 202ps입니다. 2020년 부분변경으로 앞모습과 일부 부품이 바뀌었습니다.</p></div>
-      </div>
-
-      <h3 class="sub-head"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.6 20.4V5.2c0-1.2 1-2.2 2.2-2.2h5.4c1.2 0 2.2 1 2.2 2.2v15.2"/><path d="M3 20.4h13"/><path d="M7.4 8.2h4.2v4H7.4z"/><path d="M14.4 9.4l3 2.6v6a1.8 1.8 0 0 0 3.6 0v-7.4l-2.4-2.6"/></svg>엔진별 출력과 연비</h3>
-      <div class="table-wrap">
-        <table class="spec">
-          <caption>G70 엔진별 제원 (제조사 공개 제원 기준)</caption>
-          <thead>
-            <tr><th scope="col">엔진</th><th scope="col">배기량</th><th scope="col">최고출력</th><th scope="col">최대토크</th><th scope="col">복합연비</th><th scope="col">공차중량</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">2.0 터보</th><td data-label="배기량">1,998cc</td><td data-label="최고출력">252ps</td><td data-label="최대토크">36.0kg·m</td><td data-label="복합연비">10.7km/L</td><td data-label="공차중량">1,630kg</td></tr>
-            <tr><th scope="row">3.3 터보</th><td data-label="배기량">3,342cc</td><td data-label="최고출력">370ps</td><td data-label="최대토크">52.0kg·m</td><td data-label="복합연비">9.0km/L</td><td data-label="공차중량">1,755kg</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <p class="sec-sub" id="eng-note"></p>
+      <p class="sec-sub">3.3 터보는 370ps, 디젤 2.2는 202ps입니다. 2020년 부분변경으로 앞모습과 일부 부품이 바뀌었습니다.</p>
     </section>
+<script type="application/json" id="eng-data">[{"name": "2.0 터보", "eng": "가솔린 2.0 터보 (직렬 4기통)", "cc": "1,998cc", "ps": "252ps / 6,200rpm", "tq": "36.0kg·m / 1,400~4,000rpm", "eff": "10.7km/L (2.0 터보 · 18인치)", "wt": "1,630kg", "note": ""}, {"name": "3.3 터보", "eng": "3.3 터보", "cc": "3,342cc", "ps": "370ps", "tq": "52.0kg·m", "eff": "9.0km/L", "wt": "1,755kg", "note": ""}]</script>
 
     <!-- ============ 엔진오일 ============ -->
     <section id="oil" aria-labelledby="oil-title">
@@ -489,5 +476,6 @@ gtag('js', new Date());
 </footer>
 
 <script src="../js/main.js?v=18"></script>
+<script src="../js/engine-pick.js?v=1"></script>
 </body>
 </html>
