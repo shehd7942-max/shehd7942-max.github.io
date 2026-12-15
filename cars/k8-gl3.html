@@ -130,29 +130,28 @@ gtag('js', new Date());
         <span class="sec-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.6" y="2.8" width="12.8" height="18.4" rx="2.2"/><path d="M8.8 7.6h6.4M8.8 12h6.4M8.8 16.4h3.8"/></svg></span>
         <h2 id="spec-title">0. 차량 기본 제원</h2>
       </div>
-      <p class="sec-sub">차를 사거나 중고로 알아볼 때, 정비소에서 “내 차가 몇 cc인지” 물을 때 쓰는 숫자입니다. <strong>대표 사양</strong> 기준입니다.</p>
+      <p class="sec-sub">차를 사거나 중고로 알아볼 때, 정비소에서 “내 차가 몇 cc인지” 물을 때 쓰는 숫자입니다. 아래 버튼으로 <strong>엔진을 고르면</strong> 그 엔진의 숫자로 바뀝니다.</p>
+      <div class="grade-row eng-pick" role="group" aria-label="엔진 선택"><span class="grade-label">엔진</span><button type="button" class="grade-chip" aria-pressed="true">가솔린 2.5</button><button type="button" class="grade-chip" aria-pressed="false">가솔린 3.5</button><button type="button" class="grade-chip" aria-pressed="false">LPI 3.5</button><button type="button" class="grade-chip" aria-pressed="false">1.6 터보 하이브리드</button></div>
 
       <div class="table-wrap">
         <table class="spec">
-          <caption><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.6" y="2.8" width="12.8" height="18.4" rx="2.2"/><path d="M8.8 7.6h6.4M8.8 12h6.4M8.8 16.4h3.8"/></svg></span>K8 GL3 기본 제원 (대표 사양 · 제조사 공개 제원)</caption>
+          <caption><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.6" y="2.8" width="12.8" height="18.4" rx="2.2"/><path d="M8.8 7.6h6.4M8.8 12h6.4M8.8 16.4h3.8"/></svg></span>K8 GL3 기본 제원 (엔진 버튼으로 바뀌는 표 · 제조사 공개 제원)</caption>
           <tbody>
             <tr><th scope="row">전장 · 전폭 · 전고</th><td>5,015 × 1,875 × 1,455mm</td></tr>
             <tr><th scope="row">축거(휠베이스)</th><td>2,895mm</td></tr>
-            <tr><th scope="row">엔진 형식</th><td>스마트스트림 가솔린 2.5 (직렬 4기통)</td></tr>
-            <tr><th scope="row">배기량</th><td>2,497cc</td></tr>
-            <tr><th scope="row">최고출력</th><td>198ps / 6,100rpm</td></tr>
-            <tr><th scope="row">최대토크</th><td>25.3kg·m / 4,000rpm</td></tr>
-            <tr><th scope="row">복합연비</th><td>12.0km/L (2.5 · 17인치) / 11.7km/L (18인치)</td></tr>
-            <tr><th scope="row">공차중량</th><td>1,540kg (2.5 · 17인치)</td></tr>
+            <tr><th scope="row">엔진 형식</th><td data-k="eng">스마트스트림 G2.5 (직렬 4기통)</td></tr>
+            <tr><th scope="row">배기량</th><td data-k="cc">2,497cc</td></tr>
+            <tr><th scope="row">최고출력</th><td data-k="ps">198ps / 6,100rpm</td></tr>
+            <tr><th scope="row">최대토크</th><td data-k="tq">25.3kg·m / 4,000rpm</td></tr>
+            <tr><th scope="row">복합연비</th><td data-k="eff">12.0km/L (17인치) · 11.6km/L (18인치)</td></tr>
+            <tr><th scope="row">공차중량</th><td data-k="wt">1,555kg (17인치)</td></tr>
             <tr><th scope="row">연료탱크</th><td>가솔린 60L · 3.5 LPI는 연식별 설명서 기준 64L(2022년판) / 71L(2025년판)</td></tr>
             <tr><th scope="row">타이어</th><td>225/55R17 · 245/45R18 · 245/40R19 · 245/40R20</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="note note-info">
-        <span class="note-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6"/><circle cx="12" cy="7.9" r=".9" fill="currentColor" stroke="none"/></svg></span>
-        <div class="note-body"><p>위 숫자는 <strong>2.5 가솔린 · 17인치</strong> 기준입니다. 3.5 가솔린·LPI는 배기량 3,470cc로 오일이 6.1L이고, 공차중량은 1,640~1,670kg 수준입니다. 하이브리드는 1.6 터보에 모터를 더한 사양입니다.</p></div>
-      </div>
+      <p class="sec-sub" id="eng-note"></p>
+      <p class="sec-sub">연료탱크는 가솔린 60L, LPI는 연식에 따라 64L 또는 71L입니다. 같은 엔진도 휠이 클수록 연비가 조금 낮아집니다.</p>
     </section>
 
     <!-- ============ 엔진오일 ============ -->
@@ -448,6 +447,7 @@ gtag('js', new Date());
   </div>
 
 <div class="wrap"><section class="checker" aria-labelledby="cc-title" style="margin:8px 0 40px"><!--money--><h2 id="cc-title" style="margin:0;font-size:1.1rem">K8 GL3 연비·유류비·자동차세·중고 시세</h2><p style="margin:6px 0 12px;color:var(--ink-soft)">K8 GL3 탈 때 드는 돈을 한눈에 정리했어요. 내 조건으로 정확히 따져 보려면 아래 계산기 버튼을 누르세요.</p><div class="table-wrap"><table class="spec"><caption>K8 GL3 연비와 한 달 기름값 (한 달 1,000km 기준)</caption><thead><tr><th>엔진</th><th>공인 복합연비</th><th>한 달 유류비</th></tr></thead><tbody><tr><th scope="row">가솔린 2.5</th><td data-label="공인 복합연비">12.0km/L</td><td data-label="한 달 유류비">약 15만 원</td></tr><tr><th scope="row">가솔린 3.5</th><td data-label="공인 복합연비">10.1km/L</td><td data-label="한 달 유류비">약 18만 원</td></tr><tr><th scope="row">LPI 3.5</th><td data-label="공인 복합연비">8.0km/L</td><td data-label="한 달 유류비">약 14만 원</td></tr><tr><th scope="row">1.6 터보 하이브리드</th><td data-label="공인 복합연비">18.1km/L</td><td data-label="한 달 유류비">약 10만 원</td></tr></tbody></table></div><p class="sec-sub">기름값 기준: 휘발유 1,854원·경유 1,841원(2026년 11월 넷째 주 전국 평균), LPG 약 1,150원. 유류세 인하는 2027년 1월 31일까지예요.</p><div class="table-wrap"><table class="spec"><caption>K8 GL3 1년 자동차세 (지방교육세 포함)</caption><thead><tr><th>엔진</th><th>1~2년차</th><th>6년차</th><th>12년차 이후</th></tr></thead><tbody><tr><th scope="row">가솔린 2.5 (2,497cc)</th><td data-label="1~2년차">649,220원</td><td data-label="6년차">519,370원</td><td data-label="12년차 이후">324,610원</td></tr><tr><th scope="row">가솔린 3.5 (3,470cc)</th><td data-label="1~2년차">902,200원</td><td data-label="6년차">721,760원</td><td data-label="12년차 이후">451,100원</td></tr><tr><th scope="row">LPI 3.5 (3,470cc)</th><td data-label="1~2년차">902,200원</td><td data-label="6년차">721,760원</td><td data-label="12년차 이후">451,100원</td></tr><tr><th scope="row">1.6 터보 하이브리드 (1,598cc)</th><td data-label="1~2년차">290,830원</td><td data-label="6년차">232,660원</td><td data-label="12년차 이후">145,410원</td></tr></tbody></table></div><p class="sec-sub">비영업용 승용차 기준. 3년차부터 해마다 5%씩, 최대 50%까지 줄어요. 1월에 1년치를 미리 내면(연납) 약 4.6% 더 아낄 수 있어요.</p><div class="table-wrap"><table class="spec"><caption>K8 GL3 중고 시세 (신차 가격 대비 남는 값)</caption><thead><tr><th></th><th>3년</th><th>5년</th><th>7년</th><th>10년</th></tr></thead><tbody><tr><th scope="row">예상 잔존가치</th><td data-label="3년 뒤">59%</td><td data-label="5년 뒤">48%</td><td data-label="7년 뒤">41%</td><td data-label="10년 뒤">31%</td></tr></tbody></table></div><p class="sec-sub">중고차 평균 감가율로 낸 대략값이에요. 1년에 1만 5천km보다 많이 탔거나 사고가 있으면 더 낮아져요. 신차 가격·주행거리를 넣으면 금액으로 계산해 드려요.</p><!--money--><p style="margin:14px 0 0;font-weight:800">계산기로 직접 따져 보기 (차종이 미리 골라져 있어요)</p><div class="car-calc-links"><a href="../tools/car-tax.html?car=k8-gl3">📅 올해 자동차세</a><a href="../tools/fuel-cost.html?car=k8-gl3">⛽ 출퇴근 유류비</a><a href="../tools/ev-efficiency.html">🔋 전기차로 바꾸면?</a><a href="../tools/acquisition-tax.html">🧾 취등록세</a><a href="../tools/used-car.html?car=k8-gl3">💰 지금 팔면 얼마?</a></div></section></div>
+<script type="application/json" id="eng-data">[{"name": "가솔린 2.5", "eng": "스마트스트림 G2.5 (직렬 4기통)", "cc": "2,497cc", "ps": "198ps / 6,100rpm", "tq": "25.3kg·m / 4,000rpm", "eff": "12.0km/L (17인치) · 11.6km/L (18인치)", "wt": "1,555kg (17인치)", "note": ""}, {"name": "가솔린 3.5", "eng": "스마트스트림 G3.5 GDi", "cc": "3,470cc", "ps": "300ps / 6,400rpm", "tq": "36.6kg·m / 5,000rpm", "eff": "10.1km/L (18인치) · 9.9km/L (19인치) · AWD 9.1km/L (18인치)", "wt": "1,645kg (18인치)", "note": ""}, {"name": "LPI 3.5", "eng": "스마트스트림 L3.5", "cc": "3,470cc", "ps": "240ps / 6,000rpm", "tq": "32.0kg·m / 4,500rpm", "eff": "8.0km/L (17인치) · 7.8km/L (18인치)", "wt": "1,660kg (17인치)", "note": ""}, {"name": "1.6 터보 하이브리드", "eng": "1.6 터보 + 전기모터", "cc": "1,598cc", "ps": "엔진 180ps / 5,500rpm · 모터 47.7kW", "tq": "엔진 27.0kg·m / 1,500~4,500rpm · 모터 264Nm", "eff": "18.1km/L (17인치) · 17.2km/L (18인치)", "wt": "1,635kg (17인치)", "note": "하이브리드의 시스템 합산 출력은 확인된 자료가 없어 적지 않았습니다."}]</script>
 </main>
 
 <footer class="site-foot">
@@ -493,5 +493,6 @@ gtag('js', new Date());
 </footer>
 
 <script src="../js/main.js?v=18"></script>
+<script src="../js/engine-pick.js?v=1"></script>
 </body>
 </html>
