@@ -130,30 +130,31 @@ gtag('js', new Date());
         <span class="sec-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.6" y="2.8" width="12.8" height="18.4" rx="2.2"/><path d="M8.8 7.6h6.4M8.8 12h6.4M8.8 16.4h3.8"/></svg></span>
         <h2 id="spec-title">0. 차량 기본 제원</h2>
       </div>
-      <p class="sec-sub">차를 사거나 중고로 알아볼 때, 정비소에서 “내 차가 몇 cc인지” 물을 때 쓰는 숫자입니다. <strong>대표 사양</strong> 기준입니다.</p>
+      <p class="sec-sub">차를 사거나 중고로 알아볼 때, 정비소에서 “내 차가 몇 cc인지” 물을 때 쓰는 숫자입니다. 아래 버튼으로 <strong>엔진을 고르면</strong> 그 엔진의 숫자로 바뀝니다.</p>
+
+      <div class="grade-row eng-pick" role="group" aria-label="엔진 선택"><span class="grade-label">엔진</span><button type="button" class="grade-chip" aria-pressed="true">디젤 2.2</button><button type="button" class="grade-chip" aria-pressed="false">LPG 3.5</button><button type="button" class="grade-chip" aria-pressed="false">1.6 터보 하이브리드</button></div>
 
       <div class="table-wrap">
         <table class="spec">
-          <caption><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.6" y="2.8" width="12.8" height="18.4" rx="2.2"/><path d="M8.8 7.6h6.4M8.8 12h6.4M8.8 16.4h3.8"/></svg></span>스타리아 기본 제원 (대표 사양 · 제조사 공개 제원)</caption>
+          <caption><span class="cap-ico"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.6" y="2.8" width="12.8" height="18.4" rx="2.2"/><path d="M8.8 7.6h6.4M8.8 12h6.4M8.8 16.4h3.8"/></svg></span>스타리아 기본 제원 (엔진 버튼으로 바뀌는 표 · 제조사 공개 제원)</caption>
           <tbody>
             <tr><th scope="row">전장 · 전폭 · 전고</th><td>5,255 × 1,995 × 1,990 (루프랙 2,040)</td></tr>
             <tr><th scope="row">축거(휠베이스)</th><td>3,275</td></tr>
-            <tr><th scope="row">엔진 형식</th><td>디젤 2.2 (직렬 4기통)</td></tr>
-            <tr><th scope="row">배기량</th><td>2,199</td></tr>
-            <tr><th scope="row">최고출력</th><td>177ps / 3,800rpm</td></tr>
-            <tr><th scope="row">최대토크</th><td>44.0kg·m / 1,500~2,500rpm</td></tr>
-            <tr><th scope="row">복합연비</th><td>12.0km/L (2.2 디젤 · 11인승)</td></tr>
-            <tr><th scope="row">공차중량</th><td>2,000kg (2.2 디젤 · 11인승)</td></tr>
-            <tr><th scope="row">연료탱크</th><td>75L</td></tr>
+            <tr><th scope="row">엔진 형식</th><td data-k="eng">디젤 VGT 2.2 (직렬 4기통)</td></tr>
+            <tr><th scope="row">배기량</th><td data-k="cc">2,199cc</td></tr>
+            <tr><th scope="row">최고출력</th><td data-k="ps">177ps / 3,800rpm</td></tr>
+            <tr><th scope="row">최대토크</th><td data-k="tq">44.0kg·m / 1,500~2,500rpm</td></tr>
+            <tr><th scope="row">복합연비</th><td data-k="eff">12.0km/L (11인승) · 10.8km/L (라운지 7인승 2WD 18인치)</td></tr>
+            <tr><th scope="row">공차중량</th><td data-k="wt">2,000kg (11인승)</td></tr>
+            <tr><th scope="row">연료탱크</th><td>디젤 75L · 하이브리드 65L · LPG는 확인 필요</td></tr>
             <tr><th scope="row">타이어</th><td>215/65R17 · 235/55R19</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="note note-info">
-        <span class="note-ico" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.6"/><circle cx="12" cy="7.9" r=".9" fill="currentColor" stroke="none"/></svg></span>
-        <div class="note-body"><p>위 숫자는 <strong>2.2 디젤 11인승</strong> 기준입니다. 9인승·7인승과 3.5 가솔린·LPG, 하이브리드는 중량과 연비가 다릅니다. 차체가 커서 주차장 높이를 먼저 확인하세요.</p></div>
-      </div>
+      <p class="sec-sub" id="eng-note"></p>
+      <p class="sec-sub">승차인원(7·9·11인승)과 용도(라운지·투어러·카고·킨더)에 따라 연비와 공차중량이 다릅니다. 3.5 가솔린은 이번에 확인한 제조사 자료에서 찾지 못해 넣지 않았습니다.</p>
     </section>
+<script type="application/json" id="eng-data">[{"name": "디젤 2.2", "eng": "디젤 VGT 2.2 (직렬 4기통)", "cc": "2,199cc", "ps": "177ps / 3,800rpm", "tq": "44.0kg·m / 1,500~2,500rpm", "eff": "12.0km/L (11인승) · 10.8km/L (라운지 7인승 2WD 18인치)", "wt": "2,000kg (11인승)", "note": ""}, {"name": "LPG 3.5", "eng": "스마트스트림 LPG 3.5", "cc": "3,470cc", "ps": "240ps / 6,000rpm", "tq": "32.0kg·m / 4,500rpm", "eff": "6.2km/L (킨더 11인승 17·18인치 기준)", "wt": "2,340kg (킨더 11인승 기준)", "note": "LPG는 킨더 11인승 자료로 적었습니다. 다른 승차인원은 숫자가 다를 수 있습니다."}, {"name": "1.6 터보 하이브리드", "eng": "스마트스트림 가솔린 1.6 터보 하이브리드", "cc": "1,598cc", "ps": "엔진 180ps / 5,500rpm", "tq": "엔진 27.0kg·m / 1,500~4,500rpm", "eff": "11.4km/L (킨더 11인승 기준)", "wt": "2,355kg (킨더 11인승 17인치 기준)", "note": "하이브리드의 시스템 합산 출력은 이번에 확인한 제조사 자료에 없어 적지 않았습니다. 연비와 중량은 킨더 11인승 자료로 적었습니다."}]</script>
 
     <!-- ============ 엔진오일 ============ -->
     <section id="oil" aria-labelledby="oil-title">
@@ -526,5 +527,6 @@ gtag('js', new Date());
 </footer>
 
 <script src="../js/main.js?v=18"></script>
+<script src="../js/engine-pick.js?v=1"></script>
 </body>
 </html>
