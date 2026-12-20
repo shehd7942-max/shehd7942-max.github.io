@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>팀 채팅</title>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2538604109010330"
+     crossorigin="anonymous"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Malgun Gothic",sans-serif;background:#f3f4f6;color:#111;height:100vh;height:100dvh}
+  .hidden{display:none!important}
+  #login{display:flex;align-items:center;justify-content:center;height:100%}
+  #login form{background:#fff;padding:28px;border-radius:14px;width:300px;box-shadow:0 4px 20px #0002}
+  #login h1{margin:0 0 16px;font-size:20px}
+  input,button{font:inherit}
+  #login input{width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccc;border-radius:8px}
+  button{cursor:pointer}
+  .primary{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 14px;width:100%}
+  #err{color:#c00;font-size:13px;min-height:18px}
+  #app{display:flex;height:100%}
+  #side{width:200px;background:#1f2937;color:#fff;padding:12px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+  #side h3{margin:4px 0;font-size:14px;color:#9ca3af}
+  .room{padding:8px 10px;border-radius:8px;cursor:pointer;background:transparent;color:#fff;border:0;text-align:left}
+  .room.on{background:#374151}
+  .room .dot{background:#ef4444;border-radius:10px;font-size:11px;padding:1px 6px;margin-left:6px}
+  #side .bottom{margin-top:auto;font-size:13px;color:#9ca3af}
+  #side .bottom button{background:#374151;color:#fff;border:0;border-radius:6px;padding:6px 8px;margin-top:6px;width:100%}
+  #main{flex:1;display:flex;flex-direction:column;min-width:0}
+  #head{background:#fff;padding:12px 16px;font-weight:700;border-bottom:1px solid #e5e7eb}
+  #msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .m{max-width:78%;background:#fff;padding:8px 12px;border-radius:12px;box-shadow:0 1px 2px #0001;word-break:break-word;white-space:pre-wrap}
+  .m.me{align-self:flex-end;background:#dbeafe}
+  .m.ment{outline:2px solid #f59e0b}
+  .m .who{font-size:12px;color:#6b7280;margin-bottom:2px}
+  .m img{max-width:100%;border-radius:8px;display:block;margin-top:6px;cursor:zoom-in}
+  .mention{color:#2563eb;font-weight:700}
+  #pv{padding:0 16px}
+  #pv img{max-height:80px;border-radius:8px;vertical-align:middle}
+  #pv button{margin-left:8px}
+  #form{display:flex;gap:8px;padding:12px 16px;background:#fff;border-top:1px solid #e5e7eb;position:relative}
+  #text{flex:1;padding:10px;border:1px solid #ccc;border-radius:8px;resize:none;height:44px}
+  #send{width:70px}
+  #sug{position:absolute;bottom:60px;left:16px;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 4px 12px #0002;overflow:hidden}
+  #sug div{padding:8px 14px;cursor:pointer}
+  #sug div:hover,#sug div.on{background:#eff6ff}
+  #big{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;z-index:9}
+  #big img{max-width:95%;max-height:95%}
+  @media(max-width:640px){#side{width:96px;padding:8px}.room{font-size:13px;padding:8px 6px}}
+</style>
+</head>
+<body>
+
+<div id="setup" class="hidden" style="padding:24px;font-size:15px;line-height:1.7">
+  <b>아직 서버 연결이 안 됐어요.</b><br>
+  <code>chat/index.html</code> 안의 <code>firebaseConfig</code> 값을 채워야 해요.
+</div>
+
+<div id="login">
+  <form id="loginForm">
+    <h1>💬 팀 채팅</h1>
+    <input id="uid" placeholder="아이디" autocomplete="username" autocapitalize="none" required>
+    <input id="pw" type="password" placeholder="비밀번호" autocomplete="current-password" required>
+    <button class="primary">입장</button>
+    <div id="err"></div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <div id="side">
+    <h3>채팅방</h3>
+    <div id="rooms"></div>
+    <div class="bottom">
+      <div id="me"></div>
+      <button id="notiBtn">🔔 알림 켜기</button>
+      <button id="logout">로그아웃</button>
+    </div>
+  </div>
+  <div id="main">
+    <div id="head">채팅방을 고르세요</div>
+    <div id="msgs"></div>
+    <div id="pv" class="hidden"></div>
+    <form id="form">
+      <div id="sug" class="hidden"></div>
+      <textarea id="text" placeholder="메시지 입력 · @이름 으로 부르기 · Ctrl+V 로 사진 붙여넣기"></textarea>
+      <button class="primary" id="send">보내기</button>
+    </form>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot, query, orderBy, limit, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ▼▼ 여기를 파이어베이스에서 복사한 값으로 바꿉니다 ▼▼ */
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+/* ▲▲ ------------------------------------------------ ▲▲ */
+
+const ROOMS = ["전체", "팀채팅"];            // 채팅방 이름 (원하는 대로 바꿀 수 있어요)
+const DOMAIN = "@chat.local";               // 아이디 뒤에 몰래 붙는 글자 (바꾸지 마세요)
+
+const $ = id => document.getElementById(id);
+if (!firebaseConfig.apiKey) { $("login").classList.add("hidden"); $("setup").classList.remove("hidden"); throw 0; }
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app), db = getFirestore(app);
+let me = null, room = null, members = [], unsubMsgs = null, firstLoad = true, pasted = null;
+const unread = {};
+
+/* 로그인 */
+$("loginForm").onsubmit = async e => {
+  e.preventDefault(); $("err").textContent = "";
+  const id = $("uid").value.trim().toLowerCase();
+  try { await signInWithEmailAndPassword(auth, id + DOMAIN, $("pw").value); }
+  catch { $("err").textContent = "아이디 또는 비밀번호가 맞지 않아요."; }
+};
+$("logout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { me = null; $("app").classList.add("hidden"); $("login").classList.remove("hidden"); if (unsubMsgs) unsubMsgs(); return; }
+  const name = user.email.replace(DOMAIN, "");
+  me = { uid: user.uid, name };
+  await setDoc(doc(db, "members", user.uid), { name }, { merge: true });
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  $("me").textContent = "내 아이디: " + name;
+  onSnapshot(collection(db, "members"), s => { members = s.docs.map(d => d.data().name); });
+  drawRooms(); pick(ROOMS[0]);
+  watchOthers();
+  if (Notification.permission === "granted") $("notiBtn").classList.add("hidden");
+});
+
+/* 방 목록 */
+function drawRooms() {
+  $("rooms").innerHTML = "";
+  ROOMS.forEach(r => {
+    const b = document.createElement("button");
+    b.className = "room" + (r === room ? " on" : "");
+    b.textContent = "# " + r;
+    if (unread[r]) { const s = document.createElement("span"); s.className = "dot"; s.textContent = unread[r]; b.append(s); }
+    b.onclick = () => pick(r);
+    $("rooms").append(b);
+  });
+}
+function pick(r) {
+  room = r; unread[r] = 0; drawRooms(); $("head").textContent = "# " + r;
+  $("msgs").innerHTML = ""; firstLoad = true;
+  if (unsubMsgs) unsubMsgs();
+  const q = query(collection(db, "rooms", r, "messages"), orderBy("at", "asc"), limit(200));
+  unsubMsgs = onSnapshot(q, snap => {
+    snap.docChanges().forEach(c => { if (c.type === "added") addMsg(c.doc.data(), !firstLoad); });
+    firstLoad = false; scrollDown();
+  });
+}
+
+/* 다른 방 새 글 → 안 읽은 표시 + 알림 */
+function watchOthers() {
+  ROOMS.forEach(r => {
+    let first = true;
+    onSnapshot(query(collection(db, "rooms", r, "messages"), orderBy("at", "desc"), limit(1)), s => {
+      if (first) { first = false; return; }
+      s.docChanges().forEach(c => {
+        if (c.type !== "added") return;
+        const d = c.doc.data(); if (!d.at || d.uid === me.uid) return;
+        const mentioned = (d.mentions || []).includes(me.name);
+        if (r !== room) { unread[r] = (unread[r] || 0) + 1; drawRooms(); }
+        if (mentioned || r !== room || document.hidden) notify(d, r, mentioned);
+      });
+    });
+  });
+}
+function notify(d, r, mentioned) {
+  document.title = "● 새 메시지 · 팀 채팅";
+  try { new Audio("data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=").play(); } catch {}
+  if (Notification.permission === "granted" && (document.hidden || r !== room)) {
+    new Notification((mentioned ? "📣 호출됨 · " : "") + d.name + " (#" + r + ")", { body: d.text || "📷 사진" });
+  }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) document.title = "팀 채팅"; });
+$("notiBtn").onclick = async () => { const p = await Notification.requestPermission(); if (p === "granted") $("notiBtn").classList.add("hidden"); };
+
+/* 메시지 그리기 */
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function addMsg(d) {
+  const el = document.createElement("div");
+  const mentioned = (d.mentions || []).includes(me.name);
+  el.className = "m" + (d.uid === me.uid ? " me" : "") + (mentioned ? " ment" : "");
+  let t = esc(d.text || "").replace(/@([\w가-힣.-]+)/g, '<span class="mention">@$1</span>');
+  el.innerHTML = `<div class="who">${esc(d.name)}</div>${t}`;
+  if (d.image) { const i = new Image(); i.src = d.image; i.onclick = () => big(d.image); el.append(i); }
+  $("msgs").append(el);
+}
+function scrollDown() { $("msgs").scrollTop = $("msgs").scrollHeight; }
+function big(src) {
+  const v = document.createElement("div"); v.id = "big"; v.innerHTML = `<img src="${src}">`;
+  v.onclick = () => v.remove(); document.body.append(v);
+}
+
+/* 사진 붙여넣기 → 작게 줄여서 저장 */
+$("text").addEventListener("paste", e => {
+  for (const it of e.clipboardData.items) {
+    if (it.type.startsWith("image/")) { e.preventDefault(); shrink(it.getAsFile()); return; }
+  }
+});
+function shrink(file) {
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const k = Math.min(1, 900 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas"); c.width = img.width * k; c.height = img.height * k;
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    pasted = c.toDataURL("image/jpeg", 0.72); URL.revokeObjectURL(url);
+    $("pv").innerHTML = `<img src="${pasted}"><button type="button" id="pvx">✕ 취소</button>`;
+    $("pv").classList.remove("hidden");
+    $("pvx").onclick = clearPv;
+  };
+  img.src = url;
+}
+function clearPv() { pasted = null; $("pv").classList.add("hidden"); $("pv").innerHTML = ""; }
+
+/* @멘션 자동완성 */
+const ta = $("text"); let sugIdx = 0, sugList = [];
+ta.addEventListener("input", () => {
+  const m = ta.value.slice(0, ta.selectionStart).match(/@([\w가-힣.-]*)$/);
+  if (!m) return hideSug();
+  sugList = members.filter(n => n.startsWith(m[1].toLowerCase()) || n.includes(m[1])).slice(0, 6);
+  if (!sugList.length) return hideSug();
+  sugIdx = 0; drawSug();
+});
+function drawSug() {
+  const s = $("sug"); s.innerHTML = ""; s.classList.remove("hidden");
+  sugList.forEach((n, i) => { const d = document.createElement("div"); d.textContent = "@" + n; if (i === sugIdx) d.className = "on";
+    d.onmousedown = e => { e.preventDefault(); applySug(n); }; s.append(d); });
+}
+function hideSug() { $("sug").classList.add("hidden"); sugList = []; }
+function applySug(n) {
+  const pos = ta.selectionStart, before = ta.value.slice(0, pos).replace(/@([\w가-힣.-]*)$/, "@" + n + " ");
+  ta.value = before + ta.value.slice(pos); ta.selectionStart = ta.selectionEnd = before.length; hideSug(); ta.focus();
+}
+ta.addEventListener("keydown", e => {
+  if (sugList.length && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); sugIdx = (sugIdx + (e.key === "ArrowDown" ? 1 : -1) + sugList.length) % sugList.length; drawSug(); return; }
+  if (sugList.length && (e.key === "Enter" || e.key === "Tab")) { e.preventDefault(); applySug(sugList[sugIdx]); return; }
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("form").requestSubmit(); }
+});
+
+/* 보내기 */
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const text = ta.value.trim(); if (!text && !pasted) return;
+  const mentions = [...new Set([...text.matchAll(/@([\w가-힣.-]+)/g)].map(m => m[1].toLowerCase()))].filter(n => members.includes(n) || n === "all");
+  const data = { uid: me.uid, name: me.name, text, mentions, at: serverTimestamp() };
+  if (pasted) data.image = pasted;
+  ta.value = ""; clearPv(); hideSug();
+  try { await addDoc(collection(db, "rooms", room, "messages"), data); }
+  catch { alert("보내지 못했어요. 사진이 너무 크면 실패할 수 있어요."); }
+};
+</script>
+</body>
+</html>
