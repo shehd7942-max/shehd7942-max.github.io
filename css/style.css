@@ -1883,7 +1883,6 @@ a, button, select, summary, label { touch-action: manipulation; -webkit-tap-high
 .home-v3 .site-head .head-in{flex-wrap:nowrap}
 .home-v3 .cta-shop{margin-left:auto;background:#f97316;color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:.95rem;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 .home-v3 .cta-shop:hover{background:#ea6a0c}
-.home-v3 .fontsize{display:none}
 .home-v3 .hero{background:linear-gradient(120deg,#d9efff,#bfe3ff);color:#17202e;border-bottom:0;padding:34px 0 58px}
 .home-v3 .hero h1{color:#12203a}
 .home-v3 .hero .lead{color:#334155;max-width:40ch}
@@ -1905,17 +1904,79 @@ a, button, select, summary, label { touch-action: manipulation; -webkit-tap-high
 @media(max-width:900px){.home-v3 .icons{grid-template-columns:repeat(3,1fr)}.home-v3 .strip span:first-child{display:none}.home-v3 .strip .wrap{justify-content:flex-end}}
 @media(max-width:520px){.home-v3 .brand-sub{display:none}.home-v3 .cta-shop{padding:9px 14px;font-size:.88rem}.home-v3 .gridwrap{padding:14px;margin-top:-30px}}
 .home-v3 .brand-mark{background:#e6f4ff;border-color:#bfe0fb;color:#0b78d1}
-.home-v3 .site-menu.v2{background:#f6fbff;border-top:0;border-bottom:1px solid #e3e7ee}
-.home-v3 .site-menu.v2 .mg-label{color:#4a5a70}
-.home-v3 .site-menu.v2 a{color:#17202e;border-color:#c9d8ea;background:#fff}
-.home-v3 .site-menu.v2 a:hover{background:#eef6ff;border-color:#0b78d1}
-.home-v3 .site-menu.v2 .mg-calc a{border-color:#9ec9f2}
-.home-v3 .site-menu.v2 .mg+.mg{border-left-color:#d6e0ec}
-.home-v3 .site-menu.v2 .mg::after{background:linear-gradient(90deg,rgba(246,251,255,0),#f6fbff)}
-html.js-menu .home-v3 .menu-toggle{background:#fff;color:#0b5fa8;border:1px solid #c9d8ea}
-html.js-menu .home-v3 .menu-toggle[aria-expanded="true"]{background:#0b78d1;color:#fff}
-html.js-menu .home-v3 .site-menu .menu-fs .fontsize-label{color:#4a5a70}
 @media(max-width:700px){.home-v3 .brand-name{font-size:.95rem;letter-spacing:.02em}.home-v3 .brand-mark{display:none}.home-v3 .head-in{gap:8px}}
 .home-v3 .fs-btn{color:#334155}
 .home-v3 .fs-btn:hover{background:#e6f4ff;color:#0b5fa8}
 .home-v3 .fs-btn[aria-pressed="true"]{background:#0b78d1;color:#fff}
+
+/* =========================================================
+   모든 페이지 공통: 밝은 머리말 · 한 줄 메뉴 · 밝은 차종 첫 화면 (2026-12-22)
+   ========================================================= */
+.strip{background:#1f2937;color:#e5e7eb;font-size:13px}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:8px;padding-bottom:8px}
+.strip a{margin-left:14px;color:#fff;font-weight:700;text-decoration:none}
+.site-head{background:#fff;border-bottom:1px solid #e3e7ee}
+.site-head .brand,.site-head .brand-name{color:#0b78d1}
+.site-head .brand-sub{color:#5b6b80}
+.site-head .brand-mark{background:#e6f4ff;border-color:#bfe0fb;color:#0b78d1}
+.site-head .head-in{flex-wrap:nowrap}
+.cta-shop{margin-left:auto;background:#f97316;color:#fff;border-radius:999px;padding:10px 18px;font-weight:800;font-size:.95rem;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.cta-shop:hover{background:#ea6a0c}
+.site-head .fontsize-label{color:#4a5a70}
+.site-head .fs-group{background:#f1f5fa;border-color:#d6e0ec}
+.fs-btn{color:#334155}
+.fs-btn:hover{background:#e6f4ff;color:#0b5fa8}
+.fs-btn[aria-pressed="true"]{background:#0b78d1;color:#fff}
+html.js-menu .menu-toggle{background:#fff;color:#0b5fa8;border:1px solid #c9d8ea}
+html.js-menu .menu-toggle[aria-expanded="true"]{background:#0b78d1;color:#fff}
+html.js-menu .site-menu .menu-fs .fontsize-label{color:#4a5a70}
+html.js-menu .site-menu .menu-fs{border-bottom-color:#d6e0ec}
+
+/* 메뉴: 한 줄 + 눌러서 펼치기 */
+.site-menu.v2.v3{background:#f6fbff;border-top:0;border-bottom:1px solid #e3e7ee}
+.site-menu.v3 .menu-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:8px;padding-bottom:8px;grid-auto-flow:unset}
+.site-menu.v3 .dd{position:relative}
+.site-menu.v3 summary,.site-menu.v2.v3 .mlink{list-style:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 18px;border-radius:999px;border:1px solid #c9d8ea;background:#fff;color:#17202e;font-weight:800;font-size:.95rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.site-menu.v3 summary::-webkit-details-marker{display:none}
+.site-menu.v3 summary::after{content:"▾";font-size:.85em;color:#0b78d1}
+.site-menu.v3 summary:hover,.site-menu.v2.v3 .mlink:hover{background:#eef6ff;border-color:#0b78d1}
+.site-menu.v3 .dd[open]>summary{background:#0b78d1;color:#fff;border-color:#0b78d1}
+.site-menu.v3 .dd[open]>summary::after{color:#fff;content:"▴"}
+.site-menu.v2.v3 .mlink[aria-current="page"]{background:#0b78d1;color:#fff;border-color:#0b78d1}
+.site-menu.v2.v3 .dd ul{position:absolute;left:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid #d6e0ec;border-radius:16px;box-shadow:0 14px 34px rgba(11,60,110,.18);padding:10px;margin:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(160px,1fr));gap:6px;min-width:360px;overflow:visible;flex-wrap:nowrap}
+.site-menu.v2.v3 .dd ul li{margin:0;flex:none}
+.site-menu.v2.v3 .dd ul a{display:flex;align-items:center;justify-content:flex-start;min-height:44px;padding:6px 14px;border-radius:10px;border:0;background:#f3f8fe;color:#17202e;font-weight:700;font-size:.93rem;text-decoration:none;white-space:normal}
+.site-menu.v2.v3 .dd ul a:hover{background:#dff0ff;color:#0b5fa8}
+.site-menu.v2.v3 .dd ul a[aria-current="page"]{background:#0b78d1;color:#fff}
+@media (max-width:979px){
+  html.js-menu .site-menu.v2.v3 .menu-in{flex-direction:column;align-items:stretch;gap:10px;padding-top:12px;padding-bottom:16px}
+  html.js-menu .site-menu.v2.v3 .dd ul{position:static;box-shadow:none;border:0;padding:8px 0 0;min-width:0;grid-template-columns:repeat(2,1fr)}
+  html.js-menu .site-menu.v3 .dd{background:#fff;border:1px solid #d6e0ec;border-radius:18px;padding:6px 10px 10px}
+  html.js-menu .site-menu.v3 summary{border:0;padding-left:6px;background:transparent;pointer-events:none;color:#0b5fa8}
+  html.js-menu .site-menu.v3 summary::after{display:none}
+  html.js-menu .site-menu.v3 .dd[open]>summary{background:transparent;color:#0b5fa8}
+  html.js-menu .site-menu.v2.v3 .mlink{justify-content:center}
+}
+@media (max-width:520px){.site-head .brand-sub{display:none}.cta-shop{padding:9px 14px;font-size:.88rem}}
+@media (max-width:700px){.site-head .brand-name{font-size:.95rem;letter-spacing:.02em}.site-head .brand-mark{display:none}.site-head .head-in{gap:8px}.strip span:first-child{display:none}.strip .wrap{justify-content:flex-end}}
+
+/* 차종 첫 화면 카드: 어두운 남색 → 홈과 같은 밝은 하늘색 */
+.hero-car{background:linear-gradient(120deg,#d9efff,#bfe3ff);color:#17202e;box-shadow:0 10px 30px rgba(11,120,209,.14)}
+.hero-car h1{color:#12203a}
+.hero-car .lead,.hero-car .lead p{color:#334155}
+.hero-car .lead strong{color:#0b2d52}
+.hero-car .ad-note{color:#4a5a70}
+.hero-tags .tag-body{background:#0b78d1;color:#fff}
+.hero-tags .tag-gen{color:#334155}
+.hero-car .jump a{background:#fff;border-color:#c9d8ea;color:#17202e}
+.hero-car .jump a .ico{color:#0b78d1}
+.hero-car .jump a:hover{background:#eef6ff;border-color:#0b78d1}
+.hero-car .sum-card{border-color:#d6e0ec;box-shadow:0 6px 18px rgba(11,120,209,.12)}
+
+/* 맨 아래: 어두운 남색 → 연한 하늘색 */
+.site-foot{background:#eaf3fc;color:#334155;border-top:1px solid #d6e0ec}
+.site-foot a{color:#0b5fa8}
+.site-foot h2{color:#12203a}
+.site-foot .fine{border-top-color:#cfdcec;color:#4a5a70}
+.btn-primary{background:#0b78d1;border-color:#0b78d1;box-shadow:0 8px 18px -10px rgba(11,120,209,.7)}
+.btn-primary:hover{background:#0a68b8}

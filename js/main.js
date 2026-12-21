@@ -33,6 +33,22 @@
       var open = nav.classList.toggle('open');
       btn.setAttribute('aria-expanded', String(open));
       btn.querySelector('span').textContent = open ? '닫기' : '메뉴';
+      /* 휴대폰: 메뉴를 열면 묶음을 모두 펼쳐 두 번 누르지 않게 한다 */
+      nav.querySelectorAll('details.dd').forEach(function (d) { d.open = open; });
+    });
+    /* 컴퓨터: 하나를 열면 다른 것은 닫고, 바깥을 누르거나 Esc 를 누르면 닫는다 */
+    var dds = nav.querySelectorAll('details.dd');
+    var wide = function () { return window.matchMedia('(min-width: 980px)').matches; };
+    dds.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open && wide()) dds.forEach(function (o) { if (o !== d) o.open = false; });
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (wide() && !nav.contains(e.target)) dds.forEach(function (d) { d.open = false; });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && wide()) dds.forEach(function (d) { d.open = false; });
     });
   })();
 
