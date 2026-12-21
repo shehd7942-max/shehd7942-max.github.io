@@ -497,7 +497,7 @@
       if (radioVal('in-mode') === 'reg') {
         var reg = parseDate($('in-reg').value);
         if (!reg) { out.innerHTML = '<p class="note note-warn" role="alert">처음 등록한 날짜를 골라 주세요.</p>'; return; }
-        exp = addDays(addYears(reg, 4), -1); firstExp = exp;
+        exp = addDays(addYears(reg, reg >= new Date(2025, 0, 1) ? 5 : 4), -1); firstExp = exp; // 2025-01-01 이후 등록 신차는 첫 검사 5년
         while (dayDiff(addDays(exp, 31), today) < 0) exp = addYears(exp, 2);
       } else {
         exp = parseDate($('in-exp').value);
