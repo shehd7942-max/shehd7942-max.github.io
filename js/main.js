@@ -52,6 +52,26 @@
     });
   })();
 
+
+  /* ---------- 0-3. 접힌 묶음: 주소(#cars 등)로 오면 펼쳐서 보여 준다 ---------- */
+  (function () {
+    function openFor(hash) {
+      if (!hash || hash.length < 2) return;
+      var el = null;
+      try { el = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return; }
+      var f = el && el.closest ? el.closest('details.fold') : null;
+      if (f && !f.open) { f.open = true; setTimeout(function () { el.scrollIntoView(); }, 0); }
+    }
+    openFor(location.hash);
+    window.addEventListener('hashchange', function () { openFor(location.hash); });
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="#"]');
+      if (!a) return;
+      var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '') && u.hash) setTimeout(function () { openFor(u.hash); }, 0);
+    });
+  })();
+
   /* ---------- 0-2. 문장 복사 버튼 ---------- */
   document.querySelectorAll('.copy-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {

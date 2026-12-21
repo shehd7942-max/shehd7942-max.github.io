@@ -2014,3 +2014,23 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
   .site-head .brand{overflow:hidden}
 }
 @media (max-width:520px){.site-head .brand-sub,.home-v3 .site-head .brand-sub{color:#0b78d1!important}}
+
+/* 홈 정리: 접었다 펼치는 묶음 · 짧은 안내 · 작은 문의 버튼 · 짧은 맨 아래 (2026-12-22) */
+.home-v3 .fab-contact{right:12px;bottom:12px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.fold{margin:14px 0 0;background:#fff;border:1px solid #d6e0ec;border-radius:18px;overflow:hidden}
+.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;cursor:pointer;min-height:56px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0;font-size:1.15rem;line-height:1.35}
+.fold-hint::before{content:"펼치기 ▾";color:#0b78d1;font-weight:800;font-size:.9rem;white-space:nowrap}
+.fold[open]>summary{border-bottom:1px solid #e3e7ee;background:#f6fbff}
+.fold[open] .fold-hint::before{content:"접기 ▴"}
+.fold>section{padding:16px 18px 20px;margin:0}
+.fold>section .sec-sub{margin-top:0}
+.note-strip{margin:22px 0 10px;padding:14px 18px;border-radius:14px;background:#f1f5fa;color:#4a5a70;font-size:.88rem;line-height:1.65}
+.note-strip p{margin:0}
+.home-v3 .season{margin-top:18px!important}
+.home-v3 .guides-home{margin-top:26px!important}
+.guide-list .guide-item a{padding-top:14px;padding-bottom:14px}
+.site-foot{padding:24px 0 26px}
+.site-foot .foot-line{margin:0 0 4px;font-size:.88rem;line-height:1.65}
+.site-foot .fine{margin-top:12px;padding-top:12px}
