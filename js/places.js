@@ -107,6 +107,13 @@
         return { code: g.code, name: g.name, count: a.length, lat: la.length ? la.reduce(function (s, r) { return s + r.lat; }, 0) / la.length : null, lng: la.length ? la.reduce(function (s, r) { return s + r.lng; }, 0) / la.length : null }; });
     }
     selSido.innerHTML = regions.map(function (r) { return '<option value="' + r.code + '">' + esc(r.name) + ' (' + r.count.toLocaleString('ko-KR') + '곳)</option>'; }).join('');
-    loadSido(selSido.value);
+    var qs = new URLSearchParams(location.search), want = qs.get('sido');
+    if (want && regions.some(function (r) { return r.code === want; })) selSido.value = want;
+    loadSido(selSido.value).then(function () {
+      var g = qs.get('sgg'), k = qs.get('kind');
+      if (g) selSgg.value = g;
+      if (k) selKind.value = k;
+      if (g || k) apply();
+    });
   }).catch(function () { info.textContent = '목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.'; });
 })();
