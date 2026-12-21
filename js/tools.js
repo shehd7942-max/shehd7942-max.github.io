@@ -213,7 +213,7 @@
       // 친환경차 감면
       if (fuel === 'ev' || fuel === 'h2') {
         var cap = 1400000;
-        if (fuel === 'ev' && when === '2027') cap = 700000;
+        if (fuel === 'ev' && when === '2027') cap = 900000;
         var r = Math.min(tax, cap);
         if (r > red) { red = r; redName = (fuel === 'ev' ? '전기차' : '수소차') + ' 감면 (최대 ' + manwon(cap) + ')'; }
       }
@@ -241,7 +241,7 @@
         row('납부할 취득세', won(pay), 'total') +
         (bond ? row('공채 할인 비용 (직접 입력)', won(bond)) + row('등록 때 드는 돈 합계', won(total), 'total') : '') +
         '</table>';
-      if ((fuel === 'ev') && when === '2027') html += '<p class="note note-warn">2027년부터 전기차 감면 한도를 70만 원으로 줄이는 개편안이 나와 있습니다. 국회 처리 결과에 따라 달라질 수 있습니다.</p>';
+      if ((fuel === 'ev') && when === '2027') html += '<p class="note note-warn">2027년 전기차 감면 한도는 90만 원(2028~2029년 70만 원)으로 줄이는 개정안을 2026년 12월 21일 국회 행정안전위원회가 의결했습니다. 법제사법위원회와 본회의 의결이 남아 있어 최종 결과에 따라 달라질 수 있습니다.</p>';
       out.innerHTML = html;
     });
   }
