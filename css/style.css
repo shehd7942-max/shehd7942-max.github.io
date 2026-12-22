@@ -2053,3 +2053,14 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .fold[open]{background:#fff}
 .fold+.fold{margin-top:10px}
 .note-strip{margin-top:30px}
+
+/* 남은 어두운 곳을 같은 파란색으로 (2026-12-22) */
+.fu-avg,.out-hero{background:linear-gradient(120deg,#0b78d1,#0a5fa8)!important;color:#fff}
+.group-tab[aria-pressed="true"],.maker-tab[aria-pressed="true"]{background:#0b78d1;border-color:#0b78d1;box-shadow:0 8px 18px -12px rgba(11,120,209,.8)}
+.seg input:checked + span{background:#0b78d1;border-color:#0b78d1}
+.tool-side a[aria-current="page"]{background:#0b78d1;border-color:#0b78d1}
+/* 폭 700px 이하: 한글 로고만 (영어 로고와 겹쳐 두 줄로 보이던 문제) */
+@media (max-width:700px){
+  .site-head .brand-name{display:none}
+  .site-head .brand-sub{display:block;font-family:var(--font-title);font-weight:400;color:#0b78d1!important;line-height:1}
+}
