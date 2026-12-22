@@ -48,7 +48,7 @@ def section(c):
         engs.append(e)
     tbl = '<div class="table-wrap"><table class="spec"><caption>{}</caption><thead><tr>{}</tr></thead><tbody>{}</tbody></table></div>'
     out = [f'<h2 id="cc-title" style="margin:0;font-size:1.1rem">{n} 연비·유류비·자동차세·중고 시세</h2>',
-           f'<p style="margin:6px 0 12px;color:var(--ink-soft)">{n} 탈 때 드는 돈을 한눈에 정리했어요. 내 조건으로 정확히 따져 보려면 아래 계산기 버튼을 누르세요.</p>']
+           f'<p style="margin:6px 0 12px;color:var(--ink-soft)">{n} 탈 때 드는 돈을 한눈에 정리했어요.</p>']
 
     # 1) 연비·기름값
     rows = []
