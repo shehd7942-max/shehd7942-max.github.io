@@ -54,6 +54,15 @@
     }
     shown = 0; list.innerHTML = '';
     info.textContent = rows.length ? (rows.length.toLocaleString('ko-KR') + '곳' + (here ? ' · 내 위치에서 가까운 순' : '')) : '조건에 맞는 곳이 없어요. 시·군·구를 "전체"로 바꾸거나 검색어를 지워 보세요.';
+    var low = document.getElementById('pl-low'); if (low) low.remove();
+    if (MODE === 'shops' && sgg) {
+      var tot = all.filter(function (r) { return r.sgg === sgg; }).length;
+      if (tot < 40 && /시$/.test(sgg) && !/구$/.test(sgg) && selSido.value === 'gyeonggi' && sgg === '의정부시') {
+        var p = document.createElement('p'); p.id = 'pl-low'; p.className = 'pl-info';
+        p.innerHTML = '<b>참고:</b> 공공데이터 원본에 ' + esc(sgg) + ' 업체가 ' + tot + '곳만 올라와 있어 실제보다 훨씬 적게 보입니다. 원본 자료 자체가 적어서, 사이트에서 임의로 채울 수 없습니다. 지도 앱에서 "' + esc(sgg.replace(/시$/, '')) + ' 카센터"로 함께 찾아보세요.';
+        info.parentNode.insertBefore(p, info.nextSibling);
+      }
+    }
     page();
   }
 
