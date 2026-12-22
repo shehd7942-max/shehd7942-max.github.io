@@ -2115,3 +2115,17 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
   .bn-text span{padding-right:70px}
 }
 .home-banner{margin-top:0!important}
+
+/* 큰 분류 4칸을 작고 얇게 (2026-12-22) */
+.big-cats{gap:8px;margin-top:10px}
+.big-cats a{flex-direction:row;justify-content:center;gap:8px;padding:9px 8px;border-radius:999px}
+.big-cats i{font-size:18px;line-height:1}
+.big-cats b{font-size:.95rem;font-weight:700;white-space:nowrap}
+.big-cats span{display:none}
+@media(max-width:700px){
+  .big-cats{gap:6px}
+  .big-cats a{flex-direction:column;gap:1px;padding:7px 2px;border-radius:14px}
+  .big-cats i{font-size:17px}
+  .big-cats b{font-size:.8rem}
+}
+.home-banner{padding-bottom:12px}
