@@ -284,6 +284,9 @@
       return;
     }
 
+    /* 접어 둔 차종 목록이면 펼쳐서 결과가 보이게 한다 */
+    var carsFold = document.getElementById('cars-fold');
+    if (carsFold && !carsFold.open) { carsFold.open = true; }
     panels.forEach(function (panel) { panel.hidden = false; });
     panels.forEach(function (panel) {
       var shownInPanel = 0;
