@@ -890,7 +890,7 @@
   <url><loc>https://carspecbook.com/about.html</loc></url>
   <url>
     <loc>https://carspecbook.com/tools/index.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -926,7 +926,7 @@
   </url>
   <url>
     <loc>https://carspecbook.com/contact.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -941,9 +941,9 @@
 <url><loc>https://carspecbook.com/tools/used-car.html</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://carspecbook.com/tools/license.html</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://carspecbook.com/warranty.html</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://carspecbook.com/repair-shops.html</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://carspecbook.com/inspection-centers.html</loc><lastmod>2026-12-07</lastmod></url>
-<url><loc>https://carspecbook.com/fuel-prices.html</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://carspecbook.com/repair-shops.html</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://carspecbook.com/inspection-centers.html</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://carspecbook.com/fuel-prices.html</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://carspecbook.com/guides/index.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://carspecbook.com/guides/engine-oil-interval.html</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://carspecbook.com/guides/car-tax-annual-payment.html</loc><lastmod>2026-12-22</lastmod></url>
@@ -964,7 +964,7 @@
 <url><loc>https://carspecbook.com/guides/tire-replacement-guide.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://carspecbook.com/guides/brake-pad-disc-guide.html</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://carspecbook.com/guides/ev-winter-range.html</loc><lastmod>2026-12-23</lastmod></url>
-<url><loc>https://carspecbook.com/car-center/</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://carspecbook.com/car-center/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://carspecbook.com/car-center/busan.html</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://carspecbook.com/car-center/chungbuk.html</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://carspecbook.com/car-center/chungnam.html</loc><lastmod>2026-12-22</lastmod></url>
