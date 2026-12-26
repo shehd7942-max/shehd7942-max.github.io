@@ -2224,3 +2224,4 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .tl-checks input{width:22px;height:22px;flex:none}
 .tl-more{margin-top:12px}.tl-more summary{cursor:pointer;min-height:44px;font-weight:700;color:#0b6cbd}
 .tl-alt{border:0;background:none;padding:6px 0;min-height:40px;font:inherit;font-weight:700;color:#0b6cbd;text-decoration:underline;text-align:left;cursor:pointer}
+.tl-list-gate{margin:4px 0 0}
