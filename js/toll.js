@@ -130,7 +130,7 @@
     return loading || (loading = Promise.all([get('index.json'), get('places.json'), get('c1.json'), get('private.json')]).then(function (r) {
       idx = r[0]; mats[1] = r[2]; priv = r[3]; eng = Engine(idx, mats, priv);
       places = r[1].map(function (p) { return { n: p[0], p: [p[1], p[2]] }; });
-      idx.tg.forEach(function (t, i) { if (t[3] & 1) places.push({ n: t[0].replace(/\(.*/, '') + ' 톨게이트', p: [t[1], t[2]], tg: i }); });
+      idx.tg.forEach(function (t, i) { if (t[3] & 1) places.push({ n: gname(i), p: [t[1], t[2]], tg: i }); });
       priv.x.forEach(function (t, i) { if (t[3]) places.push({ n: gname(idx.tg.length + i), p: [t[1], t[2]], tg: idx.tg.length + i }); });
       idx.open = idx.open.concat(priv.open);
       idx.open.forEach(function (o) { openMap[o[0]] = o; });
@@ -144,7 +144,7 @@
     for (var i = 0; i < places.length; i++) {
       var x = norm(places[i].n), k = x.indexOf(parts), w;
       if (k < 0 || (gate && places[i].tg === undefined)) continue;
-      var words = places[i].n.replace(/ (톨게이트|나들목)$/, '').split(' '), tail = norm(words[words.length - 1]);
+      var words = places[i].n.replace(/(TG|IC)(?=$|\()/, places[i].tg === undefined ? '$1' : '').split(' '), tail = norm(words[words.length - 1]);
       w = (x === q ? 0 : tail === q ? 1 : tail.replace(/[시군구]$/, '') === q ? 2 : words.some(function (z) { return norm(z).replace(/[시군구]$/, '') === q; }) ? 3 : tail.indexOf(q) === 0 ? 4 : 6) + words.length * 0.3 + (places[i].tg !== undefined && !gate ? 3 : 0);
       R.push([w, places[i]]);
     }
@@ -214,8 +214,9 @@
   }
   /* 전기·수소차 할인율: 2026년 30%, 2027년 20%, 2027년 말까지 (유료도로법 시행령 제8조) */
   function evRate() { var y = new Date().getFullYear(); return y <= 2026 ? 0.3 : y === 2027 ? 0.2 : 0; }
-  function name(i) { return eng.T[i][0].replace(/JC(?=$|\()/, ' 분기점').replace(/IC(?=$|\()/, ''); }
-  function gname(i) { var s = name(i), m = s.match(/^(.*?)(\(.*\))?$/); return i < idx.tg.length ? s + ' 톨게이트' : /분기점/.test(s) ? s : m[1] + ' 나들목' + (m[2] || ''); }
+  function name(i) { return eng.T[i][0].replace(/IC(?=$|\()/, ''); }
+  /* 보이는 이름: 한국도로공사 요금소는 TG, 민자·수도권순환 나들목은 IC */
+  function gname(i) { var s = name(i), m = s.match(/^(.*?)(\(.*\))?$/); return /JC/.test(s) || /^인천(항|공항)/.test(s) ? s : m[1] + (i < idx.tg.length ? 'TG' : 'IC') + (m[2] || ''); }
   function hubText(path) { return path.slice(1, -1).map(name).join(', '); }
   function show(path, picked) {
     var c = cls(), base = price(path), round = $('toll-round').checked, wk = $('toll-week').checked && (c === 1 || c === 6), evr = $('toll-ev').checked && c === 1 ? evRate() : 0, about = wk || evr;
@@ -253,7 +254,7 @@
       var s = state[key === 'a' ? 'from' : 'to'] || { p: P[0].p };
       return P.map(function (p) { return [eng.km(p.p, s.p), p]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 12).map(function (x) { return x[1]; });
     }
-    return P.map(function (p) { var x = norm(p.n), i = x.indexOf(q); return [i < 0 ? 99 : x.replace(/(나들목|톨게이트)$/, '') === q || x.indexOf(q + '나들목') === 0 ? 0 : i === 0 ? 1 : 2, p]; })
+    return P.map(function (p) { var x = norm(p.n), i = x.indexOf(q); return [i < 0 ? 99 : x.replace(/(ic|tg)(?=$|\()/, '') === q || x.indexOf(q + 'ic') === 0 ? 0 : i === 0 ? 1 : 2, p]; })
       .filter(function (x) { return x[0] < 99; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 30).map(function (x) { return x[1]; });
   }
   function gateList(inp, q) {
