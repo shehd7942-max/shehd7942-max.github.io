@@ -120,7 +120,7 @@
   /* ---------- 화면 ---------- */
   var $ = function (id) { return document.getElementById(id); };
   var form = $('toll-form'); if (!form) return;
-  var BASE = '../data/toll/', V = '?v=20261227';
+  var BASE = '../data/toll/', V = '?v=20261227b';
   var mats = {}, idx, priv, eng, places, openMap = {}, state = {}, last = null;
   var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -135,6 +135,8 @@
       idx.open = idx.open.concat(priv.open);
       idx.open.forEach(function (o) { openMap[o[0]] = o; });
       $('toll-open').innerHTML = '<option value="">없음 / 모르겠음</option>' + idx.open.map(function (o) { return '<option value="' + esc(o[0]) + '">' + esc(o[0]) + ' (승용차 ' + won(o[1] * 100) + ')</option>'; }).join('');
+      var gr = {}, gn = []; priv.bridge.forEach(function (b, i) { if (!gr[b[0]]) { gr[b[0]] = ''; gn.push(b[0]); } gr[b[0]] += '<option value="' + i + '">' + esc(b[1]) + ' (승용차 ' + won(b[2]) + ')</option>'; });
+      $('toll-bridge').innerHTML = '<option value="">없음</option>' + gn.map(function (g) { return '<optgroup label="' + g + '">' + gr[g] + '</optgroup>'; }).join('');
     }).catch(function (e) { loading = null; throw e; }));
   }
   var norm = function (s) { return s.replace(/\s+/g, '').toLowerCase(); };
@@ -197,6 +199,9 @@
     if (c === 6) f = f / 2;
     return f;
   }
+  /* 시·도 유료 다리·터널: 할증과 전기차 할인은 곳마다 달라 넣지 않는다 */
+  function bridge() { var b = $('toll-bridge').value; return b === '' ? null : priv.bridge[+b]; }
+  function bridgeFee() { var b = bridge(); return b ? b[cls() === 6 ? 7 : cls() + 1] : 0; }
   /* 민자 운영사가 받는 몫. 주말 할증 여부를 확인하지 못해 할증 계산에서 뺀다 */
   function privPart(path) {
     var c = cls(), s = 0;
@@ -220,7 +225,7 @@
   function hubText(path) { return path.slice(1, -1).map(name).join(', '); }
   function show(path, picked) {
     var c = cls(), base = price(path), round = $('toll-round').checked, wk = $('toll-week').checked && (c === 1 || c === 6), evr = $('toll-ev').checked && c === 1 ? evRate() : 0, about = wk || evr;
-    var up = wk ? (base - privPart(path)) * 0.05 : 0, one = (base + up) * (1 - evr), sum = one * (round ? 2 : 1);
+    var up = wk ? (base - privPart(path)) * 0.05 : 0, bf = bridgeFee() || 0, one = (base + up) * (1 - evr) + bf, sum = one * (round ? 2 : 1);
     var a = state.from ? state.from.n : '출발지', b = state.to ? state.to.n : '목적지';
     var h = '<div class="out-hero" role="status"><p class="oh-label">' + esc(a) + ' → ' + esc(b) + (round ? ' (왕복)' : '') + '</p><p class="oh-value">' + (about ? '약 ' : '') + won(Math.round(sum / (about ? 100 : 1)) * (about ? 100 : 1)) + '</p><p class="oh-sub">' + esc(gname(path[0])) + ' → ' + esc(gname(path[path.length - 1])) + '</p></div>';
     h += '<table class="out-table">';
@@ -230,8 +235,10 @@
     if (o) h += '<tr><th scope="row">중간 요금소 (' + esc(o[0]) + ')</th><td>' + won(o[c === 6 ? 1 : c] * 100 / (c === 6 ? 2 : 1)) + '</td></tr>';
     if (wk) h += '<tr><th scope="row">주말·공휴일 할증 5%</th><td>약 ' + won(Math.round(up / 10) * 10) + '</td></tr>';
     if (evr) h += '<tr class="minus"><th scope="row">전기·수소차 할인 ' + Math.round(evr * 100) + '%</th><td>약 -' + won(Math.round((base + up) * evr / 10) * 10) + '</td></tr>';
+    if (bridge()) h += '<tr><th scope="row">' + esc(bridge()[1]) + '<br><small>유료 다리·터널</small></th><td>' + (bf ? won(bf) : '더하지 못함') + '</td></tr>';
     if (round) h += '<tr class="total"><th scope="row">왕복 합계</th><td>' + (about ? '약 ' : '') + won(Math.round(sum / (about ? 100 : 1)) * (about ? 100 : 1)) + '</td></tr>';
     h += '</table>';
+    if (bridge() && !bf) h += '<p class="note note-warn">' + esc(bridge()[1]) + ': 이 차 종류는 다닐 수 없거나 요금을 확인하지 못했습니다. 위 금액에 들어 있지 않습니다.</p>';
     if (wk && privPart(path)) h += '<p class="note note-info">민자 구간은 주말 할증이 붙는지 확인하지 못해 할증을 넣지 않았습니다.</p>';
     if (path.length > 2 && path.every(function (x) { return x < idx.tg.length; })) h += '<p class="note note-info">민자고속도로가 섞인 길이라 ' + esc(hubText(path)) + '에서 요금이 나뉩니다. 하이패스는 한 번에 합쳐서 빠질 수 있습니다.</p>';
     h += '<h3>톨게이트가 다르면 바꿔 보세요</h3><p>칸을 누르고 이름을 넣으면 찾아 줍니다. 예: 의정부, 구리</p><div class="field-grid">' + sel('a', path[0]) + sel('b', path[path.length - 1]) + '</div>';
@@ -302,11 +309,11 @@
       var bx = r.routes.filter(function (x) { return x.x && !R.some(function (y) { return y.path[0] === x.path[0] && y.path[y.path.length - 1] === x.path[x.path.length - 1]; }); })[0];
       if (bx && R.length && !R.some(function (y) { return y.x; }) && bx.time < R[0].time * 1.4 + 12) R.push(bx);
       if (!R.length || r.local + 3 < Math.min.apply(null, R.map(function (x) { return x.time; }))) {
-        last = R;
-        return (out.innerHTML = '<div class="out-hero" role="status"><p class="oh-label">' + esc(a.n) + ' → ' + esc(b.n) + '</p><p class="oh-value">통행료가 거의 없는 거리</p><p class="oh-sub">고속도로 톨게이트를 거치지 않고 가는 편이 나아 보입니다.</p></div><p>가까운 거리라 일반 도로나 도시고속도로로 가는 경우가 많습니다. 판교·성남·청계·시흥·인천 같은 중간 요금소를 지나면 승용차 기준 800~1,000원이 나올 수 있습니다.</p>' + (R.length ? '<h3>그래도 고속도로로 간다면</h3><table class="out-table">' + R.map(function (x, i) { return '<tr><th scope="row"><button type="button" class="tl-alt" data-r="' + i + '">' + esc(name(x.path[0])) + ' → ' + esc(name(x.path[x.path.length - 1])) + '</button></th><td>' + won(price(x.path)) + '</td></tr>'; }).join('') + '</table>' : ''));
+        last = R; state.path = null;
+        return (out.innerHTML = '<div class="out-hero" role="status"><p class="oh-label">' + esc(a.n) + ' → ' + esc(b.n) + '</p><p class="oh-value">통행료가 거의 없는 거리</p><p class="oh-sub">고속도로 톨게이트를 거치지 않고 가는 편이 나아 보입니다.</p></div>' + (bridge() ? '<table class="out-table"><tr><th scope="row">' + esc(bridge()[1]) + ($('toll-round').checked ? ' (왕복)' : '') + '</th><td>' + (bridgeFee() ? won(bridgeFee() * ($('toll-round').checked ? 2 : 1)) : '확인 필요') + '</td></tr></table>' : '') + '<p>가까운 거리라 일반 도로나 도시고속도로로 가는 경우가 많습니다. 판교·성남·청계·시흥·인천 같은 중간 요금소를 지나면 승용차 기준 800~1,000원이 나올 수 있습니다.</p>' + (R.length ? '<h3>그래도 고속도로로 간다면</h3><table class="out-table">' + R.map(function (x, i) { return '<tr><th scope="row"><button type="button" class="tl-alt" data-r="' + i + '">' + esc(name(x.path[0])) + ' → ' + esc(name(x.path[x.path.length - 1])) + '</button></th><td>' + won(price(x.path)) + '</td></tr>'; }).join('') + '</table>' : ''));
       }
       last = R; show(R[0].path);
     }).catch(fail);
   });
-  form.addEventListener('change', function () { if (state.path && out.querySelector('.out-table')) ready().then(function () { show(state.path, true); }).catch(fail); });
+  form.addEventListener('change', function () { if (!state.path && out.querySelector('.out-hero') && state.from && state.to) return form.requestSubmit(); if (state.path && out.querySelector('.out-table')) ready().then(function () { show(state.path, true); }).catch(fail); });
 })(typeof window !== 'undefined' ? window : globalThis);

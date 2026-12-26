@@ -19,7 +19,7 @@
 
   // 공통 행 모양: {name, kind, sgg, addr, tel, hours, lat, lng, tags}
   function norm(r) {
-    if (MODE === 'shops') return { name: r[0], kind: r[1], sgg: r[2], addr: r[3], tel: r[4], hours: r[5], lat: r[6], lng: r[7], tags: [TYPE[r[1]] || '정비'] };
+    if (MODE === 'shops') return { name: r[0], kind: r[1], sgg: r[2], addr: r[3], tel: r[4], hours: r[5], lat: r[6], lng: r[7], alat: r[8], alng: r[9], tags: [TYPE[r[1]] || '정비'] };
     return { name: r[0], kind: r[1], sido: r[2], sgg: r[3], addr: r[4], tel: r[5], hours: r[6], tags: [r[1] === '공공' ? '공단 검사소' : '지정 정비업체'].concat(r[7]), kinds: r[7], lat: r[8], lng: r[9] };
   }
 
@@ -49,7 +49,7 @@
       return true;
     });
     if (here) {
-      rows.forEach(function (r) { r.d = (r.lat && r.lng) ? km(here[0], here[1], r.lat, r.lng) : 9999; });
+      rows.forEach(function (r) { r.d = (r.lat && r.lng) ? km(here[0], here[1], r.lat, r.lng) : (r.alat ? km(here[0], here[1], r.alat, r.alng) : 9999); r.about = !r.lat && !!r.alat; });
       rows.sort(function (a, b) { return a.d - b.d; });
     }
     shown = 0; list.innerHTML = '';
@@ -63,6 +63,12 @@
         info.parentNode.insertBefore(p, info.nextSibling);
       }
     }
+    var ab = document.getElementById('pl-about'); if (ab) ab.remove();
+    if (MODE === 'shops' && (/^화성시/.test(sgg) || (here && rows.slice(0, 30).some(function (r) { return r.about; })))) {
+      var pa = document.createElement('p'); pa.id = 'pl-about'; pa.className = 'pl-info';
+      pa.innerHTML = '<b>참고:</b> 화성시는 공공데이터 원본의 위치가 맞지 않아, 거리를 읍·면·구 기준으로 어림해 "약"으로 보여 줍니다. 정확한 위치는 "지도 보기"를 눌러 주소로 확인하세요.';
+      info.parentNode.insertBefore(pa, info.nextSibling);
+    }
     page();
   }
 
@@ -71,7 +77,7 @@
       : 'https://map.kakao.com/link/search/' + encodeURIComponent(r.addr);
     var telBtn = r.tel ? '<a class="btn btn-primary pl-btn" href="tel:' + esc(r.tel.replace(/[^0-9]/g, '')) + '">전화하기</a>' : '';
     return '<li class="pl-card"><div class="pl-top"><strong class="pl-name">' + esc(r.name) + '</strong>' +
-      (r.d != null && r.d < 9999 ? '<span class="pl-dist">' + (r.d < 1 ? Math.round(r.d * 1000) + 'm' : r.d.toFixed(1) + 'km') + '</span>' : '') + '</div>' +
+      (r.d != null && r.d < 9999 ? '<span class="pl-dist">' + (r.about ? '약 ' + Math.max(1, Math.round(r.d)) + 'km' : r.d < 1 ? Math.round(r.d * 1000) + 'm' : r.d.toFixed(1) + 'km') + '</span>' : '') + '</div>' +
       '<p class="pl-tags">' + r.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>' +
       '<p class="pl-addr">' + esc(r.addr) + '</p>' +
       (r.hours ? '<p class="pl-hours">운영 ' + esc(r.hours) + '</p>' : '') +
