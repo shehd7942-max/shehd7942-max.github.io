@@ -2171,3 +2171,12 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
   .cta-shop{font-size:13px!important;padding:6px 11px!important;min-height:34px!important}
 }
 @media(max-width:360px){.site-head .brand-mark{width:36px;height:36px}.site-head .brand-sub{font-size:20px!important}}
+
+/* 자동차 상식 목록: 제목만 한 줄씩 */
+.guide-index h2{margin:26px 0 10px}
+.guide-index .guide-list{display:block;margin:0;padding:0 16px !important;background:#fff;border:1px solid #d6e0ec;border-radius:14px}
+.guide-index .guide-item{margin:0;border-bottom:1px solid #e3e7ee}
+.guide-index .guide-item:last-child{border-bottom:0}
+.guide-index .guide-list .guide-item a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 0;border:0;border-radius:0;background:none;box-shadow:none}
+.guide-index .guide-item a::after{content:"›";font-size:1.5rem;line-height:1;color:#0b78d1;flex:0 0 auto}
+.guide-index .guide-item strong{margin:0;font-size:1.05rem;font-weight:700}
