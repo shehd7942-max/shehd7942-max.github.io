@@ -481,7 +481,10 @@
 
       /* 엔진오일 (전기차는 감속기 오일) */
       var oilVerb = (oilName === '엔진오일') ? '교환' : '점검';
-      if (!isNaN(oilSince) && oilSince >= 0) {
+      if (oilName !== '엔진오일') {
+        /* 전기차: 확인된 교환 거리가 없어 숫자를 보여 주지 않는다 */
+        html += '<div class="result-card"><span class="r-name">' + oilName + '</span><span class="badge badge-soon">설명서 확인</span><p class="r-msg">' + car.oilExtra + '</p></div>';
+      } else if (!isNaN(oilSince) && oilSince >= 0) {
         var oilRemain = car.oilKm - oilSince;
         var oilText;
         if (oilRemain > 0) {
