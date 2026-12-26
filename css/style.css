@@ -2180,3 +2180,11 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .guide-index .guide-list .guide-item a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:12px 0;border:0;border-radius:0;background:none;box-shadow:none}
 .guide-index .guide-item a::after{content:"›";font-size:1.5rem;line-height:1;color:#0b78d1;flex:0 0 auto}
 .guide-index .guide-item strong{margin:0;font-size:1.05rem;font-weight:700}
+
+/* 칸이 많은 표: 숫자가 줄 중간에 잘리지 않게 */
+.out-table.tight{table-layout:auto;word-break:keep-all}
+.out-table.tight th,.out-table.tight td{padding:11px 7px;width:auto;overflow-wrap:normal;word-break:keep-all}
+.out-table.tight th:first-child{padding-left:14px}
+.out-table.tight td:last-child{padding-right:14px}
+.out-table.tight td{white-space:nowrap}
+@media(max-width:480px){.out-table.tight th,.out-table.tight td{font-size:.95rem}}
