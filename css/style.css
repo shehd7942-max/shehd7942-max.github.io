@@ -2188,3 +2188,26 @@ body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFo
 .out-table.tight td:last-child{padding-right:14px}
 .out-table.tight td{white-space:nowrap}
 @media(max-width:480px){.out-table.tight th,.out-table.tight td{font-size:.95rem}}
+
+/* 차량 정보: 차종 목록 페이지 */
+.tool-main.doc{padding:0;word-break:keep-all;overflow-wrap:anywhere}
+.cl-find{margin:16px 0}
+.cl-find label{display:block;font-weight:800;margin-bottom:6px}
+.cl-find input{width:100%;min-height:52px;padding:8px 16px;border:1px solid #bcd6f0;border-radius:12px;font:inherit;background:#fff}
+.cl-jump{list-style:none;margin:14px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.cl-jump li{margin:0}
+.cl-jump a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border:1px solid #bcd6f0;border-radius:999px;background:#eaf3fc;color:var(--ink);font-weight:700;text-decoration:none}
+.cl-jump span{color:#0b6cbd;font-size:.9em}
+.cl-maker{margin:0;scroll-margin-top:12px}
+.cl-maker h2{margin:26px 0 10px}
+.cl-maker h2 small{color:var(--ink-mute);font-size:.8em;font-weight:700}
+.cl-list{list-style:none;margin:0;padding:0 16px;background:#fff;border:1px solid #d6e0ec;border-radius:14px}
+.cl-list li{margin:0;padding:12px 0;border-bottom:1px solid #e3e7ee;display:grid;gap:8px}
+.cl-list li[hidden],.cl-maker[hidden]{display:none}
+.cl-list li:last-child{border-bottom:0}
+.cl-gens{display:flex;flex-wrap:wrap;gap:8px}
+.cl-gens a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid #d6e0ec;border-radius:10px;background:#f6fbff;font-weight:700;font-size:.95rem;text-decoration:none}
+@media(min-width:700px){.cl-list li{grid-template-columns:150px minmax(0,1fr);align-items:center}}
+.fold-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;min-height:56px;color:inherit;text-decoration:none}
+.fold-link h2{margin:0;font-size:1.15rem;line-height:1.35}
+.fold-link span{color:#0b78d1;font-weight:800;font-size:.9rem;white-space:nowrap}
