@@ -125,16 +125,19 @@
         onEng();
       }
     }
+    // 화물차로 등록되는 차: 배기량과 상관없이 적재량으로 정해진 금액을 냅니다 (지방세법 제127조)
+    var TRUCKS = { porter2: 1, bongo3: 1, 'rexton-sports': 1, colorado: 1, tasman: 1 };
     function onEng() {
       var car = findCar(carSel.value); if (!car) return;
       var e = car.e[+engSel.value] || car.e[0];
+      if (TRUCKS[car.s]) { form.querySelector('input[name="tx-kind"][value="truck"]').checked = true; cc.value = ''; toggleKind(); return; }
       if (e.f === 'ev' || e.f === 'h2') { form.querySelector('input[name="tx-kind"][value="ev"]').checked = true; cc.value = ''; }
       else { form.querySelector('input[name="tx-kind"][value="ice"]').checked = true; cc.value = e.cc ? e.cc.toLocaleString('ko-KR') : ''; }
       var hint = $('tx-cc-wrap').querySelector('.hint');
-      if (hint) hint.textContent = e.ax ? '대표 배기량을 넣었어요. 정확한 값은 자동차등록증 ⑫번 칸을 확인하세요.' : '자동차등록증 ⑫번 칸에 적혀 있습니다.';
+      if (hint) hint.textContent = e.ax ? '대표 배기량을 넣었어요. 정확한 값은 자동차등록증의 배기량 칸을 확인하세요.' : '자동차등록증의 배기량 칸에 적혀 있습니다.';
       toggleKind();
     }
-    function toggleKind() { $('tx-cc-wrap').hidden = radioVal('tx-kind') === 'ev'; }
+    function toggleKind() { $('tx-cc-wrap').hidden = radioVal('tx-kind') !== 'ice'; }
     carSel.addEventListener('change', onCar);
     engSel.addEventListener('change', onEng);
     form.querySelectorAll('input[name="tx-kind"]').forEach(function (r) { r.addEventListener('change', toggleKind); });
@@ -145,6 +148,15 @@
       var kind = radioVal('tx-kind');
       var taxYear = +ty.value, regYear = +yr.value, regHalf = half.value; // 'h1' | 'h2'
       var html = '';
+      if (kind === 'truck' || kind === 'van') {
+        var fix = kind === 'truck' ? 28500 : 65000;
+        html += hero(taxYear + '년 자동차세 (1년)', won(fix), kind === 'truck' ? '적재량 1톤 이하 자가용 화물차 기준입니다. 배기량과 연식은 상관없습니다.' : '11인승 이상 자가용 소형 승합차 기준입니다. 배기량과 연식은 상관없습니다.');
+        html += '<table class="out-table">' + row('자동차세', won(fix)) + row('지방교육세', '없음', '', '지방교육세 30%는 자가용 승용차에만 붙습니다') +
+          row('6월에 한 번에 내는 돈', won(fix), 'total', '10만 원 이하라 6월에 1년치가 나옵니다 · 지역 고지서로 확인') +
+          row('1월에 1년치를 미리 내면', '약 ' + won(fix * (1 - 0.0457)), 'minus', '연납 할인 약 4.57%') + '</table>';
+        if (kind === 'truck') html += '<p class="hint">적재량이 1톤을 넘고 2톤 이하인 화물차(예: 1.2톤)는 34,500원입니다.</p>';
+        out.innerHTML = html; return;
+      }
       if (kind === 'ev') {
         var annualEv = 100000 + 30000;
         html += hero(taxYear + '년 자동차세 (1년)', won(annualEv), '전기차·수소차는 배기량과 연식에 상관없이 같습니다.');
@@ -194,6 +206,7 @@
       $('aq-price-label').textContent = used ? '실제 산 값 (매매 금액)' : '차량 가격 (부가세 포함 최종 가격)';
       $('aq-std-wrap').hidden = !used;
     }
+    if (new Date().getFullYear() >= 2027) $('aq-when').value = '2027'; // 해가 바뀌면 기본값도 바뀐다
     form.querySelectorAll('input[name="aq-new"]').forEach(function (r) { r.addEventListener('change', toggle); });
     toggle();
     form.addEventListener('submit', function (ev) {
