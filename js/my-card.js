@@ -24,6 +24,7 @@
     if (t && /\d/.test(t[1] + t[2])) r.push(['타이어 공기압', [/\d/.test(t[1]) ? '앞 ' + t[1] : '', /\d/.test(t[2]) ? '뒤 ' + t[2] : ''].filter(Boolean).join(' · '), t[0] + ' · 식은 상태에서']);
     else r.push(['타이어 공기압', '직접 확인', '운전석 문을 열면 문틀 라벨에 적혀 있습니다.']);
     r.push(['에어컨 필터', /\d{4}/.test(d.f) ? d.f : '직접 확인', /\d{4}/.test(d.f) ? '순정 부품번호' : '부품점에 차대번호를 알려 주세요.']);
+    var b = d.b && d.b[+eng.value]; if (b) r.push(['배터리', b[0], b[1]]);
     var k = Number(km.value.replace(/[^\d]/g, ''));
     if (k && d.km) r.push(['다음 오일 교환', (k + d.km).toLocaleString('ko-KR') + 'km', d.km.toLocaleString('ko-KR') + 'km마다 기준. 1년이 먼저 되면 그때 교환하세요.']);
     return r;
@@ -60,7 +61,7 @@
     }, 'image/png');
   });
   $('mc-form').addEventListener('submit', function (e) { e.preventDefault(); });
-  fetch('../data/my-card.json?v=1').then(function (r) { return r.json(); }).then(function (j) {
+  fetch('../data/my-card.json?v=2').then(function (r) { return r.json(); }).then(function (j) {
     DATA = j; var s = store.get(), m = /[?&]car=([a-z0-9\-]+)/.exec(location.search), pick = m ? m[1] : s.c;
     if (pick && DATA[pick]) { car.value = pick; onCar(s.c === pick ? s : null); if (s.c === pick && s.k) km.value = s.k; render(false); }
     car.addEventListener('change', function () { km.value = ''; onCar(); render(true); });
