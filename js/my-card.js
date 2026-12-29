@@ -57,7 +57,7 @@
     if (a === 'copy') { var t = text(), ok = function () { msg.textContent = '복사했어요. 대화방에 붙여 넣으세요.'; }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { window.prompt('아래 글을 복사하세요', t); }); else window.prompt('아래 글을 복사하세요', t); }
     if (a === 'img') draw().toBlob(function (bl) {
       var u = URL.createObjectURL(bl), l = document.createElement('a'); l.href = u; l.download = 'my-car-card.png'; document.body.appendChild(l); l.click(); l.remove();
-      msg.innerHTML = '그림을 저장했어요. 저장이 안 됐다면 아래 그림을 길게 누르세요.<br><img alt="내 차 소모품 카드 그림" style="max-width:260px;width:100%;border:1px solid #dde5ef;border-radius:10px;margin-top:8px" src="' + u + '">';
+      msg.innerHTML = '그림을 저장했어요. 저장이 안 됐다면 아래 그림을 길게 누르세요.<br><img alt="내 차 정보 카드 그림" style="max-width:260px;width:100%;border:1px solid #dde5ef;border-radius:10px;margin-top:8px" src="' + u + '">';
     }, 'image/png');
   });
   $('mc-form').addEventListener('submit', function (e) { e.preventDefault(); });
