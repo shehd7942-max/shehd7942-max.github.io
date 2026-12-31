@@ -32,7 +32,7 @@ def page(slug,title,desc,h1,lead,body,faq,script,D='2026-12-29'):
     f='<h2>자주 묻는 질문</h2><dl class="faq">'+''.join(f'<dt>{q}</dt><dd>{a}</dd>' for q,a in faq)+'</dl>'
     main=f'<div class="tool-main"><p class="crumb"><a href="/">홈</a> <span class="crumb-sep" aria-hidden="true">›</span> <a href="index.html">자동차 계산기</a> <span class="crumb-sep" aria-hidden="true">›</span> <span class="crumb-now">{h1}</span></p><h1>{h1}</h1><p class="tool-lead">{lead}</p><p class="checked-line">최종 확인 {D} · 카스펙북</p>{body}{f}</div></div></main>'
     t=re.sub(r'<div class="tool-main">.*?</main>',lambda _:main,t,flags=re.S)
-    t=t.replace(' aria-current="page"','').replace('<script src="../js/car-db.js?v=20"></script>\n<script src="../js/tools.js?v=24"></script>',script)
+    t=t.replace(' aria-current="page"','').replace('<script src="../js/car-db.js?v=20"></script>\n<script src="../js/tools.js?v=25"></script>',script)
     open(f'tools/{slug}.html','w',encoding='utf8').write(t); print(slug,len(re.sub(r'\s','',tx(main))))
 # ---------- 내 차 카드
 css='<style>.mc{background:#fff;border:2px solid var(--brand);border-radius:18px;padding:20px;margin:18px 0}.mc h2{margin:0 0 4px;font-size:1.4rem}.mc dl{margin:14px 0 0}.mc dt{font-weight:700;color:var(--ink-soft);font-size:.92rem;margin-top:12px}.mc dd{margin:2px 0 0;font-weight:800;font-size:1.15rem;line-height:1.5}.mc small{display:block;font-weight:400;font-size:.9rem;color:var(--ink-soft)}.mc-btn{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}@media print{body *{visibility:hidden}.mc,.mc *{visibility:visible}.mc{position:absolute;left:0;top:0;width:100%}}</style>'
