@@ -85,7 +85,7 @@
   function preselectFromUrl(sel) {
     if (!sel) return false;
     sel.addEventListener('change', function () { if (sel.value) store.set('csb-car', sel.value); });
-    var m = /[?&]car=([a-z0-9\-]+)/.exec(location.search);
+    var m = /[?&#]car=([a-z0-9\-]+)/.exec(location.search + location.hash);
     var slug = m ? m[1] : store.get('csb-car');
     if (slug && findCar(slug) && sel.querySelector('option[value="' + slug + '"]')) {
       sel.value = slug;

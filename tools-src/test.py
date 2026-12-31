@@ -12,7 +12,7 @@ async def main():
       return pg
     pg=await mk(1280,900)
     # 자동차세: K5 DL3 2021 등록, 2026
-    await pg.goto(B+'tools/car-tax.html?car=k5-dl3')
+    await pg.goto(B+'tools/car-tax.html#car=k5-dl3')
     await pg.select_option('#tx-year','2021')
     await pg.click('#tax-form button[type=submit]')
     print('TAX', (await pg.inner_text('#tx-out'))[:400].replace('\n',' | '))
@@ -34,19 +34,19 @@ async def main():
     print('EV', (await pg.inner_text('#ev-out'))[:400].replace('\n',' | '))
     await pg.screenshot(path='/home/claude/shots/ev.png',full_page=True)
     # 유류비
-    await pg.goto(B+'tools/fuel-cost.html?car=k5-dl3')
+    await pg.goto(B+'tools/fuel-cost.html#car=k5-dl3')
     await pg.fill('#fu-dist','25'); await pg.click('#fuel-form button[type=submit]')
     print('FUEL', (await pg.inner_text('#fu-out'))[:500].replace('\n',' | '))
     await pg.screenshot(path='/home/claude/shots/fuel.png',full_page=True)
     # 전비
-    await pg.goto(B+'tools/ev-efficiency.html?car=ev6')
+    await pg.goto(B+'tools/ev-efficiency.html#car=ev6')
     await pg.fill('#ef-eff','5'); await pg.click('#eff-form button[type=submit]')
     print('EFF', (await pg.inner_text('#ef-out'))[:500].replace('\n',' | '))
     await pg.screenshot(path='/home/claude/shots/eff.png',full_page=True)
     await pg.goto(B+'tools/index.html'); await pg.screenshot(path='/home/claude/shots/hub.png',full_page=False)
     await pg.goto(B+'index.html'); await pg.screenshot(path='/home/claude/shots/home.png',full_page=False)
     m=await mk(390,844)
-    await m.goto(B+'tools/fuel-cost.html?car=sorento-mq4'); await m.fill('#fu-dist','30'); await m.click('#fuel-form button[type=submit]')
+    await m.goto(B+'tools/fuel-cost.html#car=sorento-mq4'); await m.fill('#fu-dist','30'); await m.click('#fuel-form button[type=submit]')
     await m.screenshot(path='/home/claude/shots/m-fuel.png',full_page=True)
     await m.goto(B+'index.html'); await m.screenshot(path='/home/claude/shots/m-home.png')
     await m.goto(B+'cars/k5-dl3.html'); 

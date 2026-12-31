@@ -61,9 +61,9 @@ def section(c):
     if rows:
         out.append(tbl.format(f'{n} 연비와 한 달 기름값 (한 달 1,000km 기준)',
                               '<th>엔진</th><th>공인 복합연비</th><th>한 달 유류비</th>', ''.join(rows)))
-        out.append('<p class="sec-sub">기름값 기준: 휘발유 1,854원·경유 1,841원(2026년 11월 넷째 주 전국 평균), LPG 약 1,150원. 유류세 인하는 2027년 1월 31일까지예요.' + (' 표에 없는 엔진은 계기판 연비를 <a href="../tools/fuel-cost.html?car=' + s + '">유류비 계산기</a>에 넣으면 바로 계산돼요.' if any(e['f'] not in ('ev', 'h2') and not e.get('eff') for e in engs) else '') + '</p>')
+        out.append('<p class="sec-sub">기름값 기준: 휘발유 1,854원·경유 1,841원(2026년 11월 넷째 주 전국 평균), LPG 약 1,150원. 유류세 인하는 2027년 1월 31일까지예요.' + (' 표에 없는 엔진은 계기판 연비를 <a href="../tools/fuel-cost.html#car=' + s + '">유류비 계산기</a>에 넣으면 바로 계산돼요.' if any(e['f'] not in ('ev', 'h2') and not e.get('eff') for e in engs) else '') + '</p>')
     elif any(e['f'] not in ('ev', 'h2') for e in engs):
-        out.append(f'<p class="sec-sub">한 달 기름값은 <a href="../tools/fuel-cost.html?car={s}">유류비 계산기</a>에 계기판 연비와 출퇴근 거리를 넣으면 바로 나와요. 휘발유 1,854원·경유 1,841원(2026년 11월 넷째 주 전국 평균) 기준으로 계산해요.</p>')
+        out.append(f'<p class="sec-sub">한 달 기름값은 <a href="../tools/fuel-cost.html#car={s}">유류비 계산기</a>에 계기판 연비와 출퇴근 거리를 넣으면 바로 나와요. 휘발유 1,854원·경유 1,841원(2026년 11월 넷째 주 전국 평균) 기준으로 계산해요.</p>')
     if any(e['f'] in ('ev', 'h2') for e in engs):
         out.append('<p class="sec-sub">전기·수소 모델의 충전비는 <a href="../tools/ev-efficiency.html">전비·연료비 비교</a>에서 휘발유 차와 견줘 볼 수 있어요.</p>')
 

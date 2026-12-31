@@ -62,7 +62,7 @@
   });
   $('mc-form').addEventListener('submit', function (e) { e.preventDefault(); });
   fetch('../data/my-card.json?v=2').then(function (r) { return r.json(); }).then(function (j) {
-    DATA = j; var s = store.get(), m = /[?&]car=([a-z0-9\-]+)/.exec(location.search), pick = m ? m[1] : s.c;
+    DATA = j; var s = store.get(), m = /[?&#]car=([a-z0-9\-]+)/.exec(location.search + location.hash), pick = m ? m[1] : s.c;
     if (pick && DATA[pick]) { car.value = pick; onCar(s.c === pick ? s : null); if (s.c === pick && s.k) km.value = s.k; render(false); }
     car.addEventListener('change', function () { km.value = ''; onCar(); render(true); });
     [eng, tire].forEach(function (x) { x.addEventListener('change', function () { render(true); }); });
