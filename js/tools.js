@@ -254,7 +254,7 @@
         row('납부할 취득세', won(pay), 'total') +
         (bond ? row('공채 할인 비용 (직접 입력)', won(bond)) + row('등록 때 드는 돈 합계', won(total), 'total') : '') +
         '</table>';
-      if ((fuel === 'ev') && when === '2027') html += '<p class="note note-warn">2027년 한도 90만 원은 2026년 12월 29일 국회 본회의를 통과한 개정안 기준입니다. 정부 공포를 거쳐 시행되니, 1월 초에 등록한다면 관할 구청에 한 번 더 확인하세요.</p>';
+      if ((fuel === 'ev') && when === '2027') html += '<p class="hint">2027년 한도 90만 원은 2027년 1월 1일부터 시행 중인 지방세특례제한법(법률 제22178호) 기준입니다.</p>';
       out.innerHTML = html;
     });
   }
@@ -266,6 +266,7 @@
     var form = $('ev-form'); if (!form) return;
     var out = $('ev-out');
     var size = $('ev-size'), nat = $('ev-nat');
+    if (new Date().getFullYear() >= 2027) $('ev-rule').value = '2027'; // 해가 바뀌면 기본값도 바뀐다
     size.addEventListener('change', function () { nat.value = size.value === 'small' ? '530' : '580'; });
     form.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -678,7 +679,7 @@
     fillCarSelect(carSel);
     function onCar() {
       var c = findCar(carSel.value); if (!c) return;
-      if (+yearSel.value < c.y0 || +yearSel.value > c.y1) yearSel.value = String(Math.max(2005, Math.min(2026, Math.round((c.y0 + Math.min(c.y1, 2026)) / 2))));
+      if (+yearSel.value < c.y0 || (+yearSel.value > c.y1 && c.y1 < 2026)) yearSel.value = String(Math.max(2005, Math.min(2027, Math.round((c.y0 + Math.min(c.y1, 2026)) / 2))));
       var f = (c.e && c.e[0] && c.e[0].f) || 'gas';
       setRadio('uc-fuel', f === 'ev' || f === 'h2' ? 'ev' : (f === 'hev' || f === 'phev' ? 'hev' : 'ice'));
       if (IMPORT[c.mk]) setRadio('uc-size', 'large');
