@@ -339,8 +339,8 @@
       var vHw = num($('fu-v-hw')) || 80, vCity = num($('fu-v-city')) || 30;
       if (!dist) { out.innerHTML = '<p class="note note-warn" role="alert">편도 거리를 넣어 주세요.</p>'; return; }
       if (!eh || !ec) {
-        var c = num(eff);
-        if (!c) { out.innerHTML = '<p class="note note-warn" role="alert">연비를 넣어 주세요. 차종을 고르면 공인 복합연비가 자동으로 들어갑니다.</p>'; return; }
+        var c = num(eff), guess = !c;
+        if (guess) c = { gas: 12, diesel: 14, lpg: 9 }[ftype.value] || 12; // 연비를 모르면 흔한 값으로
         eh = c * 1.15; ec = c * 0.88;
       }
       var r = +hw.value / 100;
@@ -366,6 +366,7 @@
         row('한 번 합계', won(perTrip), 'total') +
         (days ? row('한 달 (' + days + '일)', won(month), 'total') + row('1년 (12개월)', manwon(year)) : '') +
         '</table>';
+      if (guess) html += '<p class="hint">연비를 비워 두셔서 흔한 값인 ' + c + 'km/L로 계산했어요. 차종을 고르면 더 정확해집니다.</p>';
       out.innerHTML = html;
     });
   }
