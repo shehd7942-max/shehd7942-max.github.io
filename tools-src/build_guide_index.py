@@ -2,7 +2,10 @@
 G: (파일, 분류, 짧은 제목). 설명과 날짜는 각 글에서 읽는다. 그림은 make_guide_art.py가 만든 img/guides/파일이름.svg"""
 import re,html
 C=[('tax','세금·법규'),('fix','정비·소모품'),('winter','겨울철'),('buy','중고차·사고')]
-G=[('car-tax-by-model','tax','2027년 차종별 자동차세 표'),
+G=[('seollal-drive-cost-2027','tax','2027 설 통행료 무료 날짜와 귀성길 기름값'),
+('fuel-30000-50000-won','tax','기름 3만 원·5만 원이면 몇 km'),
+('low-fuel-warning-range','fix','주유 경고등 켜지면 몇 km 더 갈까'),
+('car-tax-by-model','tax','2027년 차종별 자동차세 표'),
 ('emergency-vehicle-yield','tax','구급차 양보 벌점과 비키는 법'),
 ('ev-hybrid-tax-2027','tax','2027 전기차·하이브리드 세금'),
 ('car-tax-annual-payment','tax','자동차세 연납으로 아끼는 법'),
@@ -42,7 +45,7 @@ G=[('car-tax-by-model','tax','2027년 차종별 자동차세 표'),
 ('flood-car-check','buy','침수차 구별하는 법'),
 ('car-title-transfer','buy','자동차 명의이전 서류와 비용'),
 ('car-accident-steps','buy','교통사고 났을 때 순서')]
-SEASON=('겨울·새해에 챙길 글',['car-tax-by-model','car-tax-annual-payment','emergency-vehicle-yield'])
+SEASON=('겨울·새해에 챙길 글',['seollal-drive-cost-2027','car-tax-annual-payment','car-tax-by-model'])
 name=dict(C); by={g[0]:g for g in G}
 def meta(s):
     t=open(f'guides/{s}.html',encoding='utf8').read()
